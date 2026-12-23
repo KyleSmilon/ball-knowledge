@@ -451,3 +451,22 @@ footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 2
 .race-row > span:last-child { text-align: right; }
 
 @media (max-width: 600px) { .bracket { grid-auto-columns: 82%; scroll-snap-type: x mandatory; } .bcol { scroll-snap-align: start; } .champ-banner h2 { font-size: 26px; } .champ-banner .av { display: none; } }
+
+/* taxi power rankings */
+.tpr { display: flex; flex-direction: column; gap: 8px; }
+.tpr-row { display: grid; grid-template-columns: 40px minmax(200px, 1.3fr) minmax(140px, 1fr) minmax(240px, 1.5fr); gap: 14px; align-items: center; padding: 10px; background: var(--card2); border-radius: 12px; }
+.tpr-team .teamtag { margin-right: 8px; }
+.tier { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+.tier.hot { background: #ff5c7a24; color: #ff8aa0; }
+.tier.good { background: #2ee6a624; color: var(--accent); }
+.tier.meh { background: #ffc94d1f; color: var(--gold); }
+.tier.cold { background: #ffffff10; color: var(--muted); }
+.tpr-bar { position: relative; height: 24px; background: var(--bg); border-radius: 8px; overflow: hidden; }
+.tpr-bar span { position: absolute; inset: 0 auto 0 0; }
+.tpr-bar .core { background: #5b8cff40; }
+.tpr-bar .taxi { background: linear-gradient(90deg, #5b8cff, #2ee6a6); }
+.tpr-bar b { position: relative; padding-left: 8px; line-height: 24px; font-family: var(--display); font-size: 16px; }
+.tpr-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tval { font-size: 10px; font-weight: 800; color: var(--muted); }
+.key.tx { background: linear-gradient(90deg, #5b8cff, #2ee6a6); } .key.core { background: #5b8cff40; }
+@media (max-width: 900px) { .tpr-row { grid-template-columns: 34px 1fr; } .tpr-bar, .tpr-chips { grid-column: 1 / -1; } }

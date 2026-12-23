@@ -1431,6 +1431,20 @@ function getAwards() {
         `${lon} might want a second opinion before the next one.`,
       ])}`, 'player', { type: 'trade', id: vt.id });
   }
+  // 🔮 Crystal Ball: best taxi squad by dynasty value
+  if (DPV && S.league.settings?.taxi_slots) {
+    const tp = taxiPower();
+    if (tp[0]?.total > 0 && (!tp[1] || tp[0].total > tp[1].total)) {
+      const r = tp[0], best = r.ps[0];
+      add('🔮', 'Crystal Ball', r.t.rid, `${kfmt(r.total)} in taxi value`,
+        `The most valuable taxi squad in the league${tp[1] ? `, ${kfmt(r.total - tp[1].total)} ahead of ${name(tp[1].t.rid)}` : ''}, led by ${esc(P(best.p).n)} (${kfmt(best.v)}). ${say('cb' + r.t.rid, [
+          'The future is bright. Sunglasses recommended.',
+          'Somebody did their rookie homework.',
+          made(r.t.rid) ? `And they ${fate(r.t.rid)} this year. Greedy.` : `This year they ${fate(r.t.rid)}. Next year is a different story.`,
+          'Patience: the rarest skill in dynasty football.',
+        ])}`, 'team', { type: 'tab', tab: 'taxi' });
+    }
+  }
   // 🚕 Taxi Hoarder
   if (S.league.settings?.taxi_slots) {
     const th = [...S.teams].sort((a, b) => b.taxi.length - a.taxi.length);
@@ -1599,6 +1613,41 @@ function taxiCallups() {
   </div>`;
 }
 
+// Taxi squads ranked by today's dynasty value (DynastyProcess), with each team's wider young core.
+function taxiPower() {
+  const years = S.league.settings?.taxi_years || 2;
+  return S.teams.map(t => {
+    const ps = t.taxi.map(p => ({ p, v: playerValue(p) })).sort((a, b) => b.v - a.v);
+    const total = sum(ps.map(x => x.v));
+    const young = t.players.filter(p => !t.taxi.includes(p) && !t.reserve.includes(p) && P(p).x != null && P(p).x < years && !['K', 'DEF'].includes(P(p).pos)).map(p => ({ p, v: playerValue(p) })).sort((a, b) => b.v - a.v);
+    return { t, ps, total, young, youngV: sum(young.map(x => x.v)) };
+  }).sort((a, b) => b.total - a.total || b.youngV - a.youngV);
+}
+
+function taxiPowerCard() {
+  if (!DPV) return '';
+  const core = S.tprMode === 'core';
+  const score = r => core ? r.total + r.youngV : r.total;
+  const rows = taxiPower().sort((a, b) => score(b) - score(a));
+  const maxCore = Math.max(1, ...rows.map(r => r.total + r.youngV));
+  // tiers by rank, in quarters of the league
+  const q = Math.max(1, Math.round(rows.length / 4));
+  const tier = i => i < q ? ['🔥 Loaded', 'hot'] : i < 2 * q ? ['📈 Promising', 'good'] : i < 3 * q ? ['🎟️ Lottery tickets', 'meh'] : ['🪫 Running on fumes', 'cold'];
+  const chip = x => `<button class="tchip" data-player="${esc(x.p)}">${posBadge(P(x.p).pos)}<span>${esc(P(x.p).n)}</span><span class="tval">${kfmt(x.v)}</span></button>`;
+  return `<div class="card">
+    <div class="card-h"><h2>Taxi power rankings</h2><div class="seg"><button data-tpr="taxi" class="${core ? '' : 'on'}">Taxi squad</button><button data-tpr="core" class="${core ? 'on' : ''}">Whole young core</button></div></div>
+    <p class="muted xs" style="margin-top:-4px">${core ? 'Taxi squad plus taxi-eligible players already on the active roster: everyone in their first ' + (S.league.settings?.taxi_years || 2) + ' NFL seasons.' : 'Only the players sitting on each taxi squad right now.'} Ranked by today's dynasty value. ${valuesNote()}</p>
+    <div class="tpr">${rows.map((r, i) => { const [label, cls] = tier(i); const list = core ? [...r.ps, ...r.young].sort((a, b) => b.v - a.v) : r.ps; return `<div class="tpr-row">
+      <div class="pr-n">${i + 1}</div>
+      <div class="tpr-team">${teamTag(r.t.rid)}<span class="tier ${cls}">${label}</span>
+        <div class="muted xs">${r.ps.length} on taxi (${kfmt(r.total)})${r.young.length ? ` · ${r.young.length} taxi-eligible on the active roster (${kfmt(r.youngV)})` : ''}${list[0] ? ` · best: ${esc(P(list[0].p).n)}` : ''}</div></div>
+      <div class="tpr-bar" title="Taxi ${kfmt(r.total)} · young core ${kfmt(r.total + r.youngV)}"><span class="core" style="width:${(r.total + r.youngV) / maxCore * 100}%"></span><span class="taxi" style="width:${r.total / maxCore * 100}%"></span><b>${kfmt(score(r))}</b></div>
+      <div class="tpr-chips">${list.slice(0, 3).map(chip).join('') || '<span class="muted">Empty</span>'}</div>
+    </div>`; }).join('')}</div>
+    <p class="muted xs note"><span class="key tx"></span> taxi squad value <span class="key core"></span> plus taxi-eligible players kept on the active roster (the whole young core).</p>
+  </div>`;
+}
+
 function viewTaxi() {
   const slots = S.league.settings?.taxi_slots || 0;
   const years = S.league.settings?.taxi_years || 0;
@@ -1620,6 +1669,7 @@ function viewTaxi() {
       ${callout('🅿️ Emptiest taxi', empty.t, `${empty.t.taxi.length} of ${slots}`)}
       <div class="callout"><div class="muted xs">Taxi players who've started</div><div class="big">${started.length}</div><div class="muted xs">Brought up at some point this season</div></div>
     </section>
+    ${taxiPowerCard()}
     <div class="card">
       <div class="card-h"><h2>Taxi squads by team</h2><span class="muted xs">Taxi is open to players in their first ${years} NFL season${years === 1 ? '' : 's'}</span></div>
       <div class="taxi-list">${rows.map(r => `<div class="taxi-row">
@@ -2181,7 +2231,7 @@ async function openLeague(id) {
 
 // ---------- events ----------
 document.addEventListener('click', e => {
-  const el = e.target.closest('#moreMoves,[data-pclose],[data-matchup],[data-trade],[data-player],[data-tab],[data-team],[data-txf],[data-league],[data-close],#refresh,#switch');
+  const el = e.target.closest('[data-tpr],#moreMoves,[data-pclose],[data-matchup],[data-trade],[data-player],[data-tab],[data-team],[data-txf],[data-league],[data-close],#refresh,#switch');
   if (!el) return;
   if (el.matches('[data-pclose]')) { el.closest('.pmodal')?.remove(); if (!document.querySelector('.pmodal') && $('#drawer').hidden) document.body.classList.remove('noscroll'); return; }
   if (el.dataset.matchup) { const [w, r] = el.dataset.matchup.split('|').map(Number); return openMatchup(w, r); }
@@ -2189,6 +2239,7 @@ document.addEventListener('click', e => {
   if (el.dataset.player) return openPlayer(el.dataset.player);
   if (el.matches('[data-close]')) return closeDrawer();
   if (el.id === 'refresh') return openLeague(S.league.league_id);
+  if (el.dataset.tpr) { S.tprMode = el.dataset.tpr; $('#view').innerHTML = renderTab(); return; }
   if (el.id === 'moreMoves') { S.movesAll = true; $('#view').innerHTML = renderTab(); return; }
   if (el.id === 'switch') { clearInterval(liveTimer); store.del('leagueId'); history.replaceState(null, '', location.pathname); return renderSetup(); }
   if (el.dataset.league) return openLeague(el.dataset.league);

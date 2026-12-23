@@ -2483,7 +2483,7 @@ function viewRivals() {
         <span class="tw-t">${teamAvatar(M(ua), 'sm')}<b>${esc(M(ua).name)}</b></span>
         <span class="tw-mid"><b>${h ? rec(h) : '0-0'}</b><span class="muted xs">${g.tag ? esc(g.tag) : 'all-time'}</span></span>
         <span class="tw-t r"><b>${esc(M(ub).name)}</b>${teamAvatar(M(ub), 'sm')}</span>
-        <span class="tw-note muted xs">${h ? `${seriesLine(ua, ub)} · last met ${esc(last.season)} W${last.week}, ${fmt(last.me, 1)}–${fmt(last.op, 1)}` : 'Never played each other. Clean slate.'}</span>
+        <span class="tw-note muted xs">${h ? `${seriesLine(ua, ub)} · last met ${esc(last.season)} W${last.week}: ${last.me === last.op ? 'tied' : `${esc(M(last.me > last.op ? ua : ub).name)} won`} ${fmt(Math.max(last.me, last.op), 1)}–${fmt(Math.min(last.me, last.op), 1)}` : 'Never played each other. Clean slate.'}</span>
       </button>`;
     }).join('')}</div></div>` : '';
 

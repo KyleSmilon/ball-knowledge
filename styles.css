@@ -724,3 +724,9 @@ button.callout.rv:hover { border-color: var(--accent); }
   .pros-link { grid-column: 3; }
 }
 .need-tag { display: inline-block; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: #062019; background: var(--accent); border-radius: 4px; padding: 1px 4px; vertical-align: 2px; }
+.needs-wrap { margin: 12px 0 4px; }
+.needs-wrap summary { cursor: pointer; }
+.needs-tbl td { font-variant-numeric: tabular-nums; font-weight: 600; }
+.needs-tbl td.need-ok { color: var(--accent); }
+.needs-tbl td.need-md { color: var(--gold); }
+.needs-tbl td.need-hi { color: var(--red); }

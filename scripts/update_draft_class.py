@@ -64,6 +64,34 @@ def college_stats(cfb_id, year):
     return None, {}
 
 
+def nfl_order(year):
+    """Projected NFL draft order from the live standings of the season before the draft.
+
+    Teams outside playoff position pick first, worst record first; teams in playoff position
+    follow, also worst record first. Point differential breaks ties (the NFL uses strength of
+    schedule, which ESPN doesn't publish here). Traded NFL picks aren't known until the order is set.
+    """
+    d = get(f"https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season={year - 1}")
+    teams = []
+    for conf in (d or {}).get("children", []):
+        for e in conf.get("standings", {}).get("entries", []):
+            st = {x.get("name"): x for x in e.get("stats", [])}
+            val = lambda k: (st.get(k) or {}).get("value") or 0
+            t = e.get("team", {})
+            teams.append({
+                "abbr": t.get("abbreviation"), "name": t.get("displayName"), "short": t.get("shortDisplayName"),
+                "logo": ((t.get("logos") or [{}])[0]).get("href", ""),
+                "record": (st.get("overall") or {}).get("displayValue") or f"{int(val('wins'))}-{int(val('losses'))}",
+                "pct": val("winPercent"), "diff": val("pointDifferential"),
+                "in": 0 < val("playoffSeed") <= 7,
+            })
+    teams.sort(key=lambda t: (t["in"], t["pct"], t["diff"]))
+    for i, t in enumerate(teams):
+        t["pick"] = i + 1
+        del t["pct"], t["diff"]
+    return teams
+
+
 def main():
     year = int(sys.argv[1]) if len(sys.argv) > 1 else class_year(dt.date.today())
     board = get(f"{CORE}/leagues/nfl/seasons/{year}/draft/athletes?limit=1000")
@@ -98,11 +126,21 @@ def main():
         })
         time.sleep(0.05)
     players.sort(key=lambda p: (p["overall"] or 9999, p["pos_rank"] or 99))
+    # each prospect goes at the pick that matches his ESPN overall rank (best player available)
+    order = nfl_order(year)
+    n = len(order)
+    for p in players:
+        ov = int(p["overall"] or 0)
+        if n and 0 < ov <= n * 7:
+            t = order[(ov - 1) % n]
+            p["proj"] = {"round": (ov - 1) // n + 1, "pick": (ov - 1) % n + 1, "overall_pick": ov,
+                         "team": t["abbr"], "team_name": t["name"], "logo": t["logo"]}
     data = {
         "year": year,
         "updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
         "source": "ESPN draft board",
         "board_size": len(board["items"]),
+        "nfl_order": order,
         "players": players,
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

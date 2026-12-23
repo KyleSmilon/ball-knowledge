@@ -1,6 +1,6 @@
 name: Daily data refresh
 
-# Saves this week's taxi squads and refreshes dynasty trade values,
+# Saves this week's taxi squads, refreshes dynasty trade values and the incoming draft class,
 # then commits any changes so the site picks them up.
 on:
   schedule:
@@ -22,10 +22,12 @@ jobs:
         run: python3 scripts/snapshot_taxi.py 1312095943151091712
       - name: Refresh trade values
         run: python3 update_values.py
+      - name: Refresh the incoming draft class
+        run: python3 scripts/update_draft_class.py
       - name: Commit changes
         run: |
           git config user.name "dashboard-bot"
           git config user.email "dashboard-bot@users.noreply.github.com"
-          git add data/taxi_history.json values.js
+          git add data/taxi_history.json values.js data/draft_class.json
           git diff --cached --quiet || git commit -m "Daily data refresh"
           git push

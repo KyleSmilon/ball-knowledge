@@ -618,3 +618,37 @@ button.callout.rv:hover { border-color: var(--accent); }
 .sheet-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
 .sheet-row .ghost { flex: 1; padding: 11px; }
 .jump button.on { background: var(--accent); border-color: var(--accent); color: #062019; }
+
+/* ---------- playoff odds ---------- */
+.odds { display: flex; flex-direction: column; }
+.orow { display: grid; grid-template-columns: 30px minmax(0, 1.6fr) repeat(3, minmax(70px, 1fr)); align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #24305a80; }
+.orow:last-child { border-bottom: 0; }
+.orow.ohead { padding-top: 0; text-transform: uppercase; letter-spacing: .05em; }
+.orow.gone { opacity: .5; }
+.otm { display: flex; flex-direction: column; min-width: 0; }
+.ocell { display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 2px 8px; font-variant-numeric: tabular-nums; }
+.ocell .xs { grid-column: 1 / -1; }
+.obar { height: 6px; border-radius: 6px; background: #ffffff10; overflow: hidden; }
+.obar i { display: block; height: 100%; background: var(--accent); border-radius: 6px; }
+.obar.blue i { background: var(--accent2); }
+.obar.gold i { background: var(--gold); }
+.callouts.tight { margin-bottom: 12px; }
+.otrend { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 4px 20px; }
+.otr { display: grid; grid-template-columns: minmax(0, 1fr) 150px 46px; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid #24305a60; }
+.otr b { text-align: right; font-variant-numeric: tabular-nums; }
+.spark { width: 150px; height: 34px; overflow: visible; }
+.spark path { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.spark path.up { stroke: var(--accent); } .spark path.down { stroke: var(--red); }
+.spark circle.up { fill: var(--accent); } .spark circle.down { fill: var(--red); }
+.spark .mid { stroke: #ffffff1a; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+@media (max-width: 700px) {
+  .orow { grid-template-columns: 24px minmax(0, 1fr) 58px 58px 58px; gap: 6px; }
+  .orow .otm .teamtag span:not(.av) { max-width: 110px; }
+  .ocell { grid-template-columns: 1fr; }
+  .ocell b { font-size: 13px; }
+  .otr { grid-template-columns: minmax(0, 1fr) 110px 42px; }
+  .spark { width: 110px; }
+}
+.orow.ohead span { font-size: 10px; letter-spacing: .03em; white-space: nowrap; }
+.ocell b { white-space: nowrap; }
+@media (max-width: 700px) { .orow { grid-template-columns: 22px minmax(0, 1fr) 54px 54px 54px; } .orow.ohead span { font-size: 9px; } }

@@ -147,10 +147,15 @@ async function loadAll(id) {
   setLoading('Loading matchups and transactions…');
   const week = computeWeek(league, nfl);
   const weeks = range(1, week);
-  const [mArr, tArr] = await Promise.all([
+  // the rest of the regular-season schedule, for playoff odds (Sleeper lists future matchups with 0 points)
+  const futureWeeks = range(week + 1, (league.settings?.playoff_week_start || 15) - 1);
+  const [mArr, tArr, fArr] = await Promise.all([
     Promise.all(weeks.map(w => get(`/league/${id}/matchups/${w}`).catch(() => []))),
     Promise.all(range(0, Math.max(week, 1)).map(w => get(`/league/${id}/transactions/${w}`).catch(() => []))),
+    Promise.all(futureWeeks.map(w => get(`/league/${id}/matchups/${w}`).catch(() => []))),
   ]);
+  const future = {};
+  futureWeeks.forEach((w, i) => { if ((fArr[i] || []).length) future[w] = fArr[i]; });
 
   const matchups = {};
   weeks.forEach((w, i) => { matchups[w] = mArr[i] || []; });
@@ -169,7 +174,7 @@ async function loadAll(id) {
   Object.assign(S, {
     sharedTaxi, owners,
     nfl, league, users: users || [], rosters: rosters || [], traded: traded || [], bracket: bracket || [],
-    players, matchups, txns, week,
+    players, matchups, future, txns, week,
     rsEnd: (league.settings?.playoff_week_start || 15) - 1,
     inSeason: league.season === nfl.season && nfl.season_type === 'regular' && week > 0,
     history: null, tradeData: null, tradeLoading: false, archive: null, archiveLoading: false,
@@ -297,6 +302,7 @@ function computeStats() {
   computeUsage();
   S.awards = null;
   S.outlook = null;
+  S.odds = null; S.oddsTrend = null;
   saveTaxiHistory();
   [...S.teams].sort((a, b) => b.power - a.power).forEach((t, i) => { t.powerRank = i + 1; });
 }
@@ -455,13 +461,13 @@ function seasonPhase() {
 
 function viewOverview() {
   const phase = seasonPhase();
-  const head = phase === 'done' ? championBanner() + bracketCard() : phase === 'playoffs' ? bracketCard() : '';
+  const head = phase === 'done' ? championBanner() + bracketCard() : phase === 'playoffs' ? bracketCard() + oddsCard() : '';
   return `
     ${head}
     <section class="grid-main">
       <div class="col">
         ${matchupsCard()}
-        ${phase === 'regular' && S.week >= Math.ceil(S.rsEnd / 2) ? playoffRaceCard() : ''}
+        ${phase === 'regular' && S.doneWeeks.length ? oddsCard() : ''}
         ${standingsCard()}
       </div>
       <div class="col side">
@@ -569,6 +575,233 @@ function playoffRaceCard() {
       <span class="seed ${t.seed <= P ? 'in' : ''}">${t.seed}</span>${teamTag(t.rid)}${t.divWinner ? '<span class="badge crown">👑</span>' : ''}
       <span class="b">${rec(t)}</span><span class="muted xs">${t.seed <= P ? (t.seed <= S.byes ? 'Bye spot' : 'In') : `${gb(t) % 1 ? gb(t).toFixed(1) : gb(t)} GB`}</span>
     </div>`).join('')}</div>
+  </div>`;
+}
+
+// ---------- playoff odds: simulate the rest of the season thousands of times ----------
+// Each team's weekly score is drawn from a bell curve around its season average, pulled toward the
+// league average early in the year (so two hot weeks don't make anyone a lock). Records, the
+// median game, division winners, seeding and the bracket all follow the league's own settings.
+function mulberry(seed) {
+  return () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+function gauss(r) { let u = 0; while (!u) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r()); }
+function weekPairs(list) {
+  const g = {};
+  for (const m of list || []) if (m.matchup_id != null) (g[m.matchup_id] ||= []).push(m.roster_id);
+  return Object.values(g).filter(x => x.length === 2);
+}
+function seedOrder(n) { let o = [1]; while (o.length < n) { const m = o.length * 2 + 1; o = o.flatMap(s => [s, m - s]); } return o; }
+
+function simulateOdds(asOf, sims) {
+  const st = S.league.settings || {};
+  const rids = S.teams.map(t => t.rid), div = Object.fromEntries(S.teams.map(t => [t.rid, t.div || 0]));
+  const P = S.playoffTeams, N = 2 ** Math.ceil(Math.log2(P)), byes = N - P;
+  const reseed = st.playoff_seed_type === 1;
+  const type = st.playoff_round_type || 0, rounds = Math.log2(N);
+  const wpr = r => type === 2 ? 2 : type === 1 && r === rounds ? 2 : 1;
+  const median = S.hasMedian;
+
+  // records and scores through `asOf`
+  const base = {}; rids.forEach(r => { base[r] = { w: 0, l: 0, t: 0, pf: 0, sc: [] }; });
+  for (const w of S.doneWeeks.filter(x => x <= asOf)) {
+    const list = S.matchups[w] || [], pts = Object.fromEntries(list.map(m => [m.roster_id, m.points || 0]));
+    for (const [a, b] of weekPairs(list)) {
+      if (!base[a] || !base[b]) continue;
+      if (pts[a] > pts[b]) { base[a].w++; base[b].l++; } else if (pts[a] < pts[b]) { base[b].w++; base[a].l++; } else { base[a].t++; base[b].t++; }
+    }
+    if (median) medianGame(base, pts);
+    for (const [r, p] of Object.entries(pts)) if (base[r]) { base[r].pf += p; base[r].sc.push(p); }
+  }
+  const all = rids.flatMap(r => base[r].sc);
+  const lgMu = all.length ? avg(all) : 115;
+  const resid = rids.flatMap(r => { const m = avg(base[r].sc); return base[r].sc.map(x => x - m); });
+  const lgSd = resid.length > 8 ? Math.sqrt(avg(resid.map(x => x * x))) : 25;
+  const K = 4, model = {};
+  for (const r of rids) {
+    const sc = base[r].sc, n = sc.length, m = n ? avg(sc) : lgMu;
+    const v = n > 1 ? avg(sc.map(x => (x - m) ** 2)) : lgSd ** 2;
+    model[r] = { mu: (n * m + K * lgMu) / (n + K), sd: Math.max(12, Math.sqrt((n * v + K * lgSd ** 2) / (n + K))) };
+  }
+  const schedule = range(asOf + 1, S.rsEnd).map(w => weekPairs((S.matchups[w] || []).length ? S.matchups[w] : S.future?.[w]));
+
+  // once the regular season is over, play from the real bracket
+  const inPlayoffs = asOf >= S.rsEnd && (S.bracket || []).length;
+  const known = {};
+  let alive0 = null, current = null;
+  if (inPlayoffs) {
+    const main = S.bracket.filter(b => !b.p || b.p === 1);
+    for (const b of main) if (b.w && b.t1 && b.t2) known[[b.t1, b.t2].sort().join('|')] = b.w;
+    const out = new Set(main.filter(b => b.l).map(b => b.l));
+    // Sleeper's bracket is the truth for who's in; fall back to our seeding only if it lists no one
+    const inB = new Set(main.flatMap(b => [b.t1, b.t2]).filter(Boolean));
+    if (inB.size < 2) S.teams.filter(t => t.seed <= P).forEach(t => inB.add(t.rid));
+    alive0 = [...inB].filter(r => !out.has(r));
+    current = main.filter(b => b.t1 && b.t2 && !b.w && alive0.includes(b.t1) && alive0.includes(b.t2)).map(b => [b.t1, b.t2]);
+  }
+
+  const R = mulberry(9001 + asOf * 31 + S.rsEnd);
+  const draw = r => model[r].mu + model[r].sd * gauss(R);
+  const play = (a, b, r) => {
+    const k = known[[a, b].sort().join('|')];
+    if (k) return k;
+    let sa = 0, sb = 0;
+    for (let i = 0; i < wpr(r); i++) { sa += draw(a); sb += draw(b); }
+    return sa >= sb ? a : b;
+  };
+  const C = {}; rids.forEach(r => { C[r] = { po: 0, bye: 0, div: 0, title: 0, final: 0, seed: 0 }; });
+  const byRec = (x, y) => { const px = (x.w + x.t / 2) / Math.max(1, x.w + x.l + x.t), py = (y.w + y.t / 2) / Math.max(1, y.w + y.l + y.t); return py - px || y.pf - x.pf; };
+  const divs = [...new Set(Object.values(div).filter(Boolean))];
+
+  for (let s = 0; s < sims; s++) {
+    let seedOf = {};
+    if (inPlayoffs) S.teams.forEach(t => { seedOf[t.rid] = t.seed; });
+    else {
+      const rec = {}; rids.forEach(r => { const b = base[r]; rec[r] = { rid: r, w: b.w, l: b.l, t: b.t, pf: b.pf }; });
+      for (const pairs of schedule) {
+        const pts = {};
+        for (const [a, b] of pairs) {
+          if (!rec[a] || !rec[b]) continue;
+          const pa = draw(a), pb = draw(b); pts[a] = pa; pts[b] = pb;
+          rec[a].pf += pa; rec[b].pf += pb;
+          if (pa > pb) { rec[a].w++; rec[b].l++; } else { rec[b].w++; rec[a].l++; }
+        }
+        if (median) medianGame(rec, pts);
+      }
+      const teams = Object.values(rec);
+      let order;
+      if (divs.length >= 2) {
+        const winners = divs.map(d => teams.filter(x => div[x.rid] === d).sort(byRec)[0]).filter(Boolean);
+        winners.forEach(x => { C[x.rid].div++; });
+        const wset = new Set(winners.map(x => x.rid));
+        order = [...winners.sort(byRec), ...teams.filter(x => !wset.has(x.rid)).sort(byRec)];
+      } else order = teams.sort(byRec);
+      order.forEach((x, i) => { seedOf[x.rid] = i + 1; C[x.rid].seed += i + 1; if (i < P) C[x.rid].po++; if (i < byes) C[x.rid].bye++; });
+    }
+    // the bracket
+    let alive, r = 1, first = null;
+    if (inPlayoffs) { alive = [...alive0]; first = current; r = rounds - Math.log2(Math.max(1, alive.length)) + 1; }
+    else alive = rids.filter(x => seedOf[x] <= P);
+    while (alive.length > 1) {
+      let pairs = [], adv = [];
+      const srt = [...alive].sort((x, y) => seedOf[x] - seedOf[y]);
+      const size = 2 ** Math.ceil(Math.log2(srt.length));
+      if (first && first.length) {
+        pairs = first; first = null;
+        const busy = new Set(pairs.flat()); adv = alive.filter(x => !busy.has(x));
+      } else if (size !== srt.length || reseed) {
+        // top seeds take the byes; the rest play best vs worst
+        const nb = size - srt.length; adv = srt.slice(0, nb);
+        const rest = srt.slice(nb);
+        if (reseed || !nb) for (let i = 0; i < rest.length / 2; i++) pairs.push([rest[i], rest[rest.length - 1 - i]]);
+        else {
+          const order = seedOrder(size).map(k => k <= srt.length ? srt[k - 1] : null);
+          for (let i = 0; i < order.length; i += 2) if (order[i] && order[i + 1]) pairs.push([order[i], order[i + 1]]);
+        }
+      } else {
+        // fixed bracket: teams keep their spot in a standard 1 v 8, 4 v 5, 2 v 7, 3 v 6 layout
+        const order = seedOrder(N), pos = x => order.indexOf(seedOf[x]);
+        const byPos = [...alive].sort((x, y) => pos(x) - pos(y));
+        for (let i = 0; i < byPos.length; i += 2) pairs.push([byPos[i], byPos[i + 1]]);
+      }
+      if (alive.length === 2) alive.forEach(x => { C[x].final++; });
+      for (const [a, b] of pairs) adv.push(play(a, b, r));
+      alive = adv; r++;
+    }
+    if (alive[0]) C[alive[0]].title++;
+  }
+  const out = {};
+  for (const r of rids) {
+    const c = C[r];
+    out[r] = { po: inPlayoffs ? (alive0.includes(r) ? 1 : 0) : c.po / sims, bye: c.bye / sims, div: c.div / sims, title: c.title / sims, final: c.final / sims, seed: c.seed / sims, mu: model[r].mu };
+  }
+  return out;
+}
+function medianGame(rec, pts) {
+  const v = Object.entries(pts).sort((a, b) => b[1] - a[1]);
+  const half = Math.floor(v.length / 2);
+  v.forEach(([r], i) => { if (!rec[r]) return; if (i < half) rec[r].w++; else rec[r].l++; });
+}
+function getOdds() {
+  if (S.odds) return S.odds;
+  const asOf = Math.max(0, ...S.doneWeeks);
+  return (S.odds = simulateOdds(asOf, 6000));
+}
+// odds as they stood after each week of the regular season
+function getOddsTrend() {
+  if (S.oddsTrend) return S.oddsTrend;
+  const last = Math.min(S.rsEnd, Math.max(0, ...S.doneWeeks));
+  const weeks = range(0, last);
+  return (S.oddsTrend = { weeks, by: weeks.map(w => simulateOdds(w, 1500)) });
+}
+// simulations can't prove a clinch, so the extremes read >99% and <1%
+const oddsPct = x => x >= 0.995 ? '>99%' : x <= 0.005 ? '<1%' : `${Math.round(x * 100)}%`;
+const oddsBar = (x, cls = '') => `<span class="obar ${cls}"><i style="width:${Math.round(x * 100)}%"></i></span>`;
+
+function oddsCard() {
+  const o = getOdds(), phase = seasonPhase();
+  if (phase === 'playoffs') {
+    const alive = S.teams.filter(t => o[t.rid].title > 0 || o[t.rid].final > 0).sort((a, b) => o[b.rid].title - o[a.rid].title);
+    if (!alive.length) return '';
+    return `<div class="card">
+      <div class="card-h"><h2>Championship odds</h2><span class="muted xs">6,000 simulated playoffs from each team's season scoring</span></div>
+      <div class="odds">${alive.map(t => `<div class="orow p2">
+        <span class="seed in">${t.seed}</span>${teamTag(t.rid)}
+        <span class="ocell"><b>${oddsPct(o[t.rid].title)}</b>${oddsBar(o[t.rid].title, 'gold')}<span class="muted xs">title</span></span>
+        <span class="ocell"><b>${oddsPct(o[t.rid].final)}</b>${oddsBar(o[t.rid].final)}<span class="muted xs">final</span></span>
+      </div>`).join('')}</div>
+      <p class="muted xs note">Scores are simulated from each team's average and week-to-week swings this season. Games that are already final count as played.</p>
+    </div>`;
+  }
+  if (phase !== 'regular' || !S.doneWeeks.length) return '';
+  const P = S.playoffTeams, rows = [...S.teams].sort((a, b) => o[b.rid].po - o[a.rid].po || a.seed - b.seed);
+  const left = S.rsEnd - Math.max(0, ...S.doneWeeks);
+  return `<div class="card">
+    <div class="card-h"><h2>Playoff odds</h2><span class="muted xs">${left} week${left === 1 ? '' : 's'} left · 6,000 simulated seasons</span></div>
+    <div class="odds">
+      <div class="orow ohead"><span></span><span class="muted xs">Team</span><span class="muted xs">Playoffs</span><span class="muted xs">${S.byes ? 'Bye' : S.divisions.length ? 'Division' : 'Avg seed'}</span><span class="muted xs">Title</span></div>
+      ${rows.map(t => { const x = o[t.rid]; return `<div class="orow ${x.po >= 0.995 ? 'lock' : x.po <= 0.005 ? 'gone' : ''}">
+        <span class="seed ${t.seed <= P ? 'in' : ''}">${t.seed}</span>
+        <span class="otm">${teamTag(t.rid)}<span class="muted xs">${rec(t)} · avg seed ${x.seed.toFixed(1)}</span></span>
+        <span class="ocell"><b>${oddsPct(x.po)}</b>${oddsBar(x.po)}</span>
+        <span class="ocell"><b>${oddsPct(S.byes ? x.bye : S.divisions.length ? x.div : 0)}</b>${oddsBar(S.byes ? x.bye : x.div, 'blue')}</span>
+        <span class="ocell"><b>${oddsPct(x.title)}</b>${oddsBar(x.title, 'gold')}</span>
+      </div>`; }).join('')}
+    </div>
+    <p class="muted xs note">Each sim plays out the remaining schedule, including the median game, then seeds division winners first, like Sleeper does. Weekly scores come from each team's average and swings so far, pulled toward the league average early in the season.</p>
+  </div>`;
+}
+
+// how every team's odds moved, week by week
+function oddsTrendCard() {
+  if (!S.doneWeeks.length || seasonPhase() === 'pre') return '';
+  const T = getOddsTrend();
+  if (T.weeks.length < 3) return '';
+  const rows = S.teams.map(t => {
+    const v = T.by.map(o => o[t.rid].po);
+    let swing = { d: 0 };
+    for (let i = 1; i < v.length; i++) { const d = v[i] - v[i - 1]; if (Math.abs(d) > Math.abs(swing.d)) swing = { d, w: T.weeks[i] }; }
+    return { t, v, swing, end: v[v.length - 1], peak: Math.max(...v), low: Math.min(...v) };
+  }).sort((a, b) => b.end - a.end || a.t.seed - b.t.seed);
+  const W = 150, H = 34;
+  const spark = v => {
+    const x = i => (i / (v.length - 1)) * W, y = p => H - 2 - p * (H - 4);
+    const d = v.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p).toFixed(1)}`).join('');
+    const end = v[v.length - 1];
+    return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="${W}" y1="${y(0.5)}" y2="${y(0.5)}" class="mid"/><path d="${d}" class="${end >= 0.5 ? 'up' : 'down'}"/><circle cx="${x(v.length - 1)}" cy="${y(end)}" r="2.6" class="${end >= 0.5 ? 'up' : 'down'}"/></svg>`;
+  };
+  const climb = [...rows].sort((a, b) => (b.end - b.low) - (a.end - a.low))[0];
+  const fall = [...rows].sort((a, b) => (b.peak - b.end) - (a.peak - a.end))[0];
+  const swingWk = [...rows].sort((a, b) => Math.abs(b.swing.d) - Math.abs(a.swing.d))[0];
+  const lastW = T.weeks[T.weeks.length - 1];
+  return `<div class="card">
+    <div class="card-h"><h2>Playoff odds over the season</h2><span class="muted xs">Week 0 to week ${lastW} · each point is the odds after that week's games</span></div>
+    <section class="callouts tight">
+      ${climb && climb.end - climb.low > 0.15 ? callout('🧗 Biggest climb', climb.t, `${oddsPct(climb.low)} at the low → ${oddsPct(climb.end)}`) : ''}
+      ${fall && fall.peak - fall.end > 0.15 ? callout('🪂 Biggest collapse', fall.t, `${oddsPct(fall.peak)} at the peak → ${oddsPct(fall.end)}`) : ''}
+      ${swingWk && Math.abs(swingWk.swing.d) > 0.1 ? callout('🎢 Wildest week', swingWk.t, `${swingWk.swing.d > 0 ? '+' : ''}${Math.round(swingWk.swing.d * 100)} points in week ${swingWk.swing.w}`) : ''}
+    </section>
+    <div class="otrend">${rows.map(r => `<div class="otr">${teamTag(r.t.rid)}${spark(r.v)}<b class="${r.end >= 0.5 ? 'up' : 'down'}">${oddsPct(r.end)}</b></div>`).join('')}</div>
   </div>`;
 }
 
@@ -847,7 +1080,8 @@ function viewPower() {
         </div>`;
       }).join('')}</div>
       <p class="muted xs note">All-play record: how you'd stand if you played every team every week. Luck is your head-to-head wins minus the wins your all-play rate predicts${S.hasMedian ? ' (median games aren\'t counted, since they can\'t be lucky)' : ''}.</p>
-    </div>`;
+    </div>
+    ${oddsTrendCard()}`;
 }
 
 function callout(title, t, line) {

@@ -84,11 +84,12 @@ const TABS = [
   ['moves', 'Moves'],
   ['taxi', 'Taxi'],
   ['picks', 'Picks'],
+  ['class', 'Draft class'],
   ['rivals', 'Rivals'],
   ['history', 'History'],
 ];
 
-const TAB_ICON = { overview: '🏠', divisions: '🌌', awards: '🏅', power: '⚡', teams: '👥', trades: '🤝', moves: '🔁', taxi: '🚕', picks: '🎟️', rivals: '⚔️', history: '📜' };
+const TAB_ICON = { overview: '🏠', divisions: '🌌', awards: '🏅', power: '⚡', teams: '👥', trades: '🤝', moves: '🔁', taxi: '🚕', picks: '🎟️', class: '🎓', rivals: '⚔️', history: '📜' };
 const BNAV = ['overview', 'teams', 'trades', 'rivals'];
 const tabLabel = k => (TABS.find(t => t[0] === k) || [k, k])[1];
 
@@ -178,6 +179,7 @@ async function loadAll(id) {
     rsEnd: (league.settings?.playoff_week_start || 15) - 1,
     inSeason: league.season === nfl.season && nfl.season_type === 'regular' && week > 0,
     history: null, tradeData: null, tradeLoading: false, archive: null, archiveLoading: false,
+    draftClass: null, draftClassLoading: false,
     prevPPG: null, proj: null, oddsInputsLoaded: false, oddsInputsLoading: false, ppgCache: {},
   });
   buildTeams();
@@ -446,6 +448,7 @@ function renderTab() {
       case 'trades': return viewTrades();
       case 'moves': return viewMoves();
       case 'picks': return viewPicks();
+      case 'class': return viewDraftClass();
       case 'rivals': return viewRivals();
       case 'history': return viewHistory();
       default: return viewOverview();
@@ -2772,6 +2775,95 @@ function computePicks() {
   return byOwner;
 }
 
+// ---------- incoming NFL draft class (offense) ----------
+// data/draft_class.json is saved daily from ESPN's draft board by scripts/update_draft_class.py
+async function loadDraftClass() {
+  if (S.draftClass || S.draftClassLoading) return;
+  S.draftClassLoading = true;
+  S.draftClass = /^https?:$/.test(location.protocol)
+    ? await fetch('data/draft_class.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : false).catch(() => false)
+    : false;
+  S.draftClassLoading = false;
+  if (S.tab === 'class') render();
+}
+function prospectLine(p) {
+  const s = p.stats || {}, n = x => Math.round(x || 0).toLocaleString();
+  const pass = s.passing, rush = s.rushing, recv = s.receiving;
+  const bits = [];
+  if (p.pos === 'QB') {
+    if (pass) bits.push(`${n(pass.passingYards)} pass yds`, `${n(pass.passingTouchdowns)} TD`, `${n(pass.interceptions)} INT`);
+    if (rush && rush.rushingYards > 99) bits.push(`${n(rush.rushingYards)} rush yds`);
+  } else if (p.pos === 'RB') {
+    if (rush) bits.push(`${n(rush.rushingYards)} rush yds`, `${n(rush.rushingTouchdowns)} TD`);
+    if (recv && recv.receptions) bits.push(`${n(recv.receptions)} rec`);
+  } else {
+    if (recv) bits.push(`${n(recv.receptions)} rec`, `${n(recv.receivingYards)} yds`, `${n(recv.receivingTouchdowns)} TD`);
+  }
+  return bits.length ? `<span class="muted xs">${esc(p.stat_season || '')}: ${bits.join(' · ')}</span>` : '';
+}
+function prospectRow(p, extra = '') {
+  return `<div class="pros">
+    <span class="pros-rk" title="ESPN overall rank (all positions)">${p.overall ?? '–'}</span>
+    ${p.logo ? `<img class="pros-logo" src="${esc(p.logo)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '<span class="pros-logo"></span>'}
+    <div class="pros-main">
+      <div class="pros-name">${posBadge(p.pos)} <b>${esc(p.name)}</b> <span class="pros-pr">${esc(p.pos)}${p.pos_rank ?? ''}</span></div>
+      <div class="muted xs">${esc(p.college || '')}${p.height ? ` · ${esc(p.height)}` : ''}${p.weight ? `, ${p.weight} lbs` : ''}</div>
+      ${prospectLine(p)}
+    </div>
+    ${extra}
+    ${p.link ? `<a class="link pros-link" href="${esc(p.link)}" target="_blank" rel="noopener">ESPN ↗</a>` : ''}
+  </div>`;
+}
+// projected rookie draft order: non-playoff teams worst-first, then playoff teams by how far they got (champion last)
+function rookieOrder() {
+  const P = S.playoffTeams, main = (S.bracket || []).filter(b => !b.p || b.p === 1);
+  const out = {};
+  for (const b of main) if (b.l) out[b.l] = b.r;
+  const champ = main.find(b => b.p === 1 && b.w)?.w;
+  const elim = t => t.rid === champ ? 100 : out[t.rid] ?? (t.seed <= P ? 50 : 0);
+  const worse = (a, b) => wp(a) - wp(b) || a.pf - b.pf;
+  const nonPO = S.teams.filter(t => t.seed > P).sort(worse);
+  const po = S.teams.filter(t => t.seed <= P).sort((a, b) => elim(a) - elim(b) || worse(a, b));
+  return [...nonPO, ...po];
+}
+function viewDraftClass() {
+  if (S.draftClass === undefined || S.draftClass === null) { loadDraftClass(); return `<div class="loading inline"><div class="spinner"></div><p>Loading the draft class…</p></div>`; }
+  const D = S.draftClass;
+  if (!D || !D.players?.length) return `<div class="card empty">The draft class list isn't available yet. It's refreshed daily from ESPN's draft board once the board for next spring is out.</div>`;
+  const pos = S.dcPos || 'ALL';
+  const list = D.players.filter(p => pos === 'ALL' || p.pos === pos);
+  const counts = Object.fromEntries(['QB', 'RB', 'WR', 'TE'].map(k => [k, D.players.filter(p => p.pos === k).length]));
+  const top = k => D.players.find(p => p.pos === k);
+  const topCard = k => { const p = top(k); return p ? `<div class="callout"><div class="co-h"><span>${posBadge(k)}</span><span class="muted xs">Top ${k}</span></div><b>${esc(p.name)}</b><div class="muted xs">${esc(p.college)} · #${p.overall} overall</div></div>` : ''; };
+
+  // mock rookie draft: projected order, best offensive prospect available by ESPN rank
+  const pk = computePicks(), year = String(D.year);
+  const rounds = Math.min(2, pk._rounds || 2), order = rookieOrder();
+  const ownerOf = (rd, orig) => { for (const t of S.teams) if ((pk[t.rid] || []).some(x => x.season === year && x.round === rd && x.orig === orig)) return t; return S.byRid[orig]; };
+  const pool = [...D.players].sort((a, b) => (a.overall ?? 999) - (b.overall ?? 999));
+  const mock = [];
+  for (let rd = 1; rd <= rounds; rd++) order.forEach((t, i) => { const p = pool.shift(); if (p) mock.push({ rd, slot: i + 1, orig: t, owner: ownerOf(rd, t.rid), p }); });
+  const hasPicks = pk._seasons?.includes(year);
+
+  return `
+    <section class="callouts dc-top">${['QB', 'RB', 'WR', 'TE'].map(topCard).join('')}</section>
+    <div class="card">
+      <div class="card-h"><h2>${esc(D.year)} draft class · offense</h2><span class="muted xs">${D.players.length} offensive players on ESPN's top ${D.board_size || ''} · ranked by ESPN's board</span></div>
+      <div class="seg dc-seg">${['ALL', 'QB', 'RB', 'WR', 'TE'].map(k => `<button data-dcpos="${k}" class="${pos === k ? 'on' : ''}">${k === 'ALL' ? 'All' : k}${k === 'ALL' ? '' : ` <span class="muted">${counts[k]}</span>`}</button>`).join('')}</div>
+      <div class="pros-list">${list.map(p => prospectRow(p)).join('')}</div>
+      <p class="muted xs note">Rank is ESPN's overall big-board rank across every position, not a fantasy ranking. Stats are each player's last college season. Updated ${esc((D.updated || '').slice(0, 10))}.</p>
+    </div>
+    ${hasPicks ? `<div class="card">
+      <div class="card-h"><h2>Way-too-early rookie mock</h2><span class="muted xs">${rounds} round${rounds === 1 ? '' : 's'} · each pick takes the best offensive prospect left on ESPN's board</span></div>
+      <div class="mock">${mock.map(m => `<div class="mock-row">
+        <span class="mock-pk">${m.rd}.${String(m.slot).padStart(2, '0')}</span>
+        <span class="mock-tm">${teamTag(m.owner.rid)}${m.owner.rid !== m.orig.rid ? `<span class="muted xs">via ${esc(m.orig.name)}</span>` : ''}</span>
+        <span class="mock-p">${posBadge(m.p.pos)} <b>${esc(m.p.name)}</b> <span class="muted xs">${esc(m.p.college_abbr || m.p.college)}</span></span>
+      </div>`).join('')}</div>
+      <p class="muted xs note">Projected order: non-playoff teams worst record first, then playoff teams by how far they went, champion last. Traded picks go to whoever owns them now. Your league's real order may differ.</p>
+    </div>` : ''}`;
+}
+
 function viewPicks() {
   const pk = computePicks();
   const seasons = pk._seasons, rounds = pk._rounds;
@@ -3468,8 +3560,9 @@ async function openLeague(id) {
 
 // ---------- events ----------
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-stand],[data-regret],[data-ohall],[data-oh],#more,[data-jump],[data-sheet],[data-mgr],[data-rival],[data-nm],[data-ledger],[data-tpr],#moreMoves,[data-pclose],[data-matchup],[data-trade],[data-player],[data-tab],[data-team],[data-txf],[data-league],[data-close],#refresh,#switch');
+  const el = e.target.closest('[data-dcpos],[data-stand],[data-regret],[data-ohall],[data-oh],#more,[data-jump],[data-sheet],[data-mgr],[data-rival],[data-nm],[data-ledger],[data-tpr],#moreMoves,[data-pclose],[data-matchup],[data-trade],[data-player],[data-tab],[data-team],[data-txf],[data-league],[data-close],#refresh,#switch');
   if (!el) return;
+  if (el.dataset.dcpos) { S.dcPos = el.dataset.dcpos; render(); return; }
   if (el.dataset.stand) { S.standMode = el.dataset.stand; const c = $('#standings'); if (c) c.outerHTML = standingsCard(); return; }
   if (el.dataset.regret) return openRegret(Number(el.dataset.regret));
   if (el.dataset.ohall) return ohAll(el.dataset.ohall === '1');

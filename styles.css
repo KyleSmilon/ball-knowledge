@@ -686,3 +686,31 @@ button.callout.rv:hover { border-color: var(--accent); }
 .ohbtns { display: inline-flex; gap: 12px; align-items: center; margin-left: 4px; font-size: 12px; }
 .seg.sm button { padding: 4px 10px; font-size: 12px; }
 .link.regret { font-weight: 700; color: var(--gold); }
+
+/* ---------- draft class ---------- */
+.dc-seg { margin-bottom: 10px; }
+.pros-list { display: flex; flex-direction: column; }
+.pros { display: grid; grid-template-columns: 34px 34px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid #24305a80; }
+.pros:last-child { border-bottom: 0; }
+.pros-rk { font-family: var(--display); font-size: 20px; font-weight: 700; color: var(--muted); text-align: center; }
+.pros-logo { width: 30px; height: 30px; object-fit: contain; }
+.pros-main { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.pros-name { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pros-pr { font-size: 11px; font-weight: 700; color: var(--accent); }
+.pros-link { font-size: 12px; white-space: nowrap; }
+.mock { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 0 24px; }
+.mock-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid #24305a60; }
+.mock-pk { font-family: var(--display); font-weight: 700; color: var(--muted); }
+.mock-tm { display: flex; flex-direction: column; min-width: 0; }
+.mock-p { display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: wrap; }
+@media (max-width: 600px) {
+  .pros { grid-template-columns: 26px 26px minmax(0, 1fr); }
+  .pros-link { grid-column: 3; justify-self: start; }
+  .mock-row { grid-template-columns: 40px 1fr; }
+  .mock-p { grid-column: 2; }
+}
+@media (max-width: 700px) {
+  .callouts.dc-top { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .callouts.dc-top .callout { padding: 10px 12px; min-width: 0; }
+  .callouts.dc-top .callout b { font-size: 14px; }
+}

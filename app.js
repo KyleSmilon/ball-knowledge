@@ -305,7 +305,7 @@ function computeStats() {
   computeUsage();
   S.awards = null;
   S.outlook = null;
-  S.odds = null; S.oddsTrend = null; S.ppgCache = {}; S.perfect = null;
+  S.odds = null; S.oddsTrend = null; S.ppgCache = {}; S.perfect = null; S.lgNeeds = null;
   saveTaxiHistory();
   // Max PF without taxi/IR players, which Sleeper's own number includes
   for (const t of S.teams) {
@@ -2815,6 +2815,42 @@ function prospectRow(p, extra = '') {
     ${p.link ? `<a class="link pros-link" href="${esc(p.link)}" target="_blank" rel="noopener">ESPN ↗</a>` : ''}
   </div>`;
 }
+// ---------- league team needs (for the rookie mock) ----------
+// How weak each team's starters are at QB/RB/WR/TE next to everyone else's, using dynasty values
+// (which already credit young players and recent picks), plus how old those starters are.
+const LG_OLD = { QB: 34, RB: 27, WR: 30, TE: 31 };
+function leagueSlots() {
+  const c = { QB: 0, RB: 0, WR: 0, TE: 0 };
+  for (const x of S.league.roster_positions || []) {
+    if (c[x] != null) c[x]++;
+    else if (x === 'SUPER_FLEX') c.QB++;
+    else if (x === 'FLEX') { c.RB += 0.5; c.WR += 0.5; }
+    else if (x === 'WRRB_FLEX') { c.RB += 0.5; c.WR += 0.5; }
+    else if (x === 'REC_FLEX') { c.WR += 0.5; c.TE += 0.5; }
+  }
+  return Object.fromEntries(Object.entries(c).map(([k, v]) => [k, Math.max(1, Math.round(v))]));
+}
+function leagueNeeds() {
+  if (S.lgNeeds) return S.lgNeeds;
+  const slots = leagueSlots(), out = {};
+  const room = t => { const r = {}; for (const p of t.players) { const pos = P(p).pos; if (slots[pos]) (r[pos] ||= []).push({ v: playerValue(p), a: P(p).a ?? 26 }); } for (const k in r) r[k].sort((a, b) => b.v - a.v); return r; };
+  const rooms = Object.fromEntries(S.teams.map(t => [t.rid, room(t)]));
+  for (const [pos, n] of Object.entries(slots)) {
+    for (let i = 0; i < n; i++) {
+      const league = S.teams.map(t => rooms[t.rid][pos]?.[i]?.v || 0).sort((a, b) => a - b);
+      for (const t of S.teams) {
+        const st = rooms[t.rid][pos]?.[i];
+        const below = league.filter(v => v < (st?.v || 0)).length / Math.max(1, league.length - 1);
+        const age = st ? Math.min(1, Math.max(0, (st.a - LG_OLD[pos] + 1) / 4)) : 1;
+        ((out[t.rid] ||= {})[pos] ||= []).push(0.75 * (1 - below) + 0.25 * age);
+      }
+    }
+  }
+  for (const rid in out) for (const pos in out[rid]) { const v = out[rid][pos]; out[rid][pos] = 0.5 * Math.max(...v) + 0.5 * avg(v); }
+  return (S.lgNeeds = out);
+}
+const LG_REACH = { QB: 8, RB: 4, WR: 5, TE: 3 };
+
 // projected rookie draft order: non-playoff teams worst-first, then playoff teams by how far they got (champion last)
 function rookieOrder() {
   const P = S.playoffTeams, main = (S.bracket || []).filter(b => !b.p || b.p === 1);
@@ -2842,8 +2878,21 @@ function viewDraftClass() {
   const rounds = Math.min(2, pk._rounds || 2), order = rookieOrder();
   const ownerOf = (rd, orig) => { for (const t of S.teams) if ((pk[t.rid] || []).some(x => x.season === year && x.round === rd && x.orig === orig)) return t; return S.byRid[orig]; };
   const pool = [...D.players].sort((a, b) => (a.overall ?? 999) - (b.overall ?? 999));
+  // best available, nudged toward what the team picking actually needs (and away from what it's set at)
+  const needs = JSON.parse(JSON.stringify(leagueNeeds()));
   const mock = [];
-  for (let rd = 1; rd <= rounds; rd++) order.forEach((t, i) => { const p = pool.shift(); if (p) mock.push({ rd, slot: i + 1, orig: t, owner: ownerOf(rd, t.rid), p }); });
+  for (let rd = 1; rd <= rounds; rd++) order.forEach((t, i) => {
+    if (!pool.length) return;
+    const owner = ownerOf(rd, t.rid), nd = needs[owner.rid] || {};
+    const top = pool[0].overall ?? 999;
+    const window = pool.filter(p => (p.overall ?? 999) <= top + 14);
+    const score = p => (p.overall ?? 999) - (LG_REACH[p.pos] || 0) * (1.6 * (nd[p.pos] ?? 0.5) - 0.5);
+    const p = window.reduce((a, b) => (score(b) < score(a) ? b : a));
+    pool.splice(pool.indexOf(p), 1);
+    const need = nd[p.pos];
+    if (nd[p.pos] != null) nd[p.pos] *= 0.4;
+    mock.push({ rd, slot: i + 1, orig: t, owner, p, need });
+  });
   const hasPicks = pk._seasons?.includes(year);
 
   return `
@@ -2855,13 +2904,13 @@ function viewDraftClass() {
       <p class="muted xs note">Rank is ESPN's overall big-board rank across every position, not a fantasy ranking. Stats are each player's last college season. <b>Projected team:</b> a 3-round mock in today's NFL draft order (live standings: teams out of playoff position first, worst record first). Each team takes the best player on ESPN's board but will reach for a QB, RB, WR or TE it badly needs. Needs come from each NFL team's starters: how good they are (dynasty values) and how old. <span class="need-tag">need</span> marks a pick that fills one of those holes. Defensive needs and traded NFL picks aren't modeled. <a class="link" href="https://www.profootballnetwork.com/nfl-draft-hq/mock-draft-index?year=${esc(D.year)}" target="_blank" rel="noopener">Compare with the expert consensus ↗</a> Updated ${esc((D.updated || '').slice(0, 10))}.</p>
     </div>
     ${hasPicks ? `<div class="card">
-      <div class="card-h"><h2>Way-too-early rookie mock</h2><span class="muted xs">${rounds} round${rounds === 1 ? '' : 's'} · each pick takes the best offensive prospect left on ESPN's board</span></div>
+      <div class="card-h"><h2>Way-too-early rookie mock</h2><span class="muted xs">${rounds} round${rounds === 1 ? '' : 's'} · best prospect left on ESPN's board, adjusted for each team's roster</span></div>
       <div class="mock">${mock.map(m => `<div class="mock-row">
         <span class="mock-pk">${m.rd}.${String(m.slot).padStart(2, '0')}</span>
         <span class="mock-tm">${teamTag(m.owner.rid)}${m.owner.rid !== m.orig.rid ? `<span class="muted xs">via ${esc(m.orig.name)}</span>` : ''}</span>
-        <span class="mock-p">${posBadge(m.p.pos)} <b>${esc(m.p.name)}</b> <span class="muted xs">${esc(m.p.college_abbr || m.p.college)}</span></span>
+        <span class="mock-p" title="${m.need != null ? `${esc(m.owner.name)}'s ${m.p.pos} need: ${Math.round(m.need * 100)}/100` : ''}">${posBadge(m.p.pos)} <b>${esc(m.p.name)}</b> <span class="muted xs">${esc(m.p.college_abbr || m.p.college)}</span>${m.need >= 0.6 ? ' <span class="need-tag">need</span>' : ''}</span>
       </div>`).join('')}</div>
-      <p class="muted xs note">Projected order: non-playoff teams worst record first, then playoff teams by how far they went, champion last. Traded picks go to whoever owns them now. Your league's real order may differ.</p>
+      <p class="muted xs note">Each team takes the best prospect left on ESPN's board, but moves a position up its list when its starters there are weak or old next to the rest of the league (by dynasty value, ${S.league.roster_positions?.includes('SUPER_FLEX') ? 'counting superflex as a second QB spot' : 'one QB spot'}), and down when it's set there. <span class="need-tag">need</span> marks a pick that fills a hole. Projected order: non-playoff teams worst record first, then playoff teams by how far they went, champion last. Traded picks go to whoever owns them now.</p>
     </div>` : ''}`;
 }
 

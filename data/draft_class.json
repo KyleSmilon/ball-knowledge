@@ -1,6 +1,6 @@
 {
  "year": 2027,
- "updated": "2026-12-23T20:52Z",
+ "updated": "2026-12-23T21:02Z",
  "source": "ESPN draft board",
  "board_size": 100,
  "nfl_order": [
@@ -295,10 +295,10 @@
  ],
  "needs": {
   "JAX": {
-   "QB": 0.169,
-   "RB": 0.218,
-   "WR": 0.315,
-   "TE": 0.29,
+   "QB": 0.134,
+   "RB": 0.136,
+   "WR": 0.133,
+   "TE": 0.075,
    "_starters": {
     "QB": [
      "Trevor Lawrence"
@@ -314,13 +314,30 @@
     "TE": [
      "Brenton Strange"
     ]
+   },
+   "_recent": {
+    "QB": [
+     "Quinn Ewers (2025 Rd 7)"
+    ],
+    "RB": [
+     "Bhayshul Tuten (2025 Rd 4)",
+     "LeQuint Allen Jr. (2025 Rd 7)"
+    ],
+    "WR": [
+     "CJ Williams (2026 Rd 6)",
+     "Josh Cameron (2026 Rd 6)"
+    ],
+    "TE": [
+     "Nate Boerkircher (2026 Rd 2)",
+     "Tanner Koziol (2026 Rd 5)"
+    ]
    }
   },
   "CHI": {
    "QB": 0.073,
-   "RB": 0.387,
-   "WR": 0.817,
-   "TE": 0.048,
+   "RB": 0.306,
+   "WR": 0.261,
+   "TE": 0.01,
    "_starters": {
     "QB": [
      "Caleb Williams"
@@ -336,12 +353,27 @@
     "TE": [
      "Colston Loveland"
     ]
+   },
+   "_recent": {
+    "QB": [],
+    "RB": [
+     "Kyle Monangai (2025 Rd 7)"
+    ],
+    "WR": [
+     "Luther Burden III (2025 Rd 2)",
+     "Zavion Thomas (2026 Rd 3)"
+    ],
+    "TE": [
+     "Colston Loveland (2025 Rd 1)",
+     "Hayden Large (rookie)",
+     "Sam Roush (2026 Rd 3)"
+    ]
    }
   },
   "DAL": {
    "QB": 0.266,
    "RB": 0.266,
-   "WR": 0.194,
+   "WR": 0.088,
    "TE": 0.726,
    "_starters": {
     "QB": [
@@ -358,13 +390,22 @@
     "TE": [
      "Brevyn Spann-Ford"
     ]
+   },
+   "_recent": {
+    "QB": [],
+    "RB": [],
+    "WR": [
+     "Anthony Smith (2026 Rd 7)",
+     "Camden Brown (rookie)"
+    ],
+    "TE": []
    }
   },
   "TB": {
-   "QB": 0.484,
+   "QB": 0.339,
    "RB": 0.194,
-   "WR": 0.532,
-   "TE": 0.629,
+   "WR": 0.122,
+   "TE": 0.409,
    "_starters": {
     "QB": [
      "Baker Mayfield"
@@ -380,13 +421,27 @@
     "TE": [
      "Cade Otton"
     ]
+   },
+   "_recent": {
+    "QB": [
+     "Jalon Daniels (rookie)"
+    ],
+    "RB": [],
+    "WR": [
+     "Emeka Egbuka (2025 Rd 1)",
+     "Ted Hurst III (2026 Rd 3)",
+     "Tez Johnson (2025 Rd 7)"
+    ],
+    "TE": [
+     "Bauer Sharp (2026 Rd 6)"
+    ]
    }
   },
   "CIN": {
    "QB": 0.048,
-   "RB": 0.339,
-   "WR": 0.532,
-   "TE": 0.716,
+   "RB": 0.268,
+   "WR": 0.242,
+   "TE": 0.465,
    "_starters": {
     "QB": [
      "Joe Burrow"
@@ -402,13 +457,26 @@
     "TE": [
      "Mike Gesicki"
     ]
+   },
+   "_recent": {
+    "QB": [],
+    "RB": [
+     "Tahj Brooks (2025 Rd 6)"
+    ],
+    "WR": [
+     "Dohnte Meyers (rookie)",
+     "Colbie Young (2026 Rd 4)"
+    ],
+    "TE": [
+     "Jack Endries (2026 Rd 7)"
+    ]
    }
   },
   "CLE": {
-   "QB": 0.581,
-   "RB": 0.363,
-   "WR": 0.435,
-   "TE": 0.121,
+   "QB": 0.209,
+   "RB": 0.183,
+   "WR": 0.087,
+   "TE": 0.036,
    "_starters": {
     "QB": [
      "Shedeur Sanders"
@@ -424,13 +492,35 @@
     "TE": [
      "Harold Fannin Jr."
     ]
+   },
+   "_recent": {
+    "QB": [
+     "Shedeur Sanders (2025 Rd 5)",
+     "Dillon Gabriel (2025 Rd 3)",
+     "Taylen Green (2026 Rd 6)"
+    ],
+    "RB": [
+     "Quinshon Judkins (2025 Rd 2)",
+     "Dylan Sampson (2025 Rd 4)"
+    ],
+    "WR": [
+     "Jimmy Horn Jr. (2025 Rd 6)",
+     "Denzel Boston (2026 Rd 2)",
+     "Dillon Bell (rookie)",
+     "KC Concepcion Jr. (2026 Rd 1)"
+    ],
+    "TE": [
+     "Harold Fannin Jr. (2025 Rd 3)",
+     "Joe Royer (2026 Rd 5)",
+     "Carsen Ryan (2026 Rd 7)"
+    ]
    }
   },
   "TEN": {
-   "QB": 0.315,
-   "RB": 0.73,
-   "WR": 0.744,
-   "TE": 0.508,
+   "QB": 0.182,
+   "RB": 0.375,
+   "WR": 0.176,
+   "TE": 0.401,
    "_starters": {
     "QB": [
      "Cam Ward"
@@ -446,12 +536,28 @@
     "TE": [
      "Gunnar Helm"
     ]
+   },
+   "_recent": {
+    "QB": [
+     "Cam Ward (2025 Rd 1)"
+    ],
+    "RB": [
+     "Nicholas Singleton (2026 Rd 5)",
+     "Kalel Mullings (2025 Rd 6)"
+    ],
+    "WR": [
+     "Carnell Tate (2026 Rd 1)",
+     "Elic Ayomanor (2025 Rd 4)"
+    ],
+    "TE": [
+     "Gunnar Helm (2025 Rd 4)"
+    ]
    }
   },
   "SF": {
-   "QB": 0.121,
-   "RB": 0.333,
-   "WR": 0.855,
+   "QB": 0.096,
+   "RB": 0.131,
+   "WR": 0.675,
    "TE": 0.429,
    "_starters": {
     "QB": [
@@ -468,13 +574,26 @@
     "TE": [
      "George Kittle"
     ]
+   },
+   "_recent": {
+    "QB": [
+     "Kurtis Rourke (2025 Rd 7)"
+    ],
+    "RB": [
+     "Kaelon Black (2026 Rd 3)",
+     "Jordan James (2025 Rd 5)"
+    ],
+    "WR": [
+     "Jordan Watkins (2025 Rd 4)"
+    ],
+    "TE": []
    }
   },
   "HOU": {
    "QB": 0.194,
-   "RB": 0.726,
-   "WR": 0.266,
-   "TE": 0.581,
+   "RB": 0.401,
+   "WR": 0.173,
+   "TE": 0.232,
    "_starters": {
     "QB": [
      "C.J. Stroud"
@@ -490,13 +609,26 @@
     "TE": [
      "Dalton Schultz"
     ]
+   },
+   "_recent": {
+    "QB": [],
+    "RB": [
+     "Woody Marks (2025 Rd 4)",
+     "Noah Whittington (rookie)"
+    ],
+    "WR": [
+     "Lewis Bond (2026 Rd 6)"
+    ],
+    "TE": [
+     "Marlin Klein (2026 Rd 2)"
+    ]
    }
   },
   "LAC": {
    "QB": 0.363,
-   "RB": 0.242,
-   "WR": 0.508,
-   "TE": 0.411,
+   "RB": 0.098,
+   "WR": 0.257,
+   "TE": 0.325,
    "_starters": {
     "QB": [
      "Justin Herbert"
@@ -512,13 +644,27 @@
     "TE": [
      "Oronde Gadsden"
     ]
+   },
+   "_recent": {
+    "QB": [],
+    "RB": [
+     "Omarion Hampton (2025 Rd 1)",
+     "Gregory Desrosiers (rookie)"
+    ],
+    "WR": [
+     "Tre' Harris (2025 Rd 2)",
+     "KeAndre Lambert-Smith (2025 Rd 5)"
+    ],
+    "TE": [
+     "Oronde Gadsden (2025 Rd 5)"
+    ]
    }
   },
   "BAL": {
-   "QB": 0.74,
-   "RB": 0.806,
-   "WR": 0.556,
-   "TE": 0.595,
+   "QB": 0.518,
+   "RB": 0.524,
+   "WR": 0.181,
+   "TE": 0.271,
    "_starters": {
     "QB": [
      "Jacoby Brissett"
@@ -534,13 +680,29 @@
     "TE": [
      "Mark Andrews"
     ]
+   },
+   "_recent": {
+    "QB": [
+     "Joe Fagnano (rookie)"
+    ],
+    "RB": [
+     "Adam Randall (2026 Rd 5)"
+    ],
+    "WR": [
+     "Elijah Sarratt (2026 Rd 4)",
+     "Ja'Kobi Lane (2026 Rd 3)"
+    ],
+    "TE": [
+     "Josh Cuevas (2026 Rd 5)",
+     "Matt Hibner (rookie)"
+    ]
    }
   },
   "NE": {
-   "QB": 0.024,
+   "QB": 0.016,
    "RB": 0.692,
-   "WR": 0.653,
-   "TE": 0.339,
+   "WR": 0.457,
+   "TE": 0.169,
    "_starters": {
     "QB": [
      "Drake Maye"
@@ -556,13 +718,25 @@
     "TE": [
      "Eli Raridon"
     ]
+   },
+   "_recent": {
+    "QB": [
+     "Behren Morton (2026 Rd 7)"
+    ],
+    "RB": [],
+    "WR": [
+     "Kyle Williams (2025 Rd 3)"
+    ],
+    "TE": [
+     "Eli Raridon (2026 Rd 3)"
+    ]
    }
   },
   "NYG": {
    "QB": 0.508,
-   "RB": 0.508,
-   "WR": 0.46,
-   "TE": 0.145,
+   "RB": 0.317,
+   "WR": 0.182,
+   "TE": 0.115,
    "_starters": {
     "QB": [
      "J.J. McCarthy"
@@ -578,12 +752,26 @@
     "TE": [
      "Isaiah Likely"
     ]
+   },
+   "_recent": {
+    "QB": [],
+    "RB": [
+     "Cam Skattebo (2025 Rd 4)",
+     "Phil Mafah (2025 Rd 7)"
+    ],
+    "WR": [
+     "LaJohntay Wester (2025 Rd 6)",
+     "Malachi Fields (2026 Rd 3)"
+    ],
+    "TE": [
+     "Thomas Fidone II (2025 Rd 7)"
+    ]
    }
   },
   "ATL": {
-   "QB": 0.629,
+   "QB": 0.44,
    "RB": 0.0,
-   "WR": 0.677,
+   "WR": 0.339,
    "TE": 0.194,
    "_starters": {
     "QB": [
@@ -600,12 +788,24 @@
     "TE": [
      "Kyle Pitts Sr."
     ]
+   },
+   "_recent": {
+    "QB": [
+     "Jack Strand (rookie)"
+    ],
+    "RB": [
+     "Jam Miller (2026 Rd 7)"
+    ],
+    "WR": [
+     "Zachariah Branch (2026 Rd 3)"
+    ],
+    "TE": []
    }
   },
   "PIT": {
-   "QB": 0.75,
-   "RB": 0.546,
-   "WR": 0.556,
+   "QB": 0.296,
+   "RB": 0.249,
+   "WR": 0.145,
    "TE": 0.484,
    "_starters": {
     "QB": [
@@ -622,12 +822,27 @@
     "TE": [
      "Pat Freiermuth"
     ]
+   },
+   "_recent": {
+    "QB": [
+     "Will Howard (2025 Rd 6)",
+     "Drew Allar (2026 Rd 3)"
+    ],
+    "RB": [
+     "Eli Heidenreich (2026 Rd 7)",
+     "Riley Nowakowski (rookie)"
+    ],
+    "WR": [
+     "Germie Bernard (2026 Rd 2)",
+     "Kaden Wetjen (2026 Rd 4)"
+    ],
+    "TE": []
    }
   },
   "ARI": {
-   "QB": 0.726,
+   "QB": 0.254,
    "RB": 0.702,
-   "WR": 0.75,
+   "WR": 0.341,
    "TE": 0.024,
    "_starters": {
     "QB": [
@@ -644,13 +859,25 @@
     "TE": [
      "Trey McBride"
     ]
+   },
+   "_recent": {
+    "QB": [
+     "Joey Aguilar (rookie)",
+     "Carson Beck (2026 Rd 3)"
+    ],
+    "RB": [],
+    "WR": [
+     "Harrison Wallace III (rookie)",
+     "Reggie Virgil (2026 Rd 5)"
+    ],
+    "TE": []
    }
   },
   "CAR": {
-   "QB": 0.387,
-   "RB": 0.46,
-   "WR": 0.677,
-   "TE": 0.677,
+   "QB": 0.271,
+   "RB": 0.363,
+   "WR": 0.393,
+   "TE": 0.535,
    "_starters": {
     "QB": [
      "Bryce Young"
@@ -666,13 +893,27 @@
     "TE": [
      "Tommy Tremble"
     ]
+   },
+   "_recent": {
+    "QB": [
+     "Haynes King (rookie)"
+    ],
+    "RB": [
+     "Trevor Etienne (2025 Rd 4)"
+    ],
+    "WR": [
+     "Tetairoa McMillan (2025 Rd 1)"
+    ],
+    "TE": [
+     "Mitchell Evans (2025 Rd 5)"
+    ]
    }
   },
   "NO": {
-   "QB": 0.435,
-   "RB": 0.435,
-   "WR": 0.339,
-   "TE": 0.435,
+   "QB": 0.279,
+   "RB": 0.344,
+   "WR": 0.068,
+   "TE": 0.218,
    "_starters": {
     "QB": [
      "Tyler Shough"
@@ -688,12 +929,28 @@
     "TE": [
      "Juwan Johnson"
     ]
+   },
+   "_recent": {
+    "QB": [
+     "Tyler Shough (2025 Rd 2)"
+    ],
+    "RB": [
+     "Jaydon Blue (2025 Rd 5)"
+    ],
+    "WR": [
+     "Bryce Lance (2026 Rd 4)",
+     "Jordyn Tyson (2026 Rd 1)",
+     "Barion Brown (2026 Rd 6)"
+    ],
+    "TE": [
+     "Oscar Delp (2026 Rd 3)"
+    ]
    }
   },
   "WSH": {
-   "QB": 0.145,
-   "RB": 0.677,
-   "WR": 0.637,
+   "QB": 0.094,
+   "RB": 0.296,
+   "WR": 0.223,
    "TE": 0.363,
    "_starters": {
     "QB": [
@@ -710,13 +967,28 @@
     "TE": [
      "Chig Okonkwo"
     ]
+   },
+   "_recent": {
+    "QB": [
+     "Athan Kaliakmanis (2026 Rd 7)"
+    ],
+    "RB": [
+     "Robert Henry Jr. (rookie)",
+     "Jacory Croskey-Merritt (2025 Rd 7)",
+     "Devin Neal (2025 Rd 6)"
+    ],
+    "WR": [
+     "Antonio Williams (2026 Rd 3)",
+     "Jaden Bradley (rookie)"
+    ],
+    "TE": []
    }
   },
   "LAR": {
-   "QB": 0.532,
+   "QB": 0.16,
    "RB": 0.315,
-   "WR": 0.75,
-   "TE": 0.556,
+   "WR": 0.415,
+   "TE": 0.156,
    "_starters": {
     "QB": [
      "Ty Simpson"
@@ -732,13 +1004,27 @@
     "TE": [
      "Max Klare"
     ]
+   },
+   "_recent": {
+    "QB": [
+     "Ty Simpson (2026 Rd 1)"
+    ],
+    "RB": [],
+    "WR": [
+     "CJ Daniels (rookie)",
+     "Konata Mumpfield (2025 Rd 7)"
+    ],
+    "TE": [
+     "Dan Villari (rookie)",
+     "Max Klare (2026 Rd 2)"
+    ]
    }
   },
   "BUF": {
    "QB": 0.0,
    "RB": 0.073,
-   "WR": 0.532,
-   "TE": 0.169,
+   "WR": 0.346,
+   "TE": 0.134,
    "_starters": {
     "QB": [
      "Josh Allen"
@@ -754,12 +1040,22 @@
     "TE": [
      "Dalton Kincaid"
     ]
+   },
+   "_recent": {
+    "QB": [],
+    "RB": [],
+    "WR": [
+     "Skyler Bell (2026 Rd 4)"
+    ],
+    "TE": [
+     "Jackson Hawes (2025 Rd 5)"
+    ]
    }
   },
   "KC": {
-   "QB": 0.097,
-   "RB": 0.048,
-   "WR": 0.508,
+   "QB": 0.063,
+   "RB": 0.022,
+   "WR": 0.33,
    "TE": 0.637,
    "_starters": {
     "QB": [
@@ -776,13 +1072,26 @@
     "TE": [
      "Travis Kelce"
     ]
+   },
+   "_recent": {
+    "QB": [
+     "Garrett Nussmeier (2026 Rd 7)"
+    ],
+    "RB": [
+     "Jaydn Ott (rookie)",
+     "Emmett Johnson (2026 Rd 5)"
+    ],
+    "WR": [
+     "Cyrus Allen (2026 Rd 5)"
+    ],
+    "TE": []
    }
   },
   "PHI": {
-   "QB": 0.702,
+   "QB": 0.456,
    "RB": 0.536,
-   "WR": 0.653,
-   "TE": 0.315,
+   "WR": 0.196,
+   "TE": 0.126,
    "_starters": {
     "QB": [
      "Joe Milton"
@@ -798,13 +1107,25 @@
     "TE": [
      "Eli Stowers"
     ]
+   },
+   "_recent": {
+    "QB": [
+     "Cole Payton (2026 Rd 5)"
+    ],
+    "RB": [],
+    "WR": [
+     "Makai Lemon (2026 Rd 1)"
+    ],
+    "TE": [
+     "Eli Stowers (2026 Rd 2)"
+    ]
    }
   },
   "NYJ": {
-   "QB": 0.841,
+   "QB": 0.546,
    "RB": 0.169,
-   "WR": 0.242,
-   "TE": 0.218,
+   "WR": 0.051,
+   "TE": 0.044,
    "_starters": {
     "QB": [
      "Geno Smith"
@@ -820,13 +1141,27 @@
     "TE": [
      "Kenyon Sadiq"
     ]
+   },
+   "_recent": {
+    "QB": [
+     "Cade Klubnik (2026 Rd 4)"
+    ],
+    "RB": [],
+    "WR": [
+     "Malik McClain (rookie)",
+     "Omar Cooper Jr. (2026 Rd 1)"
+    ],
+    "TE": [
+     "Kenyon Sadiq (2026 Rd 1)",
+     "Mason Taylor (2025 Rd 2)"
+    ]
    }
   },
   "IND": {
-   "QB": 0.411,
-   "RB": 0.121,
-   "WR": 0.75,
-   "TE": 0.097,
+   "QB": 0.325,
+   "RB": 0.062,
+   "WR": 0.488,
+   "TE": 0.056,
    "_starters": {
     "QB": [
      "Anthony Richardson Sr."
@@ -842,12 +1177,27 @@
     "TE": [
      "Tyler Warren"
     ]
+   },
+   "_recent": {
+    "QB": [
+     "Riley Leonard (2025 Rd 6)"
+    ],
+    "RB": [
+     "Seth McGowan (2026 Rd 7)",
+     "DJ Giddens (2025 Rd 5)"
+    ],
+    "WR": [
+     "Deion Burks (2026 Rd 7)"
+    ],
+    "TE": [
+     "Tyler Warren (2025 Rd 1)"
+    ]
    }
   },
   "SEA": {
-   "QB": 0.46,
+   "QB": 0.322,
    "RB": 0.532,
-   "WR": 0.581,
+   "WR": 0.236,
    "TE": 0.46,
    "_starters": {
     "QB": [
@@ -864,12 +1214,24 @@
     "TE": [
      "AJ Barner"
     ]
+   },
+   "_recent": {
+    "QB": [
+     "Jalen Milroe (2025 Rd 3)"
+    ],
+    "RB": [],
+    "WR": [
+     "Ricky White III (2025 Rd 7)",
+     "Emmanuel Henderson Jr. (2026 Rd 6)",
+     "Tory Horton (2025 Rd 5)"
+    ],
+    "TE": []
    }
   },
   "LV": {
-   "QB": 0.242,
-   "RB": 0.097,
-   "WR": 0.677,
+   "QB": 0.073,
+   "RB": 0.036,
+   "WR": 0.223,
    "TE": 0.0,
    "_starters": {
     "QB": [
@@ -886,13 +1248,28 @@
     "TE": [
      "Brock Bowers"
     ]
+   },
+   "_recent": {
+    "QB": [
+     "Fernando Mendoza (2026 Rd 1)"
+    ],
+    "RB": [
+     "Ashton Jeanty (2025 Rd 1)",
+     "Mike Washington Jr. (2026 Rd 4)"
+    ],
+    "WR": [
+     "Jack Bech (2025 Rd 2)",
+     "Dont'e Thornton Jr. (2025 Rd 4)",
+     "Malik Benson (2026 Rd 6)"
+    ],
+    "TE": []
    }
   },
   "GB": {
-   "QB": 0.218,
-   "RB": 0.643,
-   "WR": 0.532,
-   "TE": 0.75,
+   "QB": 0.172,
+   "RB": 0.45,
+   "WR": 0.151,
+   "TE": 0.525,
    "_starters": {
     "QB": [
      "Jordan Love"
@@ -908,13 +1285,29 @@
     "TE": [
      "Luke Musgrave"
     ]
+   },
+   "_recent": {
+    "QB": [
+     "Cam Miller (2025 Rd 6)"
+    ],
+    "RB": [
+     "Kaleb Johnson (2025 Rd 3)"
+    ],
+    "WR": [
+     "Savion Williams (2025 Rd 3)",
+     "J. Michael Sturdivant (rookie)",
+     "Matthew Golden (2025 Rd 1)"
+    ],
+    "TE": [
+     "Tanner Arkin (rookie)"
+    ]
    }
   },
   "DEN": {
    "QB": 0.339,
-   "RB": 0.29,
-   "WR": 0.484,
-   "TE": 0.827,
+   "RB": 0.121,
+   "WR": 0.339,
+   "TE": 0.537,
    "_starters": {
     "QB": [
      "Bo Nix"
@@ -930,13 +1323,26 @@
     "TE": [
      "Evan Engram"
     ]
+   },
+   "_recent": {
+    "QB": [],
+    "RB": [
+     "RJ Harvey (2025 Rd 2)",
+     "Jonah Coleman (2026 Rd 4)"
+    ],
+    "WR": [
+     "Pat Bryant (2025 Rd 3)"
+    ],
+    "TE": [
+     "Dallen Bentley (2026 Rd 7)"
+    ]
    }
   },
   "MIA": {
-   "QB": 0.556,
-   "RB": 0.677,
-   "WR": 0.629,
-   "TE": 0.605,
+   "QB": 0.44,
+   "RB": 0.243,
+   "WR": 0.126,
+   "TE": 0.197,
    "_starters": {
     "QB": [
      "Malik Willis"
@@ -952,12 +1358,31 @@
     "TE": [
      "Greg Dulcich"
     ]
+   },
+   "_recent": {
+    "QB": [
+     "Kyle McCord (2025 Rd 6)"
+    ],
+    "RB": [
+     "DJ Herman (rookie)",
+     "Ollie Gordon II (2025 Rd 6)",
+     "Kaytron Allen (2026 Rd 6)"
+    ],
+    "WR": [
+     "Caleb Douglas (2026 Rd 3)",
+     "Chris Bell (2026 Rd 3)",
+     "Kevin Coleman Jr. (2026 Rd 5)"
+    ],
+    "TE": [
+     "Justin Joly (2026 Rd 5)",
+     "Will Kacmarek (2026 Rd 3)"
+    ]
    }
   },
   "MIN": {
    "QB": 0.855,
-   "RB": 0.75,
-   "WR": 0.605,
+   "RB": 0.525,
+   "WR": 0.296,
    "TE": 0.266,
    "_starters": {
     "QB": [
@@ -974,12 +1399,23 @@
     "TE": [
      "T.J. Hockenson"
     ]
+   },
+   "_recent": {
+    "QB": [],
+    "RB": [
+     "Max Bredeson (rookie)"
+    ],
+    "WR": [
+     "Tai Felton (2025 Rd 3)",
+     "Michael Briscoe (rookie)"
+    ],
+    "TE": []
    }
   },
   "DET": {
    "QB": 0.29,
    "RB": 0.024,
-   "WR": 0.242,
+   "WR": 0.134,
    "TE": 0.073,
    "_starters": {
     "QB": [
@@ -996,6 +1432,15 @@
     "TE": [
      "Sam LaPorta"
     ]
+   },
+   "_recent": {
+    "QB": [],
+    "RB": [],
+    "WR": [
+     "Isaac TeSlaa (2025 Rd 3)",
+     "Dominic Lovett (2025 Rd 7)"
+    ],
+    "TE": []
    }
   }
  },
@@ -1028,13 +1473,13 @@
    },
    "proj": {
     "round": 1,
-    "pick": 1,
-    "overall_pick": 1,
-    "team": "MIA",
-    "team_name": "Miami Dolphins",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png",
-    "need": 0.63,
-    "reach": 0.0
+    "pick": 2,
+    "overall_pick": 2,
+    "team": "LAC",
+    "team_name": "Los Angeles Chargers",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png",
+    "need": 0.26,
+    "reach": -1.0
    }
   },
   {
@@ -1072,13 +1517,13 @@
    },
    "proj": {
     "round": 1,
-    "pick": 4,
-    "overall_pick": 4,
-    "team": "ARI",
-    "team_name": "Arizona Cardinals",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
-    "need": 0.73,
-    "reach": 1.0
+    "pick": 1,
+    "overall_pick": 1,
+    "team": "MIA",
+    "team_name": "Miami Dolphins",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png",
+    "need": 0.44,
+    "reach": 4.0
    }
   },
   {
@@ -1109,13 +1554,13 @@
    },
    "proj": {
     "round": 1,
-    "pick": 5,
-    "overall_pick": 5,
-    "team": "PHI",
-    "team_name": "Philadelphia Eagles",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png",
-    "need": 0.65,
-    "reach": 1.0
+    "pick": 6,
+    "overall_pick": 6,
+    "team": "ATL",
+    "team_name": "Atlanta Falcons",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png",
+    "need": 0.34,
+    "reach": 0.0
    }
   },
   {
@@ -1153,7 +1598,7 @@
     "team": "BAL",
     "team_name": "Baltimore Ravens",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png",
-    "need": 0.74,
+    "need": 0.52,
     "reach": 2.0
    }
   },
@@ -1197,7 +1642,7 @@
     "team": "NYJ",
     "team_name": "New York Jets",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png",
-    "need": 0.84,
+    "need": 0.55,
     "reach": 1.0
    }
   },
@@ -1231,13 +1676,13 @@
    },
    "proj": {
     "round": 1,
-    "pick": 15,
-    "overall_pick": 15,
-    "team": "WSH",
-    "team_name": "Washington Commanders",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png",
-    "need": 0.64,
-    "reach": 0.0
+    "pick": 17,
+    "overall_pick": 17,
+    "team": "GB",
+    "team_name": "Green Bay Packers",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png",
+    "need": 0.15,
+    "reach": -2.0
    }
   },
   {
@@ -1270,13 +1715,13 @@
    },
    "proj": {
     "round": 1,
-    "pick": 16,
-    "overall_pick": 16,
-    "team": "CLE",
-    "team_name": "Cleveland Browns",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
-    "need": 0.58,
-    "reach": 2.0
+    "pick": 18,
+    "overall_pick": 18,
+    "team": "LAR",
+    "team_name": "Los Angeles Rams",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png",
+    "need": 0.16,
+    "reach": 0.0
    }
   },
   {
@@ -1302,13 +1747,13 @@
    },
    "proj": {
     "round": 1,
-    "pick": 19,
-    "overall_pick": 19,
-    "team": "NE",
-    "team_name": "New England Patriots",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png",
-    "need": 0.65,
-    "reach": 2.0
+    "pick": 21,
+    "overall_pick": 21,
+    "team": "NYG",
+    "team_name": "New York Giants",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png",
+    "need": 0.18,
+    "reach": 0.0
    }
   },
   {
@@ -1339,13 +1784,13 @@
    },
    "proj": {
     "round": 1,
-    "pick": 22,
-    "overall_pick": 22,
-    "team": "PIT",
-    "team_name": "Pittsburgh Steelers",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
-    "need": 0.56,
-    "reach": 0.0
+    "pick": 23,
+    "overall_pick": 23,
+    "team": "CIN",
+    "team_name": "Cincinnati Bengals",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png",
+    "need": 0.24,
+    "reach": -1.0
    }
   },
   {
@@ -1376,13 +1821,13 @@
    },
    "proj": {
     "round": 1,
-    "pick": 31,
-    "overall_pick": 31,
-    "team": "BUF",
-    "team_name": "Buffalo Bills",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
-    "need": 0.07,
-    "reach": -4.0
+    "pick": 30,
+    "overall_pick": 30,
+    "team": "CHI",
+    "team_name": "Chicago Bears",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png",
+    "need": 0.31,
+    "reach": -3.0
    }
   },
   {
@@ -1408,13 +1853,13 @@
    },
    "proj": {
     "round": 1,
-    "pick": 30,
-    "overall_pick": 30,
-    "team": "CHI",
-    "team_name": "Chicago Bears",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png",
-    "need": 0.82,
-    "reach": 0.0
+    "pick": 31,
+    "overall_pick": 31,
+    "team": "BUF",
+    "team_name": "Buffalo Bills",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
+    "need": 0.35,
+    "reach": -1.0
    }
   },
   {
@@ -1530,13 +1975,13 @@
    },
    "proj": {
     "round": 2,
-    "pick": 1,
-    "overall_pick": 33,
-    "team": "MIA",
-    "team_name": "Miami Dolphins",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png",
-    "need": 0.56,
-    "reach": 1.0
+    "pick": 2,
+    "overall_pick": 34,
+    "team": "LAC",
+    "team_name": "Los Angeles Chargers",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png",
+    "need": 0.36,
+    "reach": 0.0
    }
   },
   {
@@ -1572,7 +2017,7 @@
     "team": "BAL",
     "team_name": "Baltimore Ravens",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png",
-    "need": 0.59,
+    "need": 0.27,
     "reach": -1.0
    }
   },
@@ -1650,13 +2095,13 @@
    },
    "proj": {
     "round": 2,
-    "pick": 17,
-    "overall_pick": 49,
-    "team": "GB",
-    "team_name": "Green Bay Packers",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png",
-    "need": 0.75,
-    "reach": -2.0
+    "pick": 16,
+    "overall_pick": 48,
+    "team": "CLE",
+    "team_name": "Cleveland Browns",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
+    "need": 0.04,
+    "reach": -1.0
    }
   },
   {
@@ -1682,13 +2127,13 @@
    },
    "proj": {
     "round": 2,
-    "pick": 16,
-    "overall_pick": 48,
-    "team": "CLE",
-    "team_name": "Cleveland Browns",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
-    "need": 0.43,
-    "reach": 1.0
+    "pick": 18,
+    "overall_pick": 50,
+    "team": "LAR",
+    "team_name": "Los Angeles Rams",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png",
+    "need": 0.41,
+    "reach": -1.0
    }
   },
   {
@@ -1726,13 +2171,13 @@
    },
    "proj": {
     "round": 2,
-    "pick": 18,
-    "overall_pick": 50,
-    "team": "LAR",
-    "team_name": "Los Angeles Rams",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png",
-    "need": 0.53,
-    "reach": 1.0
+    "pick": 20,
+    "overall_pick": 52,
+    "team": "CAR",
+    "team_name": "Carolina Panthers",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png",
+    "need": 0.27,
+    "reach": -1.0
    }
   },
   {
@@ -1763,13 +2208,13 @@
    },
    "proj": {
     "round": 2,
-    "pick": 26,
-    "overall_pick": 58,
-    "team": "MIN",
-    "team_name": "Minnesota Vikings",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png",
-    "need": 0.6,
-    "reach": 1.0
+    "pick": 28,
+    "overall_pick": 60,
+    "team": "DEN",
+    "team_name": "Denver Broncos",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png",
+    "need": 0.34,
+    "reach": -1.0
    }
   },
   {
@@ -1805,7 +2250,7 @@
     "team": "BUF",
     "team_name": "Buffalo Bills",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
-    "need": 0.53,
+    "need": 0.21,
     "reach": 0.0
    }
   },
@@ -1837,13 +2282,13 @@
    },
    "proj": {
     "round": 3,
-    "pick": 1,
-    "overall_pick": 65,
-    "team": "MIA",
-    "team_name": "Miami Dolphins",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png",
-    "need": 0.68,
-    "reach": -1.0
+    "pick": 2,
+    "overall_pick": 66,
+    "team": "LAC",
+    "team_name": "Los Angeles Chargers",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png",
+    "need": 0.1,
+    "reach": -2.0
    }
   },
   {
@@ -1879,7 +2324,7 @@
     "team": "SF",
     "team_name": "San Francisco 49ers",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png",
-    "need": 0.85,
+    "need": 0.68,
     "reach": 2.0
    }
   },
@@ -1955,13 +2400,13 @@
    },
    "proj": {
     "round": 3,
-    "pick": 8,
-    "overall_pick": 72,
-    "team": "IND",
-    "team_name": "Indianapolis Colts",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png",
-    "need": 0.75,
-    "reach": 1.0
+    "pick": 10,
+    "overall_pick": 74,
+    "team": "LV",
+    "team_name": "Las Vegas Raiders",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png",
+    "need": 0.22,
+    "reach": -1.0
    }
   },
   {
@@ -1997,7 +2442,7 @@
     "team": "HOU",
     "team_name": "Houston Texans",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/hou.png",
-    "need": 0.73,
+    "need": 0.4,
     "reach": 0.0
    }
   },
@@ -2031,13 +2476,13 @@
    },
    "proj": {
     "round": 3,
-    "pick": 20,
-    "overall_pick": 84,
-    "team": "CAR",
-    "team_name": "Carolina Panthers",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png",
-    "need": 0.39,
-    "reach": 0.0
+    "pick": 21,
+    "overall_pick": 85,
+    "team": "NYG",
+    "team_name": "New York Giants",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png",
+    "need": 0.51,
+    "reach": -1.0
    }
   },
   {
@@ -2063,13 +2508,13 @@
    },
    "proj": {
     "round": 3,
-    "pick": 21,
-    "overall_pick": 85,
-    "team": "NYG",
-    "team_name": "New York Giants",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png",
-    "need": 0.46,
-    "reach": 0.0
+    "pick": 20,
+    "overall_pick": 84,
+    "team": "CAR",
+    "team_name": "Carolina Panthers",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png",
+    "need": 0.39,
+    "reach": 1.0
    }
   },
   {
@@ -2100,13 +2545,13 @@
    },
    "proj": {
     "round": 3,
-    "pick": 23,
-    "overall_pick": 87,
-    "team": "CIN",
-    "team_name": "Cincinnati Bengals",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png",
-    "need": 0.72,
-    "reach": -1.0
+    "pick": 22,
+    "overall_pick": 86,
+    "team": "PIT",
+    "team_name": "Pittsburgh Steelers",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
+    "need": 0.48,
+    "reach": 0.0
    }
   },
   {
@@ -2139,13 +2584,13 @@
    },
    "proj": {
     "round": 3,
-    "pick": 22,
-    "overall_pick": 86,
-    "team": "PIT",
-    "team_name": "Pittsburgh Steelers",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
-    "need": 0.75,
-    "reach": 3.0
+    "pick": 25,
+    "overall_pick": 89,
+    "team": "SEA",
+    "team_name": "Seattle Seahawks",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png",
+    "need": 0.32,
+    "reach": 0.0
    }
   },
   {
@@ -2170,7 +2615,7 @@
     "team": "MIN",
     "team_name": "Minnesota Vikings",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png",
-    "need": 0.36,
+    "need": 0.3,
     "reach": 0.0
    }
   },
@@ -2207,7 +2652,7 @@
     "team": "CHI",
     "team_name": "Chicago Bears",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png",
-    "need": 0.49,
+    "need": 0.26,
     "reach": -1.0
    }
   },
@@ -2239,7 +2684,7 @@
     "team": "SF",
     "team_name": "San Francisco 49ers",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png",
-    "need": 0.51,
+    "need": 0.41,
     "reach": 0.0
    }
   },

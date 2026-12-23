@@ -491,3 +491,77 @@ footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 2
 }
 .name-toggle button { padding: 6px 10px; }
 @media (max-width: 600px) { .actions { width: 100%; } .name-toggle { flex: 1; } .name-toggle button { flex: 1; } }
+
+/* ---------- rivals, record book, manager profiles ---------- */
+[data-mgr] { cursor: pointer; }
+.trophy[data-mgr]:hover, .champ[data-mgr]:hover { border-color: var(--accent); outline: 1px solid #2ee6a640; }
+.teamtag .tag.dim { font-size: 9px; padding: 2px 5px; color: var(--muted); font-weight: 700; }
+button.callout.rv { color: inherit; text-align: left; font: inherit; cursor: pointer; }
+button.callout.rv:hover { border-color: var(--accent); }
+.co-h { display: flex; align-items: center; gap: 8px; }
+.rv-pair { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 14px; }
+.rv-pair b { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tw { display: flex; flex-direction: column; gap: 8px; }
+.tw-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.tw-row:hover { border-color: var(--accent); }
+.tw-t { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.tw-t b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tw-t.r { justify-content: flex-end; text-align: right; }
+.tw-mid { display: flex; flex-direction: column; align-items: center; font-family: var(--display); font-size: 22px; line-height: 1.1; }
+.tw-mid .xs { font-family: var(--body); }
+.tw-note { grid-column: 1 / -1; text-align: center; }
+.rgrid td { padding: 0; min-width: 46px; }
+.rgrid td.l { padding: 4px 6px 4px 0; }
+.rgrid td.self { background: repeating-linear-gradient(45deg, #ffffff08 0 4px, transparent 4px 8px); }
+.rgrid td.na { padding: 6px 4px; }
+.rgrid td.b { padding: 6px 8px; font-weight: 700; }
+.cellbtn { width: 100%; padding: 7px 4px; background: none; border: 0; color: var(--text); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; border-radius: 6px; font-variant-numeric: tabular-nums; }
+.cellbtn:hover { outline: 2px solid var(--text); }
+.hav { background: none; border: 0; padding: 0; cursor: pointer; }
+.rgrid .teamtag span:not(.av) { max-width: 130px; }
+.nvl { display: flex; flex-direction: column; }
+.nv-row { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #24305a80; }
+.nv-row:last-child { border-bottom: 0; }
+.nv-chips, .mp-nv { display: flex; gap: 8px; flex-wrap: wrap; }
+.nv-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px 4px 8px; color: inherit; font: inherit; font-size: 13px; cursor: pointer; max-width: 100%; }
+.nv-chip span:not(.av) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 140px; }
+.nv-chip:hover { border-color: var(--accent); }
+.nv-none { padding: 4px 8px; }
+.rvrow { background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; padding: 0; }
+.rvrow:hover b { color: var(--accent); }
+.foot { margin: 4px 2px 18px; line-height: 1.5; }
+.rv-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin: 6px 0 4px; }
+.rv-side { display: flex; flex-direction: column; align-items: center; gap: 6px; background: none; border: 0; color: inherit; font: inherit; text-align: center; min-width: 0; }
+.rv-side b { font-size: 16px; overflow-wrap: anywhere; }
+.rv-side:hover b { color: var(--accent); }
+.rv-score { text-align: center; }
+.rv-score .big { font-family: var(--display); font-size: 44px; font-weight: 700; line-height: 1; }
+.rv-big { display: flex; flex-direction: column; gap: 6px; font-size: 13px; margin: 4px 0 8px; }
+.rb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.rb-box { background: var(--bg); border-radius: 12px; padding: 12px 14px; min-width: 0; }
+.rb-box h3 { margin: 0 0 8px; font-size: 14px; }
+.rb-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.rb-list li { display: grid; grid-template-columns: 18px 1fr; column-gap: 6px; }
+.rb-list li > .muted { grid-column: 2; }
+.rb-n { color: var(--muted); font-size: 12px; font-weight: 700; padding-top: 3px; grid-row: span 2; }
+.rb-main { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.rb-main .teamtag span:not(.av) { max-width: 150px; }
+.rb-val { font-family: var(--display); font-size: 19px; font-weight: 700; white-space: nowrap; }
+.link.pl { color: var(--text); display: inline-flex; align-items: center; gap: 6px; text-align: left; }
+.link.pl:hover { color: var(--accent); }
+.fins { letter-spacing: 2px; }
+.mp-trade { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; background: var(--bg); border-radius: 10px; padding: 10px 12px; margin-bottom: 6px; font-size: 14px; }
+.mp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 14px 0 6px; }
+.mp-l { font-size: 13px; padding: 4px 0; line-height: 1.45; }
+.mp-h2h { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; margin-top: 10px; }
+.mp-opp { display: flex; align-items: center; gap: 8px; background: var(--bg); border: 1px solid transparent; border-radius: 10px; padding: 6px 10px; color: inherit; font: inherit; font-size: 13px; cursor: pointer; min-width: 0; }
+.mp-opp .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+.mp-opp:hover { border-color: var(--accent); }
+.cups { font-size: 18px; letter-spacing: 2px; }
+@media (max-width: 600px) {
+  .nv-row { grid-template-columns: 1fr; gap: 6px; }
+  .rv-score .big { font-size: 34px; }
+  .tw-row { grid-template-columns: 1fr auto 1fr; padding: 8px; gap: 6px; }
+  .tw-t .av { display: none; }
+  .rgrid .teamtag span:not(.av) { max-width: 80px; }
+}

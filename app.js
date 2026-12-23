@@ -88,6 +88,10 @@ const TABS = [
   ['history', 'History'],
 ];
 
+const TAB_ICON = { overview: '🏠', divisions: '🌌', awards: '🏅', power: '⚡', teams: '👥', trades: '🤝', moves: '🔁', taxi: '🚕', picks: '🎟️', rivals: '⚔️', history: '📜' };
+const BNAV = ['overview', 'teams', 'trades', 'rivals'];
+const tabLabel = k => (TABS.find(t => t[0] === k) || [k, k])[1];
+
 // ---------- loading ----------
 function setLoading(msg) {
   $('#app').innerHTML = `<div class="loading"><div class="spinner"></div><p>${esc(msg)}</p></div>`;
@@ -364,13 +368,51 @@ function render() {
       </div>
     </header>
     <nav class="tabs">${TABS.map(([k, label]) => `<button data-tab="${k}" class="${S.tab === k ? 'on' : ''}">${label}</button>`).join('')}</nav>
+    <div class="ptitle"><span>${TAB_ICON[S.tab] || ''}</span>${esc(tabLabel(S.tab))}</div>
     <main id="view">${renderTab()}</main>
+    <nav class="bnav">${BNAV.map(k => `<button data-tab="${k}" class="${S.tab === k ? 'on' : ''}"><span class="bi">${TAB_ICON[k]}</span><span>${k === 'overview' ? 'Home' : esc(tabLabel(k))}</span></button>`).join('')}
+      <button id="more" class="${BNAV.includes(S.tab) ? '' : 'on'}"><span class="bi">${BNAV.includes(S.tab) ? '☰' : TAB_ICON[S.tab]}</span><span>${BNAV.includes(S.tab) ? 'More' : esc(tabLabel(S.tab))}</span></button>
+    </nav>
     <footer>Data from Sleeper's public API · ${S.week ? `through week ${S.week}` : 'pre-season'} · updated ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</footer>`;
   afterRender();
 }
 
+function jumpChips() {
+  const view = $('#view'); if (!view) return;
+  view.querySelector('.jump')?.remove();
+  // each card's own heading, plus section headings like the Awards groups
+  const cards = [];
+  for (const h of view.querySelectorAll('.card h2, h3.sect')) {
+    const box = h.matches('h3.sect') ? h : h.closest('.card');
+    if (!box || box.parentElement.closest('.card') || cards.some(c => c.box === box)) continue;
+    cards.push({ box, label: h.textContent.replace(/^record book · /i, '').trim() });
+  }
+  if (cards.length < 4) return;
+  cards.forEach((c, i) => { c.box.id ||= `sec-${S.tab}-${i}`; c.box.classList.add('jtarget'); c.id = c.box.id; });
+  const lab = c => c.label;
+  const nav = document.createElement('nav');
+  nav.className = 'jump';
+  nav.innerHTML = cards.map(c => `<button data-jump="${c.id}">${esc(lab(c))}</button>`).join('');
+  view.prepend(nav);
+  spyChips();
+}
+// light up the chip for the section on screen
+function spyChips() {
+  const nav = document.querySelector('.jump'); if (!nav) return;
+  const btns = [...nav.querySelectorAll('button')];
+  let cur = btns[0];
+  for (const b of btns) { const t = document.getElementById(b.dataset.jump); if (t && t.getBoundingClientRect().top < 120) cur = b; }
+  if (cur && !cur.classList.contains('on')) {
+    btns.forEach(b => b.classList.toggle('on', b === cur));
+    nav.scrollTo({ left: cur.offsetLeft - 12, behavior: 'smooth' });
+  }
+}
+let spyRaf = 0;
+window.addEventListener('scroll', () => { if (!spyRaf) spyRaf = requestAnimationFrame(() => { spyRaf = 0; spyChips(); }); }, { passive: true });
+
 function afterRender() {
   try { document.querySelector('.tabs .on')?.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch { /* older browsers */ }
+  jumpChips();
   if (!S.scrollTo) return;
   const el = document.getElementById(S.scrollTo);
   if (!el) return; // trade data may still be loading; try again on the next render
@@ -2741,6 +2783,22 @@ function openManager(uid) {
   document.body.classList.add('noscroll');
 }
 
+// phone: every tab, plus the header controls, in one sheet
+function openMore() {
+  document.querySelector('.sheet')?.remove();
+  const el = document.createElement('div');
+  el.className = 'sheet';
+  el.innerHTML = `<div class="drawer-bg" data-sheet=""></div>
+    <div class="sheet-panel">
+      <div class="sheet-grip"></div>
+      <div class="sheet-grid">${TABS.map(([k, label]) => `<button data-sheet="${k}" class="${S.tab === k ? 'on' : ''}"><span class="bi">${TAB_ICON[k]}</span><span>${k === 'overview' ? 'Home' : esc(label)}</span></button>`).join('')}</div>
+      <div class="sheet-row"><span class="muted xs">Show teams by</span><div class="seg name-toggle"><button data-nm="team" class="${S.nameMode !== 'owner' ? 'on' : ''}">Team name</button><button data-nm="owner" class="${S.nameMode === 'owner' ? 'on' : ''}">Owner</button></div></div>
+      <div class="sheet-row"><button class="ghost" id="refresh">↻ Refresh data</button><button class="ghost" id="switch">Switch league</button></div>
+    </div>`;
+  document.body.appendChild(el);
+  document.body.classList.add('noscroll');
+}
+
 // ---------- setup (pick a league) ----------
 function renderSetup(msg = '') {
   $('#app').innerHTML = `<div class="setup">
@@ -2818,8 +2876,11 @@ async function openLeague(id) {
 
 // ---------- events ----------
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-mgr],[data-rival],[data-nm],[data-ledger],[data-tpr],#moreMoves,[data-pclose],[data-matchup],[data-trade],[data-player],[data-tab],[data-team],[data-txf],[data-league],[data-close],#refresh,#switch');
+  const el = e.target.closest('#more,[data-jump],[data-sheet],[data-mgr],[data-rival],[data-nm],[data-ledger],[data-tpr],#moreMoves,[data-pclose],[data-matchup],[data-trade],[data-player],[data-tab],[data-team],[data-txf],[data-league],[data-close],#refresh,#switch');
   if (!el) return;
+  if (el.id === 'more') return openMore();
+  if (el.dataset.jump) { const t = document.getElementById(el.dataset.jump); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 58, behavior: 'smooth' }); return; }
+  if (el.dataset.sheet != null) { document.querySelector('.sheet')?.remove(); document.body.classList.remove('noscroll'); if (el.dataset.sheet) { el.dataset.tab = el.dataset.sheet; } else return; }
   if (el.matches('[data-pclose]')) { el.closest('.pmodal')?.remove(); if (!document.querySelector('.pmodal') && $('#drawer').hidden) document.body.classList.remove('noscroll'); return; }
   if (el.dataset.mgr) { e.preventDefault(); return openManager(el.dataset.mgr); }
   if (el.dataset.rival) { const [a, b] = el.dataset.rival.split('|'); return openRivalry(a, b); }
@@ -2829,17 +2890,21 @@ document.addEventListener('click', e => {
   if (el.dataset.player) return openPlayer(el.dataset.player);
   if (el.matches('[data-close]')) return closeDrawer();
   if (el.id === 'refresh') return openLeague(S.league.league_id);
+  if (el.closest('.sheet') && (el.dataset.nm || el.id === 'refresh' || el.id === 'switch')) { document.querySelector('.sheet')?.remove(); document.body.classList.remove('noscroll'); }
   if (el.dataset.nm) {
     S.nameMode = el.dataset.nm; store.set('nameMode', S.nameMode);
     buildTeams(); computeStats(); S.history = S.history; render(); return;
   }
-  if (el.dataset.tpr) { S.tprMode = el.dataset.tpr; $('#view').innerHTML = renderTab(); return; }
-  if (el.id === 'moreMoves') { S.movesAll = true; $('#view').innerHTML = renderTab(); return; }
+  if (el.dataset.tpr) { S.tprMode = el.dataset.tpr; $('#view').innerHTML = renderTab(); jumpChips(); return; }
+  if (el.id === 'moreMoves') { S.movesAll = true; $('#view').innerHTML = renderTab(); jumpChips(); return; }
   if (el.id === 'switch') { clearInterval(liveTimer); store.del('leagueId'); history.replaceState(null, '', location.pathname); return renderSetup(); }
   if (el.dataset.league) return openLeague(el.dataset.league);
   if (el.dataset.team) { e.preventDefault(); document.querySelectorAll('.pmodal.mgr').forEach(x => x.remove()); return openTeam(Number(el.dataset.team)); }
-  if (el.dataset.txf) { S.txFilter = el.dataset.txf; $('#view').innerHTML = renderTab(); return; }
-  if (el.dataset.tab) { S.tab = el.dataset.tab; closePlayer(true); closeDrawer(); render(); window.scrollTo(0, 0); }
+  if (el.dataset.txf) { S.txFilter = el.dataset.txf; $('#view').innerHTML = renderTab(); jumpChips(); return; }
+  if (el.dataset.tab) {
+    if (el.closest('.bnav') && S.tab === el.dataset.tab) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    S.tab = el.dataset.tab; closePlayer(true); closeDrawer(); render(); window.scrollTo(0, 0);
+  }
 });
 document.addEventListener('submit', e => {
   e.preventDefault();
@@ -2847,7 +2912,7 @@ document.addEventListener('submit', e => {
   if (e.target.id === 'idForm') { const id = $('#leagueId').value.trim(); if (id) openLeague(id); }
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { if (document.querySelector('.pmodal')) closePlayer(); else closeDrawer(); }
+  if (e.key === 'Escape') { if (document.querySelector('.sheet')) { document.querySelector('.sheet').remove(); document.body.classList.remove('noscroll'); } else if (document.querySelector('.pmodal')) closePlayer(); else closeDrawer(); }
   if (e.key === 'Enter' && e.target.dataset?.player) openPlayer(e.target.dataset.player);
 });
 

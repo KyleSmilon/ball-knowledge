@@ -2968,8 +2968,11 @@ function viewDraftClass() {
         <span class="mock-tm">${teamTag(m.owner.rid)}${m.owner.rid !== m.orig.rid ? `<span class="muted xs">via ${esc(m.orig.name)}</span>` : ''}</span>
         <span class="mock-p" title="${m.need != null ? `${esc(m.owner.name)}'s ${m.p.pos} need: ${Math.round(m.need * 100)}/100` : ''}">${posBadge(m.p.pos)} <b>${esc(m.p.name)}</b> <span class="muted xs">${esc(m.p.college_abbr || m.p.college)}</span>${m.need >= 0.6 ? ' <span class="need-tag">need</span>' : ''}</span>
       </div>`).join('')}</div>
-      <details class="needs-wrap"><summary class="muted xs">Show each team's roster needs</summary>${needsTable()}</details>
       <p class="muted xs note">Each team takes the best prospect left on ESPN's board, but moves a position up its list when its starters there are weak or old next to the rest of the league (mostly whether it has enough players who start in the NFL to fill its lineup${S.league.roster_positions?.includes('SUPER_FLEX') ? ', counting superflex as a second QB spot' : ''}, then dynasty value and age), and down when it's set there. <span class="need-tag">need</span> marks a pick that fills a hole. The No. 1 player on ESPN's whole board always goes first. Projected order: non-playoff teams worst record first, then playoff teams by how far they went, champion last. Traded picks go to whoever owns them now.</p>
+    </div>
+    <div class="card" id="rosterNeeds">
+      <div class="card-h"><h2>Roster needs</h2><span class="muted xs">What drives the mock: real NFL starters at each spot vs what the lineup needs</span></div>
+      ${needsTable()}
     </div>` : ''}`;
 }
 

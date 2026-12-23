@@ -100,7 +100,7 @@ function setLoading(msg) {
 
 async function loadPlayers() {
   const cached = await idbGet('players');
-  if (cached && Date.now() - cached.ts < PLAYER_TTL) return cached.data;
+  if (cached && cached.v === 2 && Date.now() - cached.ts < PLAYER_TTL) return cached.data;
   setLoading('Downloading the NFL player list (about once a day)…');
   try {
     const raw = await get('/players/nfl');
@@ -113,9 +113,10 @@ async function loadPlayers() {
         a: p.age ?? null,
         x: p.years_exp ?? null,
         inj: p.injury_status || '',
+        d: p.depth_chart_order ?? null,
       };
     }
-    await idbSet('players', { ts: Date.now(), data });
+    await idbSet('players', { v: 2, ts: Date.now(), data });
     return data;
   } catch (e) {
     if (cached) return cached.data; // stale beats nothing
@@ -2830,23 +2831,38 @@ function leagueSlots() {
   }
   return Object.fromEntries(Object.entries(c).map(([k, v]) => [k, Math.max(1, Math.round(v))]));
 }
+// Does this player start for his NFL team? (an injured starter still counts: he's coming back)
+const NFL_START_DEPTH = { QB: 1, RB: 1, WR: 3, TE: 1 };
+function nflStarter(pid) {
+  const p = P(pid), lim = NFL_START_DEPTH[p.pos];
+  if (!lim || !p.t || p.t === 'FA') return 0;
+  if (p.d != null && p.d <= lim) return 1;
+  if (p.pos === 'RB' && p.d === 2) return 0.5;                     // the other half of a committee
+  if (/IR|Out|PUP/i.test(p.inj || '') && playerValue(pid) >= 2500) return 1; // hurt, but it's his job
+  if (p.d == null && playerValue(pid) >= 3500) return 1;           // no depth chart yet (offseason)
+  return 0;
+}
 function leagueNeeds() {
   if (S.lgNeeds) return S.lgNeeds;
   const slots = leagueSlots(), out = {};
-  const room = t => { const r = {}; for (const p of t.players) { const pos = P(p).pos; if (slots[pos]) (r[pos] ||= []).push({ v: playerValue(p), a: P(p).a ?? 26 }); } for (const k in r) r[k].sort((a, b) => b.v - a.v); return r; };
+  const room = t => { const r = {}; for (const p of t.players) { const pos = P(p).pos; if (slots[pos]) (r[pos] ||= []).push({ v: playerValue(p), a: P(p).a ?? 26, s: nflStarter(p) }); } for (const k in r) r[k].sort((a, b) => b.v - a.v); return r; };
   const rooms = Object.fromEntries(S.teams.map(t => [t.rid, room(t)]));
   for (const [pos, n] of Object.entries(slots)) {
-    for (let i = 0; i < n; i++) {
-      const league = S.teams.map(t => rooms[t.rid][pos]?.[i]?.v || 0).sort((a, b) => a - b);
-      for (const t of S.teams) {
-        const st = rooms[t.rid][pos]?.[i];
-        const below = league.filter(v => v < (st?.v || 0)).length / Math.max(1, league.length - 1);
-        const age = st ? Math.min(1, Math.max(0, (st.a - LG_OLD[pos] + 1) / 4)) : 1;
-        ((out[t.rid] ||= {})[pos] ||= []).push(0.75 * (1 - below) + 0.25 * age);
-      }
+    // how good their best n are next to everyone else's best n
+    const top = t => avg(Array.from({ length: n }, (_, i) => rooms[t.rid][pos]?.[i]?.v || 0));
+    const league = S.teams.map(top).sort((a, b) => a - b);
+    for (const t of S.teams) {
+      const list = rooms[t.rid][pos] || [];
+      // 1) enough real NFL starters to fill every lineup spot (plus one to cover byes/injuries)?
+      const starters = sum(list.map(x => x.s));
+      const short = Math.max(0, Math.min(1, (n + 1 - starters) / (n + 1)));
+      // 2) how good they are, and 3) how old the ones they lean on are
+      const below = league.filter(v => v < top(t)).length / Math.max(1, league.length - 1);
+      const lean = list.filter(x => x.s).slice(0, n);
+      const age = lean.length ? avg(lean.map(x => Math.min(1, Math.max(0, (x.a - LG_OLD[pos] + 1) / 4)))) : 1;
+      (out[t.rid] ||= {})[pos] = 0.55 * short + 0.3 * (1 - below) + 0.15 * age;
     }
   }
-  for (const rid in out) for (const pos in out[rid]) { const v = out[rid][pos]; out[rid][pos] = 0.5 * Math.max(...v) + 0.5 * avg(v); }
   return (S.lgNeeds = out);
 }
 const LG_REACH = { QB: 8, RB: 4, WR: 5, TE: 3 };
@@ -2910,7 +2926,7 @@ function viewDraftClass() {
         <span class="mock-tm">${teamTag(m.owner.rid)}${m.owner.rid !== m.orig.rid ? `<span class="muted xs">via ${esc(m.orig.name)}</span>` : ''}</span>
         <span class="mock-p" title="${m.need != null ? `${esc(m.owner.name)}'s ${m.p.pos} need: ${Math.round(m.need * 100)}/100` : ''}">${posBadge(m.p.pos)} <b>${esc(m.p.name)}</b> <span class="muted xs">${esc(m.p.college_abbr || m.p.college)}</span>${m.need >= 0.6 ? ' <span class="need-tag">need</span>' : ''}</span>
       </div>`).join('')}</div>
-      <p class="muted xs note">Each team takes the best prospect left on ESPN's board, but moves a position up its list when its starters there are weak or old next to the rest of the league (by dynasty value, ${S.league.roster_positions?.includes('SUPER_FLEX') ? 'counting superflex as a second QB spot' : 'one QB spot'}), and down when it's set there. <span class="need-tag">need</span> marks a pick that fills a hole. Projected order: non-playoff teams worst record first, then playoff teams by how far they went, champion last. Traded picks go to whoever owns them now.</p>
+      <p class="muted xs note">Each team takes the best prospect left on ESPN's board, but moves a position up its list when its starters there are weak or old next to the rest of the league (mostly whether it has enough players who start in the NFL to fill its lineup${S.league.roster_positions?.includes('SUPER_FLEX') ? ', counting superflex as a second QB spot' : ''}, then dynasty value and age), and down when it's set there. <span class="need-tag">need</span> marks a pick that fills a hole. Projected order: non-playoff teams worst record first, then playoff teams by how far they went, champion last. Traded picks go to whoever owns them now.</p>
     </div>` : ''}`;
 }
 

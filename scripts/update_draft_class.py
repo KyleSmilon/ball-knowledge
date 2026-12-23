@@ -140,7 +140,8 @@ def team_needs(year):
     rooms = {}
     for pid, p in players.items():
         team, pos = p.get("team"), p.get("position")
-        if not team or pos not in SLOTS or p.get("status") not in ("Active", "Injured Reserve", None):
+        # injured players count (Sleeper marks IR as status "Inactive"); practice squads don't
+        if not team or pos not in SLOTS or p.get("status") == "Practice Squad":
             continue
         v = (vals.get(pid) or [0, 0])[1]   # 1QB value: the NFL doesn't play superflex
         # recent draft investment: picks from the last two drafts, higher picks count more

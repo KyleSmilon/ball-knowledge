@@ -1864,7 +1864,10 @@ function computeOutlook() {
     const rank = S.doneWeeks.length ? t.powerRank : valueRank(t.rid);
     const pp = n > 1 ? 1 - (rank - 1) / (n - 1) : 0.5;
     let label = pp >= 0.6 ? 'Contender' : pp <= 0.35 ? 'Rebuilding' : 'Middle';
-    if (label === 'Middle' && fut >= 0.5) label = 'Rebuilding';
+    // a middle team leaning on picks and youth is rebuilding only if it's also losing;
+    // a winning team that happens to hold picks is still trying to win now
+    const games = t.w + t.l + t.t, losing = games ? (t.w + t.t / 2) / games < 0.5 : true;
+    if (label === 'Middle' && fut >= 0.5 && losing) label = 'Rebuilding';
     out[t.rid] = { label, pv, kv, total, fut };
   }
   [...S.teams].sort((a, b) => out[b.rid].total - out[a.rid].total).forEach((t, i) => { out[t.rid].rank = i + 1; });
@@ -1874,7 +1877,7 @@ function outlookTag(rid) {
   const o = computeOutlook()[rid];
   if (!o) return '';
   const icon = { Contender: '🏆', Middle: '⚖️', Rebuilding: '🔨' }[o.label];
-  return `<span class="olk ${o.label.toLowerCase()}" title="${Math.round(o.fut * 100)}% of their value is in picks and players 24 or younger">${icon} ${o.label}</span>`;
+  return `<span class="olk ${o.label.toLowerCase()}" title="${esc({ Contender: 'Top 40% of the power rankings', Middle: 'Middle of the power rankings', Rebuilding: 'Bottom third of the power rankings, or a losing record with most value in picks and young players' }[o.label])}. ${Math.round(o.fut * 100)}% of their value is in picks and players 24 or younger.">${icon} ${o.label}</span>`;
 }
 function valuesNote() {
   return DPV ? `Trade values: DynastyProcess (${S.league.roster_positions?.includes('SUPER_FLEX') ? 'superflex' : '1QB'}), updated ${esc(DPV.date)}.` : 'Trade values unavailable: values.js is missing.';
@@ -1891,7 +1894,7 @@ function valueRankCard() {
       <div>${teamTag(t.rid)}<div class="muted xs">${outlookTag(t.rid)} · ${Math.round(x.fut * 100)}% future</div></div>
       <div class="vbar"><span class="pl" style="width:${x.pv / max * 100}%"></span><span class="pk" style="width:${x.kv / max * 100}%"></span></div>
       <b>${kfmt(x.total)}</b></div>`; }).join('')}</div>
-    <p class="muted xs note"><span class="key pl"></span> players <span class="key pk"></span> draft picks. Outlook comes from power rank and how much value sits in picks and players 24 or younger.</p>
+    <p class="muted xs note"><span class="key pl"></span> players <span class="key pk"></span> draft picks. Outlook: <b>Contender</b> is the top 40% of the power rankings and <b>Rebuilding</b> the bottom third. A middle team counts as rebuilding only with a losing record and most of its value in picks and players 24 or younger.</p>
   </div>`;
 }
 

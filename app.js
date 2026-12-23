@@ -593,7 +593,7 @@ function weekPairs(list) {
 }
 function seedOrder(n) { let o = [1]; while (o.length < n) { const m = o.length * 2 + 1; o = o.flatMap(s => [s, m - s]); } return o; }
 
-function simulateOdds(asOf, sims) {
+function simulateOdds(asOf, sims, useBracket = true) {
   const st = S.league.settings || {};
   const rids = S.teams.map(t => t.rid), div = Object.fromEntries(S.teams.map(t => [t.rid, t.div || 0]));
   const P = S.playoffTeams, N = 2 ** Math.ceil(Math.log2(P)), byes = N - P;
@@ -615,18 +615,19 @@ function simulateOdds(asOf, sims) {
   }
   const all = rids.flatMap(r => base[r].sc);
   const lgMu = all.length ? avg(all) : 115;
-  const resid = rids.flatMap(r => { const m = avg(base[r].sc); return base[r].sc.map(x => x - m); });
-  const lgSd = resid.length > 8 ? Math.sqrt(avg(resid.map(x => x * x))) : 25;
+  // week-to-week swing: needs at least two scores per team to mean anything
+  const resid = rids.filter(r => base[r].sc.length >= 2).flatMap(r => { const m = avg(base[r].sc); return base[r].sc.map(x => x - m); });
+  const lgSd = resid.length >= 24 ? Math.max(18, Math.sqrt(avg(resid.map(x => x * x)) * resid.length / Math.max(1, resid.length - rids.length))) : Math.max(25, lgMu * 0.2);
   const K = 4, model = {};
   for (const r of rids) {
     const sc = base[r].sc, n = sc.length, m = n ? avg(sc) : lgMu;
     const v = n > 1 ? avg(sc.map(x => (x - m) ** 2)) : lgSd ** 2;
-    model[r] = { mu: (n * m + K * lgMu) / (n + K), sd: Math.max(12, Math.sqrt((n * v + K * lgSd ** 2) / (n + K))) };
+    model[r] = { mu: (n * m + K * lgMu) / (n + K), sd: Math.max(18, Math.sqrt((n * v + K * lgSd ** 2) / (n + K))) };
   }
   const schedule = range(asOf + 1, S.rsEnd).map(w => weekPairs((S.matchups[w] || []).length ? S.matchups[w] : S.future?.[w]));
 
   // once the regular season is over, play from the real bracket
-  const inPlayoffs = asOf >= S.rsEnd && (S.bracket || []).length;
+  const inPlayoffs = useBracket && asOf >= S.rsEnd && (S.bracket || []).length;
   const known = {};
   let alive0 = null, current = null;
   if (inPlayoffs) {
@@ -732,7 +733,7 @@ function getOddsTrend() {
   if (S.oddsTrend) return S.oddsTrend;
   const last = Math.min(S.rsEnd, Math.max(0, ...S.doneWeeks));
   const weeks = range(0, last);
-  return (S.oddsTrend = { weeks, by: weeks.map(w => simulateOdds(w, 1500)) });
+  return (S.oddsTrend = { weeks, by: weeks.map(w => simulateOdds(w, 1500, false)) });
 }
 // simulations can't prove a clinch, so the extremes read >99% and <1%
 const oddsPct = x => x >= 0.995 ? '>99%' : x <= 0.005 ? '<1%' : `${Math.round(x * 100)}%`;

@@ -92,21 +92,101 @@ def nfl_order(year):
     return teams
 
 
+# ---------- NFL team needs (offense), from Sleeper rosters + DynastyProcess values ----------
+SLEEPER_TO_ESPN = {"WAS": "WSH"}
+SLOTS = {"QB": 1, "RB": 1, "WR": 3, "TE": 1}
+OLD = {"QB": 34, "RB": 28, "WR": 30, "TE": 31}       # age when a starter starts to look like a need
+REACH = {"QB": 14, "RB": 5, "WR": 8, "TE": 5}          # how many board spots a team will reach at most
+DEFENSE_REACH = 3                                     # defense needs aren't modeled: an average nudge
+
+
+def load_values():
+    path = os.path.join(os.path.dirname(__file__), "..", "values.js")
+    try:
+        txt = open(path).read()
+        return json.loads(txt[txt.index("{"):txt.rindex("}") + 1]).get("p", {})
+    except Exception:
+        return {}
+
+
+def team_needs():
+    """0 (set) to 1 (desperate) for QB/RB/WR/TE on every NFL team."""
+    players = get("https://api.sleeper.app/v1/players/nfl") or {}
+    vals = load_values()
+    rooms = {}
+    for pid, p in players.items():
+        team, pos = p.get("team"), p.get("position")
+        if not team or pos not in SLOTS or p.get("status") not in ("Active", "Injured Reserve", None):
+            continue
+        v = (vals.get(pid) or [0, 0])[1]   # 1QB value: the NFL doesn't play superflex
+        rooms.setdefault(SLEEPER_TO_ESPN.get(team, team), {}).setdefault(pos, []).append({"v": v, "age": p.get("age") or 26, "name": p.get("full_name")})
+    # a team's starters at each spot, ranked against every other team's
+    starters = {}
+    for team, room in rooms.items():
+        for pos, n in SLOTS.items():
+            best = sorted(room.get(pos, []), key=lambda x: -x["v"])[:n]
+            best += [{"v": 0, "age": 26, "name": None}] * (n - len(best))
+            starters[(team, pos)] = best
+    needs = {}
+    for pos, n in SLOTS.items():
+        for slot in range(n):
+            league = sorted(starters[(t, pos)][slot]["v"] for t in rooms)
+            for team in rooms:
+                st = starters[(team, pos)][slot]
+                below = sum(1 for v in league if v < st["v"]) / max(1, len(league) - 1)
+                quality = 1 - below                                       # weakest starter in the NFL -> 1
+                age = min(1, max(0, (st["age"] - OLD[pos] + 1) / 4)) if st["name"] else 1
+                needs.setdefault(team, {}).setdefault(pos, []).append(0.75 * quality + 0.25 * age)
+    out = {}
+    for team, d in needs.items():
+        # for WR the weakest of the top three matters most; elsewhere it's the one starter
+        out[team] = {pos: round(max(v) if pos == "WR" else v[0], 3) for pos, v in d.items()}
+        out[team]["_starters"] = {pos: [x["name"] for x in starters[(team, pos)] if x["name"]] for pos in SLOTS}
+    return out
+
+
+def mock_draft(order, board, needs, rounds=3):
+    """Pick by pick: best player available, nudged toward a team's offensive needs."""
+    avail = sorted([b for b in board if b.get("overall")], key=lambda b: b["overall"])
+    need = {t["abbr"]: {k: v for k, v in (needs.get(t["abbr"]) or {}).items() if not k.startswith("_")} for t in order}
+    picks, n = {}, len(order)
+    for rd in range(rounds):
+        for i, t in enumerate(order):
+            if not avail:
+                return picks
+            top = avail[0]["overall"]
+            window = [b for b in avail if b["overall"] <= top + 16]
+            nd = need.get(t["abbr"], {})
+            def score(b):
+                bonus = REACH[b["pos"]] * nd.get(b["pos"], 0.5) if b["pos"] in REACH else DEFENSE_REACH
+                return b["overall"] - bonus
+            pick = min(window, key=score)
+            avail.remove(pick)
+            before = nd.get(pick["pos"]) if pick["pos"] in nd else None
+            if pick["pos"] in nd:
+                nd[pick["pos"]] *= 0.25 if pick["pos"] != "WR" else 0.6   # filled (WR rooms take two)
+            picks[pick["id"]] = {"round": rd + 1, "pick": i + 1, "overall_pick": rd * n + i + 1, "team": t["abbr"],
+                                 "team_name": t["name"], "logo": t["logo"], "need": round(before, 2) if before is not None else None,
+                                 "reach": pick["overall"] - (rd * n + i + 1)}
+    return picks
+
+
 def main():
     year = int(sys.argv[1]) if len(sys.argv) > 1 else class_year(dt.date.today())
     board = get(f"{CORE}/leagues/nfl/seasons/{year}/draft/athletes?limit=1000")
     if not board or not board.get("items"):
         print(f"No {year} draft board on ESPN yet; keeping the old file.")
         return
-    colleges, players = {}, []
+    colleges, players, board_all = {}, [], []
     for item in board["items"]:
         a = get(item["$ref"])
         if not a:
             continue
         pos = (a.get("position") or {}).get("abbreviation")
+        attrs = {x.get("name"): x.get("value") for x in a.get("attributes", [])}
+        board_all.append({"id": a.get("id"), "pos": pos, "overall": attrs.get("overall")})
         if pos not in OFFENSE:
             continue
-        attrs = {x.get("name"): x.get("value") for x in a.get("attributes", [])}
         cref = (a.get("college") or {}).get("$ref")
         if cref and cref not in colleges:
             c = get(cref) or {}
@@ -126,21 +206,20 @@ def main():
         })
         time.sleep(0.05)
     players.sort(key=lambda p: (p["overall"] or 9999, p["pos_rank"] or 99))
-    # each prospect goes at the pick that matches his ESPN overall rank (best player available)
+    # mock the NFL draft: projected order, best available nudged toward each team's needs
     order = nfl_order(year)
-    n = len(order)
+    needs = team_needs() if order else {}
+    picks = mock_draft(order, board_all, needs) if order else {}
     for p in players:
-        ov = int(p["overall"] or 0)
-        if n and 0 < ov <= n * 7:
-            t = order[(ov - 1) % n]
-            p["proj"] = {"round": (ov - 1) // n + 1, "pick": (ov - 1) % n + 1, "overall_pick": ov,
-                         "team": t["abbr"], "team_name": t["name"], "logo": t["logo"]}
+        if p["id"] in picks:
+            p["proj"] = picks[p["id"]]
     data = {
         "year": year,
         "updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
         "source": "ESPN draft board",
         "board_size": len(board["items"]),
         "nfl_order": order,
+        "needs": {t: {k: v for k, v in d.items()} for t, d in needs.items()},
         "players": players,
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

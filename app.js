@@ -2860,7 +2860,9 @@ function leagueNeeds() {
       const below = league.filter(v => v < top(t)).length / Math.max(1, league.length - 1);
       const lean = list.filter(x => x.s).slice(0, n);
       const age = lean.length ? avg(lean.map(x => Math.min(1, Math.max(0, (x.a - LG_OLD[pos] + 1) / 4)))) : 1;
-      (out[t.rid] ||= {})[pos] = 0.55 * short + 0.3 * (1 - below) + 0.15 * age;
+      // a hole is a missing starter; an aging room is half a hole
+      const hole = Math.max(short, 0.6 * age);
+      (out[t.rid] ||= {})[pos] = { need: 0.6 * hole + 0.25 * (1 - below) + 0.15 * age, hole };
     }
   }
   return (S.lgNeeds = out);
@@ -2902,11 +2904,16 @@ function viewDraftClass() {
     const owner = ownerOf(rd, t.rid), nd = needs[owner.rid] || {};
     const top = pool[0].overall ?? 999;
     const window = pool.filter(p => (p.overall ?? 999) <= top + 14);
-    const score = p => (p.overall ?? 999) - (LG_REACH[p.pos] || 0) * (1.6 * (nd[p.pos] ?? 0.5) - 0.5);
+    // a hole moves a position up the board; a position the team can already fill (plus a backup) moves well down
+    const score = p => {
+      const x = nd[p.pos], R = LG_REACH[p.pos] || 0;
+      if (!x) return p.overall ?? 999;
+      return (p.overall ?? 999) - (x.hole > 0.05 ? R * (0.4 + x.hole) : -R * 0.9);
+    };
     const p = window.reduce((a, b) => (score(b) < score(a) ? b : a));
     pool.splice(pool.indexOf(p), 1);
-    const need = nd[p.pos];
-    if (nd[p.pos] != null) nd[p.pos] *= 0.4;
+    const need = nd[p.pos]?.need;
+    if (nd[p.pos]) { nd[p.pos].hole *= 0.4; nd[p.pos].need *= 0.4; }
     mock.push({ rd, slot: i + 1, orig: t, owner, p, need });
   });
   const hasPicks = pk._seasons?.includes(year);

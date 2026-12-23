@@ -1000,6 +1000,9 @@ function usageOf(rid, pid) {
   const of = S.hasRosterWeeks ? x.rostered : S.doneWeeks.length;
   return { ...x, of, pct: of ? x.started / of : 0 };
 }
+// A start % only means something over a real stretch of games: at least 60% of the weeks played (and 4+).
+const minStartWeeks = () => Math.max(4, Math.ceil(S.doneWeeks.length * 0.6));
+
 function startPill(rid, pid) {
   const u = usageOf(rid, pid);
   if (!u || !u.of) return '<span class="spct none" title="No regular-season weeks on this team">—</span>';
@@ -1010,7 +1013,8 @@ function startPill(rid, pid) {
 function teamWrapped(t) {
   const u = Object.entries(S.usage?.[t.rid] || {}).map(([pid, x]) => ({ pid, ...usageOf(t.rid, pid) }));
   if (!u.length) return '';
-  const loyal = [...u].filter(x => x.started).sort((a, b) => b.pct - a.pct || b.started - a.started)[0];
+  const pool = u.filter(x => x.started && x.of >= minStartWeeks());
+  const loyal = [...(pool.length ? pool : u.filter(x => x.started))].sort((a, b) => b.pct - a.pct || b.started - a.started)[0];
   const top = [...u].sort((a, b) => b.startPts - a.startPts)[0];
   const boom = [...u].sort((a, b) => b.best - a.best)[0];
   const wk = S.doneWeeks.map(w => ({ w, p: (S.matchups[w].find(m => m.roster_id === t.rid) || {}).points })).filter(x => x.p != null);
@@ -1514,16 +1518,17 @@ function viewAwards() {
 
 function startLeaders() {
   const rows = [];
-  for (const t of S.teams) for (const pid of Object.keys(S.usage?.[t.rid] || {})) { const u = usageOf(t.rid, pid); if (u && u.started) rows.push({ t, pid, ...u }); }
+  const min = minStartWeeks();
+  for (const t of S.teams) for (const pid of Object.keys(S.usage?.[t.rid] || {})) { const u = usageOf(t.rid, pid); if (u && u.started && u.of >= min) rows.push({ t, pid, ...u }); }
   rows.sort((a, b) => b.pct - a.pct || b.started - a.started || b.startPts - a.startPts);
   return `<div class="card">
-    <div class="card-h"><h2>Start % leaders</h2><span class="muted xs">How often each team started each player, ${S.hasRosterWeeks ? 'out of the weeks he was on their roster' : 'out of their regular-season games'}</span></div>
+    <div class="card-h"><h2>Start % leaders</h2><span class="muted xs">How often each team started each player, ${S.hasRosterWeeks ? 'out of the weeks he was on their roster' : 'out of their regular-season games'}. Only players on the roster at least ${min} weeks qualify.</span></div>
     <div class="table-wrap"><table class="tbl compact">
-      <thead><tr><th class="l">Player</th><th class="l">Team</th><th>Start %</th><th>Started</th><th>Pts as starter</th></tr></thead>
+      <thead><tr><th class="l">Player</th><th class="l">Team</th><th>Start %</th><th>Started</th><th>Pts as starter</th><th>Avg</th></tr></thead>
       <tbody>${rows.slice(0, 25).map(r => `<tr>
         <td class="l"><button class="plink" data-player="${esc(r.pid)}">${posBadge(P(r.pid).pos)} ${esc(P(r.pid).n)}</button></td>
         <td class="l">${teamTag(r.t.rid)}</td>
-        <td>${startPill(r.t.rid, r.pid)}</td><td>${r.started}/${r.of}</td><td>${fmt(r.startPts, 1)}</td>
+        <td>${startPill(r.t.rid, r.pid)}</td><td>${r.started}/${r.of}</td><td>${fmt(r.startPts, 1)}</td><td>${fmt(r.startPts / r.started, 1)}</td>
       </tr>`).join('')}</tbody>
     </table></div>
   </div>`;

@@ -680,3 +680,7 @@ button.callout.rv:hover { border-color: var(--accent); }
 .ohtable { margin-top: 10px; }
 .ohtable summary { cursor: pointer; }
 .ohtable .tbl td, .ohtable .tbl th { padding: 5px 6px; font-size: 12px; }
+.ohsw { width: 22px; height: 10px; flex: none; }
+.ohtip-r { grid-template-columns: 22px 1fr auto; }
+.ohtip-r > i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); justify-self: center; }
+.ohbtns { display: inline-flex; gap: 12px; align-items: center; margin-left: 4px; font-size: 12px; }

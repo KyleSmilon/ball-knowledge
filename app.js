@@ -71,7 +71,7 @@ const S = {
   nfl: null, league: null, users: [], rosters: [], teams: [], byRid: {},
   players: {}, matchups: {}, txns: [], traded: [], bracket: [],
   week: 0, rsEnd: 14, inSeason: false, doneWeeks: [], playedWeeks: [],
-  tab: 'overview', txFilter: 'all', history: null, historyLoading: false,
+  tab: 'overview', txFilter: 'all', nameMode: store.get('nameMode') || 'team', history: null, historyLoading: false,
 };
 
 const TABS = [
@@ -154,12 +154,15 @@ async function loadAll(id) {
   for (const t of tArr.flat()) if (t && t.status === 'complete' && !seen.has(t.transaction_id)) seen.set(t.transaction_id, t);
   const txns = [...seen.values()].sort((a, b) => (b.status_updated || b.created) - (a.status_updated || a.created));
 
+  const owners = /^https?:$/.test(location.protocol)
+    ? await fetch('data/owners.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
+    : null;
   const sharedTaxi = /^https?:$/.test(location.protocol)
     ? await fetch('data/taxi_history.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
     : null;
 
   Object.assign(S, {
-    sharedTaxi,
+    sharedTaxi, owners,
     nfl, league, users: users || [], rosters: rosters || [], traded: traded || [], bracket: bracket || [],
     players, matchups, txns, week,
     rsEnd: (league.settings?.playoff_week_start || 15) - 1,
@@ -168,6 +171,26 @@ async function loadAll(id) {
   });
   buildTeams();
   computeStats();
+}
+
+// Real names come from data/owners.json (Sleeper only knows usernames).
+// The header toggle switches every team label between team name and owner.
+function realName(displayName) {
+  const m = S.owners?.names || {};
+  const k = Object.keys(m).find(x => x.toLowerCase() === String(displayName || '').toLowerCase());
+  return (k && String(m[k]).trim()) || '';
+}
+function labelsFor(u, rid) {
+  const display = u.display_name || '';
+  const team = u.metadata?.team_name || display || `Team ${rid}`;
+  const real = realName(display);
+  const person = real || display || team;
+  const ownerMode = S.nameMode === 'owner';
+  return {
+    name: ownerMode ? person : team,
+    owner: ownerMode ? team : (real ? `${real} · ${display}` : display || 'Open team'),
+    teamName: team, person,
+  };
 }
 
 function buildTeams() {
@@ -184,8 +207,7 @@ function buildTeams() {
       rid: r.roster_id,
       div: s.division || 0,
       ownerId: r.owner_id,
-      owner: u.display_name || 'Open team',
-      name: u.metadata?.team_name || u.display_name || `Team ${r.roster_id}`,
+      ...labelsFor(u, r.roster_id),
       avatar: avatarUrl(u.metadata?.avatar || u.avatar),
       w: s.wins || 0, l: s.losses || 0, t: s.ties || 0,
       pf: (s.fpts || 0) + (s.fpts_decimal || 0) / 100,
@@ -335,6 +357,7 @@ function render() {
         </div>
       </div>
       <div class="actions">
+        <div class="seg name-toggle" title="Show teams by team name or by owner"><button data-nm="team" class="${S.nameMode !== 'owner' ? 'on' : ''}">Teams</button><button data-nm="owner" class="${S.nameMode === 'owner' ? 'on' : ''}">Owners</button></div>
         <button class="ghost" id="refresh" title="Reload from Sleeper">↻ Refresh</button>
         <button class="ghost" id="switch" title="Pick a different league">Switch league</button>
       </div>
@@ -2187,7 +2210,7 @@ function viewHistory() {
       const r = h.rosters.find(x => x.roster_id === rid); if (!r) return null;
       const u = users[r.owner_id] || {};
       const s = r.settings || {};
-      return { rid, ownerId: r.owner_id, name: u.metadata?.team_name || u.display_name || `Team ${rid}`, owner: u.display_name || '', avatar: avatarUrl(u.metadata?.avatar || u.avatar), w: s.wins || 0, l: s.losses || 0, pf: (s.fpts || 0) + (s.fpts_decimal || 0) / 100 };
+      return { rid, ownerId: r.owner_id, ...labelsFor(u, rid), avatar: avatarUrl(u.metadata?.avatar || u.avatar), w: s.wins || 0, l: s.losses || 0, pf: (s.fpts || 0) + (s.fpts_decimal || 0) / 100 };
     };
     const res = bracketResult(h.bracket);
     const champ = team(res.champ), runner = team(res.runner), third = team(res.third);
@@ -2207,7 +2230,7 @@ function viewHistory() {
   }).join('');
   const shelf = Object.values(trophies).sort((a, b) => b.n - a.n);
   return `
-    ${shelf.length ? `<div class="card"><h2>Trophy case</h2><div class="shelf">${shelf.map(x => `<div class="trophy">${teamAvatar(x.t, 'lg')}<div><div class="nm">${esc(x.t.owner || x.t.name)}</div><div class="cups">${'🏆'.repeat(x.n)}</div><div class="muted xs">${x.years.join(', ')}</div></div></div>`).join('')}</div></div>` : ''}
+    ${shelf.length ? `<div class="card"><h2>Trophy case</h2><div class="shelf">${shelf.map(x => `<div class="trophy">${teamAvatar(x.t, 'lg')}<div><div class="nm">${esc(x.t.person || x.t.name)}</div><div class="cups">${'🏆'.repeat(x.n)}</div><div class="muted xs">${x.years.join(', ')}</div></div></div>`).join('')}</div></div>` : ''}
     <div class="history">${cards}</div>`;
 }
 
@@ -2288,7 +2311,7 @@ async function openLeague(id) {
 
 // ---------- events ----------
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-ledger],[data-tpr],#moreMoves,[data-pclose],[data-matchup],[data-trade],[data-player],[data-tab],[data-team],[data-txf],[data-league],[data-close],#refresh,#switch');
+  const el = e.target.closest('[data-nm],[data-ledger],[data-tpr],#moreMoves,[data-pclose],[data-matchup],[data-trade],[data-player],[data-tab],[data-team],[data-txf],[data-league],[data-close],#refresh,#switch');
   if (!el) return;
   if (el.matches('[data-pclose]')) { el.closest('.pmodal')?.remove(); if (!document.querySelector('.pmodal') && $('#drawer').hidden) document.body.classList.remove('noscroll'); return; }
   if (el.dataset.matchup) { const [w, r] = el.dataset.matchup.split('|').map(Number); return openMatchup(w, r); }
@@ -2297,6 +2320,10 @@ document.addEventListener('click', e => {
   if (el.dataset.player) return openPlayer(el.dataset.player);
   if (el.matches('[data-close]')) return closeDrawer();
   if (el.id === 'refresh') return openLeague(S.league.league_id);
+  if (el.dataset.nm) {
+    S.nameMode = el.dataset.nm; store.set('nameMode', S.nameMode);
+    buildTeams(); computeStats(); S.history = S.history; render(); return;
+  }
   if (el.dataset.tpr) { S.tprMode = el.dataset.tpr; $('#view').innerHTML = renderTab(); return; }
   if (el.id === 'moreMoves') { S.movesAll = true; $('#view').innerHTML = renderTab(); return; }
   if (el.id === 'switch') { clearInterval(liveTimer); store.del('leagueId'); history.replaceState(null, '', location.pathname); return renderSetup(); }

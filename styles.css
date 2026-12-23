@@ -489,3 +489,5 @@ footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 2
   .tbl.tl td[data-l="When"]::before, .tbl.tl td[data-l="With"]::before, .tbl.tl td[data-l="Deal"]::before, .tbl.tl td[data-l=""]::before { display: none; }
   .tbl.tl td.wrap { min-width: 0; }
 }
+.name-toggle button { padding: 6px 10px; }
+@media (max-width: 600px) { .actions { width: 100%; } .name-toggle { flex: 1; } .name-toggle button { flex: 1; } }

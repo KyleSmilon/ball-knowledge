@@ -1171,7 +1171,7 @@ function maxLineupPts(m, w) { return Math.max(m.points || 0, bestLineup(startabl
 function computePerfect() {
   if (S.perfect) return S.perfect;
   const out = {};
-  S.teams.forEach(t => { out[t.rid] = { w: 0, l: 0, t: 0, mw: 0, ml: 0, aw: 0, al: 0, at: 0, amw: 0, aml: 0, opt: 0, pts: 0, flips: [] }; });
+  S.teams.forEach(t => { out[t.rid] = { w: 0, l: 0, t: 0, mw: 0, ml: 0, aw: 0, al: 0, at: 0, amw: 0, aml: 0, opt: 0, pts: 0, flips: [], ew: 0, el: 0, et: 0, emw: 0, eml: 0 }; });
   for (const w of S.doneWeeks.filter(x => x <= S.rsEnd)) {
     const list = S.matchups[w] || [];
     const pts = Object.fromEntries(list.map(m => [m.roster_id, m.points || 0]));
@@ -1179,6 +1179,16 @@ function computePerfect() {
     const oppOf = {};
     for (const [a, b] of weekPairs(list)) { oppOf[a] = b; oppOf[b] = a; }
     const sorted = Object.values(pts).sort((x, y) => y - x), half = Math.floor(sorted.length / 2);
+    // everyone at their best: both sides of every game, and the median, use best lineups
+    for (const [a, b] of weekPairs(list)) {
+      const A = out[a], B = out[b]; if (!A || !B) continue;
+      if (opt[a] > opt[b]) { A.ew++; B.el++; } else if (opt[a] < opt[b]) { B.ew++; A.el++; } else { A.et++; B.et++; }
+    }
+    if (S.hasMedian) {
+      const ov = Object.entries(opt).sort((x, y) => y[1] - x[1]);
+      const cut = ov[half - 1]?.[1], below = ov[half]?.[1];
+      ov.forEach(([r, v], i) => { const x = out[r]; if (!x || (cut === below && v === cut)) return; if (i < half) x.emw++; else x.eml++; });
+    }
     for (const m of list) {
       const r = m.roster_id, x = out[r]; if (!x) continue;
       const mine = pts[r], best = Math.max(opt[r], mine), o = oppOf[r];
@@ -1208,7 +1218,16 @@ function computePerfect() {
       }
     }
   }
-  for (const x of Object.values(out)) { x.tot = { w: x.w + x.mw, l: x.l + x.ml, t: x.t }; x.act = { w: x.aw + x.amw, l: x.al + x.aml, t: x.at }; x.gain = x.tot.w - x.act.w; }
+  for (const x of Object.values(out)) { x.tot = { w: x.w + x.mw, l: x.l + x.ml, t: x.t }; x.act = { w: x.aw + x.amw, l: x.al + x.aml, t: x.at }; x.gain = x.tot.w - x.act.w; x.all = { w: x.ew + x.emw, l: x.el + x.eml, t: x.et }; }
+  // seed the all-best league with the real rules: division winners first, then record, then points
+  const byRec = (a, b) => wp(out[b.rid].all) - wp(out[a.rid].all) || out[b.rid].opt - out[a.rid].opt;
+  let order;
+  if (S.divisions.length) {
+    const winners = S.divisions.map(d => S.teams.filter(t => t.div === d).sort(byRec)[0]).filter(Boolean);
+    winners.forEach(t => { out[t.rid].allDiv = true; });
+    order = [...winners.sort(byRec), ...S.teams.filter(t => !out[t.rid].allDiv).sort(byRec)];
+  } else order = [...S.teams].sort(byRec);
+  order.forEach((t, i) => { out[t.rid].allSeed = i + 1; });
   return (S.perfect = out);
 }
 
@@ -1246,7 +1265,30 @@ function standingsCard() {
     t.divWinner ? `<span class="badge crown" title="Won ${esc(divName(t.div))}">👑 Div</span>` : '',
     t.seed <= S.byes ? '<span class="badge bye">Bye</span>' : '',
   ].join('');
-  const toggle = `<div class="seg sm"><button data-stand="actual" class="${S.standMode !== 'perfect' ? 'on' : ''}">Actual</button><button data-stand="perfect" class="${S.standMode === 'perfect' ? 'on' : ''}">Best lineups</button></div>`;
+  const toggle = `<div class="seg sm"><button data-stand="actual" class="${S.standMode !== 'perfect' ? 'on' : ''}">Actual</button><button data-stand="perfect" class="${S.standMode === 'perfect' ? 'on' : ''}">My best</button><button data-stand="everyone" class="${S.standMode === 'everyone' ? 'on' : ''}">Everyone's best</button></div>`;
+  if (S.standMode === 'everyone' && S.doneWeeks.some(w => w <= S.rsEnd)) {
+    const X = computePerfect();
+    const rows = [...S.teams].sort((a, b) => X[a.rid].allSeed - X[b.rid].allSeed);
+    const moved = S.teams.filter(t => (t.seed <= P) !== (X[t.rid].allSeed <= P));
+    const ins = moved.filter(t => X[t.rid].allSeed <= P), outs = moved.filter(t => X[t.rid].allSeed > P);
+    const arrow = t => { const d = t.seed - X[t.rid].allSeed; return d > 0 ? `<span class="up">▲${d}</span>` : d < 0 ? `<span class="down">▼${-d}</span>` : '<span class="muted">–</span>'; };
+    return `<div class="card" id="standings">
+      <div class="card-h"><h2>Standings</h2>${toggle}</div>
+      <p class="muted xs" style="margin:-4px 0 10px">What if every team had started its best legal lineup every week, so both sides of every game (and the median) were maxed out? ${ins.length ? `In: <b>${ins.map(t => esc(t.name)).join(', ')}</b>. Out: <b>${outs.map(t => esc(t.name)).join(', ')}</b>.` : 'The same teams would make the playoffs.'}</p>
+      <div class="table-wrap"><table class="tbl">
+        <thead><tr><th>Seed</th><th class="l">Team</th><th>Record</th><th>Actual</th><th title="Real seed minus what-if seed">vs real seed</th><th title="Points with the best lineup every week">Best-lineup PF</th></tr></thead>
+        <tbody>${rows.map(t => { const x = X[t.rid]; return `<tr class="${x.allSeed === P ? 'cutline' : ''}">
+          <td><span class="seed ${x.allSeed <= P ? 'in' : ''}">${x.allSeed}</span></td>
+          <td class="l"><div class="tline">${teamTag(t.rid)}${x.allDiv ? '<span class="badge crown">👑 Div</span>' : ''}${x.allSeed <= S.byes ? '<span class="badge bye">Bye</span>' : ''}</div></td>
+          <td class="b">${rec(x.all)}</td>
+          <td class="muted">${rec(x.act)} · #${t.seed}</td>
+          <td>${arrow(t)}</td>
+          <td>${fmt(x.opt, 1)}</td>
+        </tr>`; }).join('')}</tbody>
+      </table></div>
+      <p class="muted xs note">Same rules as the real standings: division winners take the top seeds, then record, then points. Taxi squad and IR players can't start. Regular season only.</p>
+    </div>`;
+  }
   if (S.standMode === 'perfect' && S.doneWeeks.some(w => w <= S.rsEnd)) {
     const X = computePerfect();
     const pr = [...S.teams].sort((a, b) => wp(X[b.rid].tot) - wp(X[a.rid].tot) || X[b.rid].opt - X[a.rid].opt);

@@ -109,17 +109,50 @@ def load_values():
         return {}
 
 
-def team_needs():
+# how much a recent draft pick at a position takes away from a team's need there
+PICK_WEIGHT = {1: 0.7, 2: 0.6, 3: 0.5}        # rounds 4-7: 0.35
+DEPTH_ROOKIE_WEIGHT = 0.3                     # a rookie on the depth chart we have no draft data for
+
+
+def draft_history():
+    """sleeper_id -> (draft_year, draft_round) from DynastyProcess's open player IDs."""
+    import csv, io
+    url = "https://raw.githubusercontent.com/DynastyProcess/data/master/files/db_playerids.csv"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "ball-knowledge-dashboard"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            rows = csv.DictReader(io.StringIO(r.read().decode("utf-8", "replace")))
+            out = {}
+            for x in rows:
+                sid, yr, rd = x.get("sleeper_id"), x.get("draft_year"), x.get("draft_round")
+                if sid and sid != "NA" and yr and yr != "NA" and rd and rd != "NA":
+                    out[sid] = (int(float(yr)), int(float(rd)))
+            return out
+    except Exception:
+        return {}
+
+
+def team_needs(year):
     """0 (set) to 1 (desperate) for QB/RB/WR/TE on every NFL team."""
     players = get("https://api.sleeper.app/v1/players/nfl") or {}
     vals = load_values()
+    drafted = draft_history()
     rooms = {}
     for pid, p in players.items():
         team, pos = p.get("team"), p.get("position")
         if not team or pos not in SLOTS or p.get("status") not in ("Active", "Injured Reserve", None):
             continue
         v = (vals.get(pid) or [0, 0])[1]   # 1QB value: the NFL doesn't play superflex
-        rooms.setdefault(SLEEPER_TO_ESPN.get(team, team), {}).setdefault(pos, []).append({"v": v, "age": p.get("age") or 26, "name": p.get("full_name")})
+        # recent draft investment: picks from the last two drafts, higher picks count more
+        yr_rd = drafted.get(pid)
+        invest = 0
+        if yr_rd and yr_rd[0] >= year - 2:
+            invest = PICK_WEIGHT.get(yr_rd[1], 0.35) * (1 if yr_rd[0] == year - 1 else 0.6)
+        elif not yr_rd and (p.get("years_exp") or 0) == 0 and p.get("depth_chart_order"):
+            invest = DEPTH_ROOKIE_WEIGHT
+        rooms.setdefault(SLEEPER_TO_ESPN.get(team, team), {}).setdefault(pos, []).append(
+            {"v": v, "age": p.get("age") or 26, "name": p.get("full_name"), "invest": invest,
+             "pick": f"{yr_rd[0]} Rd {yr_rd[1]}" if invest and yr_rd else ("rookie" if invest else None)})
     # a team's starters at each spot, ranked against every other team's
     starters = {}
     for team, room in rooms.items():
@@ -139,9 +172,16 @@ def team_needs():
                 needs.setdefault(team, {}).setdefault(pos, []).append(0.75 * quality + 0.25 * age)
     out = {}
     for team, d in needs.items():
-        # for WR the weakest of the top three matters most; elsewhere it's the one starter
-        out[team] = {pos: round(max(v) if pos == "WR" else v[0], 3) for pos, v in d.items()}
+        out[team] = {}
+        for pos, v in d.items():
+            # for WR the weakest of the top three matters most; elsewhere it's the one starter
+            base = max(v) if pos == "WR" else v[0]
+            factor = 1.0
+            for x in rooms[team].get(pos, []):
+                factor *= 1 - x["invest"]
+            out[team][pos] = round(base * max(0.2, factor), 3)
         out[team]["_starters"] = {pos: [x["name"] for x in starters[(team, pos)] if x["name"]] for pos in SLOTS}
+        out[team]["_recent"] = {pos: [f'{x["name"]} ({x["pick"]})' for x in rooms[team].get(pos, []) if x["invest"]] for pos in SLOTS}
     return out
 
 
@@ -208,7 +248,7 @@ def main():
     players.sort(key=lambda p: (p["overall"] or 9999, p["pos_rank"] or 99))
     # mock the NFL draft: projected order, best available nudged toward each team's needs
     order = nfl_order(year)
-    needs = team_needs() if order else {}
+    needs = team_needs(year) if order else {}
     picks = mock_draft(order, board_all, needs) if order else {}
     for p in players:
         if p["id"] in picks:

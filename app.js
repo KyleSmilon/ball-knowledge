@@ -520,12 +520,13 @@ function matchupsCard() {
     }
   }
   if (!pairs.length) return `<div class="card"><h2>Week ${S.week} matchups</h2><p class="empty">No matchups this week.</p></div>`;
+  const started = rows.some(m => (m.points || 0) > 0);
   const live = S.inSeason && !S.doneWeeks.includes(S.week);
   const inBracket = seasonPhase() !== 'regular' && seasonPhase() !== 'pre';
   if (inBracket) pairs = pairs.filter(p => p[2] === 'Consolation' || !p[2]);
   if (inBracket && !pairs.length) return '';
   return `<div class="card">
-    <div class="card-h"><h2>${inBracket ? `Week ${S.week}: consolation games` : `Week ${S.week} matchups`}</h2>${live ? '<span class="pill live on">Live · updates every minute</span>' : ''}</div>
+    <div class="card-h"><h2>${inBracket ? `Week ${S.week}: consolation games` : `Week ${S.week} matchups`}</h2>${live ? (started ? '<span class="pill live on">Live · updates every minute</span>' : '<span class="pill">Not started yet · scores go live at kickoff</span>') : ''}</div>
     <div class="matchups">${pairs.map(([a, b, label]) => matchupTile(a, b, label)).join('')}</div>
   </div>`;
 }

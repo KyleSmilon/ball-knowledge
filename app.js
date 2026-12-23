@@ -2913,7 +2913,8 @@ function viewDraftClass() {
     const p = window.reduce((a, b) => (score(b) < score(a) ? b : a));
     pool.splice(pool.indexOf(p), 1);
     const need = nd[p.pos]?.need;
-    if (nd[p.pos]) { nd[p.pos].hole *= 0.4; nd[p.pos].need *= 0.4; }
+    // a drafted player fills about one missing starter
+    if (nd[p.pos]) { nd[p.pos].hole = Math.max(0, nd[p.pos].hole - 0.35); nd[p.pos].need *= 0.4; }
     mock.push({ rd, slot: i + 1, orig: t, owner, p, need });
   });
   const hasPicks = pk._seasons?.includes(year);

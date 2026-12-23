@@ -1511,7 +1511,11 @@ function openTradeLedger(rid) {
   const trades = gradeTrades().filter(x => x.sides.some(s => s.rid === rid)).sort((a, b) => a.when - b.when);
   const assets = s => [
     ...s.players.map(x => esc(P(x.pid).n)),
-    ...s.picks.map(p => p.became?.pid ? `${esc(p.season)} ${ORD[p.round] || p.round + 'th'} (${esc(P(p.became.pid).n)})` : `${esc(p.season)} ${ORD[p.round] || p.round + 'th'}`),
+    ...s.picks.map(p => {
+      const lbl = `${esc(p.season)} ${ORD[p.round] || p.round + 'th'}`;
+      if (!p.became?.pid) return lbl;
+      return p.became.by === s.rid ? `${lbl} (${esc(P(p.became.pid).n)})` : `${lbl} (flipped before the draft; became ${esc(P(p.became.pid).n)} for ${esc(S.byRid[p.became.by]?.name || 'another team')})`;
+    }),
     ...(s.faab ? [`$${s.faab} FAAB`] : []),
   ].join(', ') || '—';
   let totGot = 0, totGave = 0, totDv = 0, wins = 0, losses = 0;
@@ -1970,6 +1974,7 @@ function viewTrades() {
   const pickRow = (s, p) => {
     const via = p.roster_id !== s.rid ? ` <span class="muted xs">(${esc(S.byRid[p.roster_id]?.name || 'Team ' + p.roster_id)}'s)</span>` : '';
     if (!p.became) return `<div class="asset pick-asset"><span class="pick r${Math.min(p.round, 4)}"><b>${esc(p.season)} R${p.round}</b></span>${via}<span class="now pend">Pending: not drafted yet</span>${DPV ? `<span class="muted xs">${kfmt(p.dv)} val</span>` : ''}</div>`;
+    if (p.became.by !== s.rid) return `<div class="asset pick-asset"><span class="pick r${Math.min(p.round, 4)}"><b>${esc(p.season)} R${p.round}</b></span><span class="muted xs">traded again before the draft; ${esc(S.byRid[p.became.by]?.name || 'another team')} took ${esc(P(p.became.pid).n)}</span></div>`;
     return `<div class="asset pick-asset"><span class="pick r${Math.min(p.round, 4)}"><b>${esc(p.season)} R${p.round}</b></span><span class="muted xs">became</span>${playerRow(p.became.pid, `<span class="ret"><b>${fmt(p.prod?.startPts || 0, 1)}</b><span class="muted xs">${p.prod?.started || 0} starts</span>${p.now ? `<span class="now ${p.now.cls}">${p.now.text}</span>` : ''}</span>`)}</div>`;
   };
   return `

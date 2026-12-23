@@ -470,3 +470,22 @@ footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 2
 .tval { font-size: 10px; font-weight: 800; color: var(--muted); }
 .key.tx { background: linear-gradient(90deg, #5b8cff, #2ee6a6); } .key.core { background: #5b8cff40; }
 @media (max-width: 900px) { .tpr-row { grid-template-columns: 34px 1fr; } .tpr-bar, .tpr-chips { grid-column: 1 / -1; } }
+
+/* trade ledger breakdown */
+.lrow.click { cursor: pointer; border-radius: 10px; padding: 4px 6px; margin: 0 -6px; }
+.lrow.click:hover { background: #ffffff08; }
+.lmore { color: var(--muted); font-size: 16px; margin-left: 4px; }
+.verdict.even { background: #ffffff14; color: var(--text); }
+.tbl.tl td.wrap { white-space: normal; min-width: 260px; font-size: 13px; line-height: 1.45; }
+.tbl.tl td.nowrap { white-space: nowrap; }
+
+.pcard.xl { width: min(1120px, 100%); }
+@media (max-width: 700px) {
+  .tbl.tl thead { display: none; }
+  .tbl.tl tr { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .tbl.tl td { border: 0; padding: 0; text-align: left; white-space: normal; min-width: 0; }
+  .tbl.tl td[data-l="When"], .tbl.tl td[data-l="With"], .tbl.tl td[data-l="Deal"] { grid-column: 1 / -1; }
+  .tbl.tl td::before { content: attr(data-l); display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+  .tbl.tl td[data-l="When"]::before, .tbl.tl td[data-l="With"]::before, .tbl.tl td[data-l="Deal"]::before, .tbl.tl td[data-l=""]::before { display: none; }
+  .tbl.tl td.wrap { min-width: 0; }
+}

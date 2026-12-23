@@ -1505,6 +1505,56 @@ function openMatchup(w, rid) {
   document.body.classList.add('noscroll');
 }
 
+// One team's trades, one row each: what they got, what they gave, and the return on both scales.
+function openTradeLedger(rid) {
+  const t = S.byRid[rid]; if (!t) return;
+  const trades = gradeTrades().filter(x => x.sides.some(s => s.rid === rid)).sort((a, b) => a.when - b.when);
+  const assets = s => [
+    ...s.players.map(x => esc(P(x.pid).n)),
+    ...s.picks.map(p => p.became?.pid ? `${esc(p.season)} ${ORD[p.round] || p.round + 'th'} (${esc(P(p.became.pid).n)})` : `${esc(p.season)} ${ORD[p.round] || p.round + 'th'}`),
+    ...(s.faab ? [`$${s.faab} FAAB`] : []),
+  ].join(', ') || '—';
+  let totGot = 0, totGave = 0, totDv = 0, wins = 0, losses = 0;
+  const rows = trades.map(x => {
+    const me = x.sides.find(s => s.rid === rid), others = x.sides.filter(s => s !== me);
+    const gave = sum(others.map(o => o.value)) / Math.max(1, others.length);
+    const net = me.value - gave;
+    totGot += me.value; totGave += gave; totDv += me.dvEdge || 0;
+    if (net > 0.05) wins++; else if (net < -0.05) losses++;
+    const even = Math.abs(net) < 0.05, dv = me.dvEdge || 0;
+    return `<tr>
+      <td class="l nowrap" data-l="When"><b>${esc(x.season)}</b> wk ${x.week}</td>
+      <td class="l" data-l="With">${others.map(o => teamTag(o.rid)).join(' ')}</td>
+      <td class="l wrap" data-l="Deal"><span class="muted xs">Got</span> ${assets(me)}<br><span class="muted xs">Gave</span> ${others.map(assets).join(' · ')}</td>
+      <td data-l="Got pts">${fmt(me.value, 1)}</td><td data-l="Gave pts">${fmt(gave, 1)}</td>
+      <td data-l="Net" class="b ${even ? 'muted' : net > 0 ? 'up' : 'down'}">${even ? '0.0' : (net > 0 ? '+' : '') + fmt(net, 1)}</td>
+      ${DPV ? `<td data-l="Value" class="${Math.abs(dv) < 1 ? 'muted' : dv > 0 ? 'up' : 'down'}">${Math.abs(dv) < 1 ? '0' : (dv > 0 ? '+' : '−') + kfmt(Math.abs(dv))}</td>` : ''}
+      <td data-l=""><button class="aw-link sm" data-trade="${esc(x.id)}">View</button></td>
+    </tr>`;
+  }).join('');
+  const net = totGot - totGave;
+  const m = document.createElement('div');
+  m.className = 'pmodal';
+  m.innerHTML = `<div class="drawer-bg" data-pclose></div>
+    <div class="pcard wide xl">
+      <button class="x" data-pclose aria-label="Close">✕</button>
+      <div class="dh">${teamAvatar(t, 'lg')}<div><h2>${esc(t.name)} trades</h2><div class="muted">${trades.length} trade${trades.length === 1 ? '' : 's'} · ${wins} won · ${losses} lost · ${trades.length - wins - losses} even, on points</div></div></div>
+      <div class="tc-stats wide">
+        <div><b>${fmt(totGot, 1)}</b><span>Pts from what they got</span></div>
+        <div><b>${fmt(totGave, 1)}</b><span>Pts from what they gave</span></div>
+        <div><b class="${net >= 0 ? 'up' : 'down'}">${net >= 0 ? '+' : ''}${fmt(net, 1)}</b><span>Net points</span></div>
+        ${DPV ? `<div><b class="${totDv >= 0 ? 'up' : 'down'}">${totDv >= 0 ? '+' : '−'}${kfmt(Math.abs(totDv))}</b><span>Net dynasty value</span></div>` : ''}
+      </div>
+      <div class="table-wrap"><table class="tbl compact tl">
+        <thead><tr><th class="l">When</th><th class="l">With</th><th class="l">Deal</th><th title="Starting-lineup points the players they got have scored for them since">Got pts</th><th title="Starting-lineup points the players they gave up have scored for the other side since">Gave pts</th><th>Net</th>${DPV ? '<th title="Dynasty value received minus value sent, at today\'s values">Value</th>' : ''}<th></th></tr></thead>
+        <tbody>${rows || '<tr><td colspan="9" class="l muted">No trades yet.</td></tr>'}</tbody>
+      </table></div>
+      <p class="muted xs note">Points are what each side's players scored in a starting lineup after the trade (rookies from traded picks included). Value compares today's dynasty value of what they got and gave.</p>
+    </div>`;
+  document.body.appendChild(m);
+  document.body.classList.add('noscroll');
+}
+
 function goToTrade(id) {
   S.tab = 'trades'; closeDrawer(); closePlayer(true);
   S.scrollTo = `trade-${id}`;
@@ -1931,11 +1981,12 @@ function viewTrades() {
     </section>
     <div class="card">
       <div class="card-h"><h2>Trade ledger</h2><span class="muted xs">Points gained minus points given up, across every trade</span></div>
-      <div class="ledger">${ledger.map(x => `<div class="lrow">
+      <div class="ledger">${ledger.map(x => `<div class="lrow click" data-ledger="${x.rid}" title="See every trade ${esc(S.byRid[x.rid]?.name || '')} made">
         <div>${teamTag(x.rid)}<div class="muted xs">${x.trades} trade${x.trades === 1 ? '' : 's'} · winning ${x.wins} on points${DPV ? ` · <span class="${x.dvNet >= 0 ? 'up' : 'down'}">${x.dvNet >= 0 ? '+' : '−'}${kfmt(Math.abs(x.dvNet))} value</span>` : ''}</div></div>
         <div class="lbar"><span class="${x.net >= 0 ? 'pos' : 'neg'}" style="width:${Math.abs(x.net) / maxAbs * 50}%"></span></div>
-        <b class="${x.net >= 0 ? 'up' : 'down'}">${x.net >= 0 ? '+' : ''}${fmt(x.net, 1)}</b>
+        <b class="${x.net >= 0 ? 'up' : 'down'}">${x.net >= 0 ? '+' : ''}${fmt(x.net, 1)} <span class="lmore">›</span></b>
       </div>`).join('')}</div>
+      <p class="muted xs note">Tap a team to see each of its trades and how it's paid off.</p>
     </div>
     <div class="txlist">${trades.map(t => `<div class="tx trade" id="trade-${esc(t.id)}">
       <div class="tx-h"><span class="tag trade">Trade</span><span class="muted xs">${esc(t.season)} · week ${t.week} · ${timeAgo(t.when)}</span>${t.gap > 0 ? '' : '<span class="pill">Even on points so far</span>'}${t.vGrade ? `<span class="vgrade ${t.vGrade.cls}">Value: ${t.vGrade.text}${t.vWinner ? ` for ${esc(S.byRid[t.vWinner]?.name || '')}` : ''}</span>` : ''}</div>
@@ -2231,11 +2282,12 @@ async function openLeague(id) {
 
 // ---------- events ----------
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-tpr],#moreMoves,[data-pclose],[data-matchup],[data-trade],[data-player],[data-tab],[data-team],[data-txf],[data-league],[data-close],#refresh,#switch');
+  const el = e.target.closest('[data-ledger],[data-tpr],#moreMoves,[data-pclose],[data-matchup],[data-trade],[data-player],[data-tab],[data-team],[data-txf],[data-league],[data-close],#refresh,#switch');
   if (!el) return;
   if (el.matches('[data-pclose]')) { el.closest('.pmodal')?.remove(); if (!document.querySelector('.pmodal') && $('#drawer').hidden) document.body.classList.remove('noscroll'); return; }
   if (el.dataset.matchup) { const [w, r] = el.dataset.matchup.split('|').map(Number); return openMatchup(w, r); }
   if (el.dataset.trade) return goToTrade(el.dataset.trade);
+  if (el.dataset.ledger) return openTradeLedger(Number(el.dataset.ledger));
   if (el.dataset.player) return openPlayer(el.dataset.player);
   if (el.matches('[data-close]')) return closeDrawer();
   if (el.id === 'refresh') return openLeague(S.league.league_id);

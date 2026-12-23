@@ -1,6 +1,6 @@
 {
  "year": 2027,
- "updated": "2026-12-23T20:46Z",
+ "updated": "2026-12-23T20:52Z",
  "source": "ESPN draft board",
  "board_size": 100,
  "nfl_order": [
@@ -293,6 +293,712 @@
    "pick": 32
   }
  ],
+ "needs": {
+  "JAX": {
+   "QB": 0.169,
+   "RB": 0.218,
+   "WR": 0.315,
+   "TE": 0.29,
+   "_starters": {
+    "QB": [
+     "Trevor Lawrence"
+    ],
+    "RB": [
+     "Bhayshul Tuten"
+    ],
+    "WR": [
+     "Parker Washington",
+     "Brian Thomas Jr.",
+     "Jakobi Meyers"
+    ],
+    "TE": [
+     "Brenton Strange"
+    ]
+   }
+  },
+  "CHI": {
+   "QB": 0.073,
+   "RB": 0.387,
+   "WR": 0.817,
+   "TE": 0.048,
+   "_starters": {
+    "QB": [
+     "Caleb Williams"
+    ],
+    "RB": [
+     "D'Andre Swift"
+    ],
+    "WR": [
+     "Luther Burden III",
+     "Rome Odunze",
+     "Kalif Raymond"
+    ],
+    "TE": [
+     "Colston Loveland"
+    ]
+   }
+  },
+  "DAL": {
+   "QB": 0.266,
+   "RB": 0.266,
+   "WR": 0.194,
+   "TE": 0.726,
+   "_starters": {
+    "QB": [
+     "Dak Prescott"
+    ],
+    "RB": [
+     "Javonte Williams"
+    ],
+    "WR": [
+     "CeeDee Lamb",
+     "George Pickens",
+     "Ryan Flournoy"
+    ],
+    "TE": [
+     "Brevyn Spann-Ford"
+    ]
+   }
+  },
+  "TB": {
+   "QB": 0.484,
+   "RB": 0.194,
+   "WR": 0.532,
+   "TE": 0.629,
+   "_starters": {
+    "QB": [
+     "Baker Mayfield"
+    ],
+    "RB": [
+     "Bucky Irving"
+    ],
+    "WR": [
+     "Emeka Egbuka",
+     "Ted Hurst III",
+     "Chris Godwin Jr."
+    ],
+    "TE": [
+     "Cade Otton"
+    ]
+   }
+  },
+  "CIN": {
+   "QB": 0.048,
+   "RB": 0.339,
+   "WR": 0.532,
+   "TE": 0.716,
+   "_starters": {
+    "QB": [
+     "Joe Burrow"
+    ],
+    "RB": [
+     "Chase Brown"
+    ],
+    "WR": [
+     "Ja'Marr Chase",
+     "Tee Higgins",
+     "Colbie Young"
+    ],
+    "TE": [
+     "Mike Gesicki"
+    ]
+   }
+  },
+  "CLE": {
+   "QB": 0.581,
+   "RB": 0.363,
+   "WR": 0.435,
+   "TE": 0.121,
+   "_starters": {
+    "QB": [
+     "Shedeur Sanders"
+    ],
+    "RB": [
+     "Quinshon Judkins"
+    ],
+    "WR": [
+     "KC Concepcion Jr.",
+     "Denzel Boston",
+     "Jerry Jeudy"
+    ],
+    "TE": [
+     "Harold Fannin Jr."
+    ]
+   }
+  },
+  "TEN": {
+   "QB": 0.315,
+   "RB": 0.73,
+   "WR": 0.744,
+   "TE": 0.508,
+   "_starters": {
+    "QB": [
+     "Cam Ward"
+    ],
+    "RB": [
+     "Tony Pollard"
+    ],
+    "WR": [
+     "Carnell Tate",
+     "Elic Ayomanor",
+     "Calvin Ridley"
+    ],
+    "TE": [
+     "Gunnar Helm"
+    ]
+   }
+  },
+  "SF": {
+   "QB": 0.121,
+   "RB": 0.333,
+   "WR": 0.855,
+   "TE": 0.429,
+   "_starters": {
+    "QB": [
+     "Brock Purdy"
+    ],
+    "RB": [
+     "Christian McCaffrey"
+    ],
+    "WR": [
+     "Mike Evans",
+     "Deebo Samuel Sr.",
+     "Keenan Allen"
+    ],
+    "TE": [
+     "George Kittle"
+    ]
+   }
+  },
+  "HOU": {
+   "QB": 0.194,
+   "RB": 0.726,
+   "WR": 0.266,
+   "TE": 0.581,
+   "_starters": {
+    "QB": [
+     "C.J. Stroud"
+    ],
+    "RB": [
+     "Woody Marks"
+    ],
+    "WR": [
+     "Nico Collins",
+     "Marvin Harrison Jr.",
+     "Tank Dell"
+    ],
+    "TE": [
+     "Dalton Schultz"
+    ]
+   }
+  },
+  "LAC": {
+   "QB": 0.363,
+   "RB": 0.242,
+   "WR": 0.508,
+   "TE": 0.411,
+   "_starters": {
+    "QB": [
+     "Justin Herbert"
+    ],
+    "RB": [
+     "Omarion Hampton"
+    ],
+    "WR": [
+     "Ladd McConkey",
+     "Tre' Harris",
+     "Quentin Johnston"
+    ],
+    "TE": [
+     "Oronde Gadsden"
+    ]
+   }
+  },
+  "BAL": {
+   "QB": 0.74,
+   "RB": 0.806,
+   "WR": 0.556,
+   "TE": 0.595,
+   "_starters": {
+    "QB": [
+     "Jacoby Brissett"
+    ],
+    "RB": [
+     "Derrick Henry"
+    ],
+    "WR": [
+     "Zay Flowers",
+     "Ja'Kobi Lane",
+     "Rashod Bateman"
+    ],
+    "TE": [
+     "Mark Andrews"
+    ]
+   }
+  },
+  "NE": {
+   "QB": 0.024,
+   "RB": 0.692,
+   "WR": 0.653,
+   "TE": 0.339,
+   "_starters": {
+    "QB": [
+     "Drake Maye"
+    ],
+    "RB": [
+     "Rhamondre Stevenson"
+    ],
+    "WR": [
+     "Romeo Doubs",
+     "DeMario Douglas",
+     "Kyle Williams"
+    ],
+    "TE": [
+     "Eli Raridon"
+    ]
+   }
+  },
+  "NYG": {
+   "QB": 0.508,
+   "RB": 0.508,
+   "WR": 0.46,
+   "TE": 0.145,
+   "_starters": {
+    "QB": [
+     "J.J. McCarthy"
+    ],
+    "RB": [
+     "Cam Skattebo"
+    ],
+    "WR": [
+     "Malik Nabers",
+     "Malachi Fields",
+     "Darnell Mooney"
+    ],
+    "TE": [
+     "Isaiah Likely"
+    ]
+   }
+  },
+  "ATL": {
+   "QB": 0.629,
+   "RB": 0.0,
+   "WR": 0.677,
+   "TE": 0.194,
+   "_starters": {
+    "QB": [
+     "Daniel Jones"
+    ],
+    "RB": [
+     "Bijan Robinson"
+    ],
+    "WR": [
+     "Drake London",
+     "Zachariah Branch",
+     "Jahan Dotson"
+    ],
+    "TE": [
+     "Kyle Pitts Sr."
+    ]
+   }
+  },
+  "PIT": {
+   "QB": 0.75,
+   "RB": 0.546,
+   "WR": 0.556,
+   "TE": 0.484,
+   "_starters": {
+    "QB": [
+     "Drew Allar"
+    ],
+    "RB": [
+     "Jaylen Warren"
+    ],
+    "WR": [
+     "DK Metcalf",
+     "Michael Pittman Jr.",
+     "Germie Bernard"
+    ],
+    "TE": [
+     "Pat Freiermuth"
+    ]
+   }
+  },
+  "ARI": {
+   "QB": 0.726,
+   "RB": 0.702,
+   "WR": 0.75,
+   "TE": 0.024,
+   "_starters": {
+    "QB": [
+     "Carson Beck"
+    ],
+    "RB": [
+     "Tyler Allgeier"
+    ],
+    "WR": [
+     "Harrison Wallace III",
+     "Reggie Virgil",
+     "Ke'Shawn Williams"
+    ],
+    "TE": [
+     "Trey McBride"
+    ]
+   }
+  },
+  "CAR": {
+   "QB": 0.387,
+   "RB": 0.46,
+   "WR": 0.677,
+   "TE": 0.677,
+   "_starters": {
+    "QB": [
+     "Bryce Young"
+    ],
+    "RB": [
+     "Chuba Hubbard"
+    ],
+    "WR": [
+     "Tetairoa McMillan",
+     "Jalen Coker",
+     "Brycen Tremayne"
+    ],
+    "TE": [
+     "Tommy Tremble"
+    ]
+   }
+  },
+  "NO": {
+   "QB": 0.435,
+   "RB": 0.435,
+   "WR": 0.339,
+   "TE": 0.435,
+   "_starters": {
+    "QB": [
+     "Tyler Shough"
+    ],
+    "RB": [
+     "Travis Etienne Jr."
+    ],
+    "WR": [
+     "Chris Olave",
+     "Jordyn Tyson",
+     "Devaughn Vele"
+    ],
+    "TE": [
+     "Juwan Johnson"
+    ]
+   }
+  },
+  "WSH": {
+   "QB": 0.145,
+   "RB": 0.677,
+   "WR": 0.637,
+   "TE": 0.363,
+   "_starters": {
+    "QB": [
+     "Jayden Daniels"
+    ],
+    "RB": [
+     "Jacory Croskey-Merritt"
+    ],
+    "WR": [
+     "Antonio Williams",
+     "Stefon Diggs",
+     "Brandon Aiyuk"
+    ],
+    "TE": [
+     "Chig Okonkwo"
+    ]
+   }
+  },
+  "LAR": {
+   "QB": 0.532,
+   "RB": 0.315,
+   "WR": 0.75,
+   "TE": 0.556,
+   "_starters": {
+    "QB": [
+     "Ty Simpson"
+    ],
+    "RB": [
+     "Kyren Williams"
+    ],
+    "WR": [
+     "Konata Mumpfield",
+     "Tutu Atwell",
+     "Xavier Smith"
+    ],
+    "TE": [
+     "Max Klare"
+    ]
+   }
+  },
+  "BUF": {
+   "QB": 0.0,
+   "RB": 0.073,
+   "WR": 0.532,
+   "TE": 0.169,
+   "_starters": {
+    "QB": [
+     "Josh Allen"
+    ],
+    "RB": [
+     "James Cook III"
+    ],
+    "WR": [
+     "DJ Moore",
+     "Khalil Shakir",
+     "Keon Coleman"
+    ],
+    "TE": [
+     "Dalton Kincaid"
+    ]
+   }
+  },
+  "KC": {
+   "QB": 0.097,
+   "RB": 0.048,
+   "WR": 0.508,
+   "TE": 0.637,
+   "_starters": {
+    "QB": [
+     "Patrick Mahomes"
+    ],
+    "RB": [
+     "Kenneth Walker III"
+    ],
+    "WR": [
+     "Rashee Rice",
+     "Josh Downs",
+     "Xavier Worthy"
+    ],
+    "TE": [
+     "Travis Kelce"
+    ]
+   }
+  },
+  "PHI": {
+   "QB": 0.702,
+   "RB": 0.536,
+   "WR": 0.653,
+   "TE": 0.315,
+   "_starters": {
+    "QB": [
+     "Joe Milton"
+    ],
+    "RB": [
+     "Saquon Barkley"
+    ],
+    "WR": [
+     "DeVonta Smith",
+     "Makai Lemon",
+     "Darius Cooper"
+    ],
+    "TE": [
+     "Eli Stowers"
+    ]
+   }
+  },
+  "NYJ": {
+   "QB": 0.841,
+   "RB": 0.169,
+   "WR": 0.242,
+   "TE": 0.218,
+   "_starters": {
+    "QB": [
+     "Geno Smith"
+    ],
+    "RB": [
+     "Breece Hall"
+    ],
+    "WR": [
+     "Garrett Wilson",
+     "Omar Cooper Jr.",
+     "Adonai Mitchell"
+    ],
+    "TE": [
+     "Kenyon Sadiq"
+    ]
+   }
+  },
+  "IND": {
+   "QB": 0.411,
+   "RB": 0.121,
+   "WR": 0.75,
+   "TE": 0.097,
+   "_starters": {
+    "QB": [
+     "Anthony Richardson Sr."
+    ],
+    "RB": [
+     "Jonathan Taylor"
+    ],
+    "WR": [
+     "Deion Burks",
+     "Anthony Gould",
+     "Ashton Dulin"
+    ],
+    "TE": [
+     "Tyler Warren"
+    ]
+   }
+  },
+  "SEA": {
+   "QB": 0.46,
+   "RB": 0.532,
+   "WR": 0.581,
+   "TE": 0.46,
+   "_starters": {
+    "QB": [
+     "Sam Darnold"
+    ],
+    "RB": [
+     "Zach Charbonnet"
+    ],
+    "WR": [
+     "Jaxon Smith-Njigba",
+     "Rashid Shaheed",
+     "Tory Horton"
+    ],
+    "TE": [
+     "AJ Barner"
+    ]
+   }
+  },
+  "LV": {
+   "QB": 0.242,
+   "RB": 0.097,
+   "WR": 0.677,
+   "TE": 0.0,
+   "_starters": {
+    "QB": [
+     "Fernando Mendoza"
+    ],
+    "RB": [
+     "Ashton Jeanty"
+    ],
+    "WR": [
+     "Tre Tucker",
+     "Jack Bech",
+     "Jalen Nailor"
+    ],
+    "TE": [
+     "Brock Bowers"
+    ]
+   }
+  },
+  "GB": {
+   "QB": 0.218,
+   "RB": 0.643,
+   "WR": 0.532,
+   "TE": 0.75,
+   "_starters": {
+    "QB": [
+     "Jordan Love"
+    ],
+    "RB": [
+     "Josh Jacobs"
+    ],
+    "WR": [
+     "Matthew Golden",
+     "Christian Watson",
+     "Savion Williams"
+    ],
+    "TE": [
+     "Luke Musgrave"
+    ]
+   }
+  },
+  "DEN": {
+   "QB": 0.339,
+   "RB": 0.29,
+   "WR": 0.484,
+   "TE": 0.827,
+   "_starters": {
+    "QB": [
+     "Bo Nix"
+    ],
+    "RB": [
+     "Jonah Coleman"
+    ],
+    "WR": [
+     "Jaylen Waddle",
+     "Pat Bryant",
+     "Courtland Sutton"
+    ],
+    "TE": [
+     "Evan Engram"
+    ]
+   }
+  },
+  "MIA": {
+   "QB": 0.556,
+   "RB": 0.677,
+   "WR": 0.629,
+   "TE": 0.605,
+   "_starters": {
+    "QB": [
+     "Malik Willis"
+    ],
+    "RB": [
+     "Ollie Gordon II"
+    ],
+    "WR": [
+     "Caleb Douglas",
+     "Chris Bell",
+     "Kevin Coleman Jr."
+    ],
+    "TE": [
+     "Greg Dulcich"
+    ]
+   }
+  },
+  "MIN": {
+   "QB": 0.855,
+   "RB": 0.75,
+   "WR": 0.605,
+   "TE": 0.266,
+   "_starters": {
+    "QB": [
+     "Kirk Cousins"
+    ],
+    "RB": [
+     "Jordan Mason"
+    ],
+    "WR": [
+     "Justin Jefferson",
+     "Jordan Addison",
+     "Darius Slayton"
+    ],
+    "TE": [
+     "T.J. Hockenson"
+    ]
+   }
+  },
+  "DET": {
+   "QB": 0.29,
+   "RB": 0.024,
+   "WR": 0.242,
+   "TE": 0.073,
+   "_starters": {
+    "QB": [
+     "Jared Goff"
+    ],
+    "RB": [
+     "Jahmyr Gibbs"
+    ],
+    "WR": [
+     "Amon-Ra St. Brown",
+     "Jameson Williams",
+     "Isaac TeSlaa"
+    ],
+    "TE": [
+     "Sam LaPorta"
+    ]
+   }
+  }
+ },
  "players": [
   {
    "id": "4582818",
@@ -326,7 +1032,9 @@
     "overall_pick": 1,
     "team": "MIA",
     "team_name": "Miami Dolphins",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png"
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png",
+    "need": 0.63,
+    "reach": 0.0
    }
   },
   {
@@ -364,11 +1072,13 @@
    },
    "proj": {
     "round": 1,
-    "pick": 5,
-    "overall_pick": 5,
-    "team": "PHI",
-    "team_name": "Philadelphia Eagles",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png"
+    "pick": 4,
+    "overall_pick": 4,
+    "team": "ARI",
+    "team_name": "Arizona Cardinals",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
+    "need": 0.73,
+    "reach": 1.0
    }
   },
   {
@@ -399,11 +1109,13 @@
    },
    "proj": {
     "round": 1,
-    "pick": 6,
-    "overall_pick": 6,
-    "team": "ATL",
-    "team_name": "Atlanta Falcons",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
+    "pick": 5,
+    "overall_pick": 5,
+    "team": "PHI",
+    "team_name": "Philadelphia Eagles",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png",
+    "need": 0.65,
+    "reach": 1.0
    }
   },
   {
@@ -436,11 +1148,13 @@
    },
    "proj": {
     "round": 1,
-    "pick": 11,
-    "overall_pick": 11,
-    "team": "NYJ",
-    "team_name": "New York Jets",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png"
+    "pick": 9,
+    "overall_pick": 9,
+    "team": "BAL",
+    "team_name": "Baltimore Ravens",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png",
+    "need": 0.74,
+    "reach": 2.0
    }
   },
   {
@@ -478,11 +1192,13 @@
    },
    "proj": {
     "round": 1,
-    "pick": 12,
-    "overall_pick": 12,
-    "team": "DAL",
-    "team_name": "Dallas Cowboys",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png"
+    "pick": 11,
+    "overall_pick": 11,
+    "team": "NYJ",
+    "team_name": "New York Jets",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png",
+    "need": 0.84,
+    "reach": 1.0
    }
   },
   {
@@ -519,7 +1235,9 @@
     "overall_pick": 15,
     "team": "WSH",
     "team_name": "Washington Commanders",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png"
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png",
+    "need": 0.64,
+    "reach": 0.0
    }
   },
   {
@@ -552,11 +1270,13 @@
    },
    "proj": {
     "round": 1,
-    "pick": 18,
-    "overall_pick": 18,
-    "team": "LAR",
-    "team_name": "Los Angeles Rams",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png"
+    "pick": 16,
+    "overall_pick": 16,
+    "team": "CLE",
+    "team_name": "Cleveland Browns",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
+    "need": 0.58,
+    "reach": 2.0
    }
   },
   {
@@ -582,11 +1302,13 @@
    },
    "proj": {
     "round": 1,
-    "pick": 21,
-    "overall_pick": 21,
-    "team": "NYG",
-    "team_name": "New York Giants",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
+    "pick": 19,
+    "overall_pick": 19,
+    "team": "NE",
+    "team_name": "New England Patriots",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png",
+    "need": 0.65,
+    "reach": 2.0
    }
   },
   {
@@ -621,7 +1343,9 @@
     "overall_pick": 22,
     "team": "PIT",
     "team_name": "Pittsburgh Steelers",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png"
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
+    "need": 0.56,
+    "reach": 0.0
    }
   },
   {
@@ -652,11 +1376,13 @@
    },
    "proj": {
     "round": 1,
-    "pick": 27,
-    "overall_pick": 27,
-    "team": "JAX",
-    "team_name": "Jacksonville Jaguars",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png"
+    "pick": 31,
+    "overall_pick": 31,
+    "team": "BUF",
+    "team_name": "Buffalo Bills",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
+    "need": 0.07,
+    "reach": -4.0
    }
   },
   {
@@ -686,7 +1412,9 @@
     "overall_pick": 30,
     "team": "CHI",
     "team_name": "Chicago Bears",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png"
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png",
+    "need": 0.82,
+    "reach": 0.0
    }
   },
   {
@@ -724,11 +1452,13 @@
    },
    "proj": {
     "round": 1,
-    "pick": 31,
-    "overall_pick": 31,
-    "team": "BUF",
-    "team_name": "Buffalo Bills",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png"
+    "pick": 32,
+    "overall_pick": 32,
+    "team": "SF",
+    "team_name": "San Francisco 49ers",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png",
+    "need": 0.43,
+    "reach": -1.0
    }
   },
   {
@@ -761,11 +1491,13 @@
    },
    "proj": {
     "round": 1,
-    "pick": 32,
-    "overall_pick": 32,
-    "team": "SF",
-    "team_name": "San Francisco 49ers",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png"
+    "pick": 26,
+    "overall_pick": 26,
+    "team": "MIN",
+    "team_name": "Minnesota Vikings",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png",
+    "need": 0.85,
+    "reach": 6.0
    }
   },
   {
@@ -798,11 +1530,13 @@
    },
    "proj": {
     "round": 2,
-    "pick": 2,
-    "overall_pick": 34,
-    "team": "LAC",
-    "team_name": "Los Angeles Chargers",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png"
+    "pick": 1,
+    "overall_pick": 33,
+    "team": "MIA",
+    "team_name": "Miami Dolphins",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png",
+    "need": 0.56,
+    "reach": 1.0
    }
   },
   {
@@ -833,11 +1567,13 @@
    },
    "proj": {
     "round": 2,
-    "pick": 8,
-    "overall_pick": 40,
-    "team": "IND",
-    "team_name": "Indianapolis Colts",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png"
+    "pick": 9,
+    "overall_pick": 41,
+    "team": "BAL",
+    "team_name": "Baltimore Ravens",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png",
+    "need": 0.59,
+    "reach": -1.0
    }
   },
   {
@@ -874,7 +1610,9 @@
     "overall_pick": 44,
     "team": "DAL",
     "team_name": "Dallas Cowboys",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png"
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png",
+    "need": 0.27,
+    "reach": 0.0
    }
   },
   {
@@ -912,11 +1650,13 @@
    },
    "proj": {
     "round": 2,
-    "pick": 15,
-    "overall_pick": 47,
-    "team": "WSH",
-    "team_name": "Washington Commanders",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png"
+    "pick": 17,
+    "overall_pick": 49,
+    "team": "GB",
+    "team_name": "Green Bay Packers",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png",
+    "need": 0.75,
+    "reach": -2.0
    }
   },
   {
@@ -942,11 +1682,13 @@
    },
    "proj": {
     "round": 2,
-    "pick": 17,
-    "overall_pick": 49,
-    "team": "GB",
-    "team_name": "Green Bay Packers",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png"
+    "pick": 16,
+    "overall_pick": 48,
+    "team": "CLE",
+    "team_name": "Cleveland Browns",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
+    "need": 0.43,
+    "reach": 1.0
    }
   },
   {
@@ -984,11 +1726,13 @@
    },
    "proj": {
     "round": 2,
-    "pick": 19,
-    "overall_pick": 51,
-    "team": "NE",
-    "team_name": "New England Patriots",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
+    "pick": 18,
+    "overall_pick": 50,
+    "team": "LAR",
+    "team_name": "Los Angeles Rams",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png",
+    "need": 0.53,
+    "reach": 1.0
    }
   },
   {
@@ -1019,11 +1763,13 @@
    },
    "proj": {
     "round": 2,
-    "pick": 27,
-    "overall_pick": 59,
-    "team": "JAX",
-    "team_name": "Jacksonville Jaguars",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png"
+    "pick": 26,
+    "overall_pick": 58,
+    "team": "MIN",
+    "team_name": "Minnesota Vikings",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png",
+    "need": 0.6,
+    "reach": 1.0
    }
   },
   {
@@ -1058,7 +1804,9 @@
     "overall_pick": 63,
     "team": "BUF",
     "team_name": "Buffalo Bills",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png"
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
+    "need": 0.53,
+    "reach": 0.0
    }
   },
   {
@@ -1088,12 +1836,14 @@
     }
    },
    "proj": {
-    "round": 2,
-    "pick": 32,
-    "overall_pick": 64,
-    "team": "SF",
-    "team_name": "San Francisco 49ers",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png"
+    "round": 3,
+    "pick": 1,
+    "overall_pick": 65,
+    "team": "MIA",
+    "team_name": "Miami Dolphins",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png",
+    "need": 0.68,
+    "reach": -1.0
    }
   },
   {
@@ -1123,12 +1873,14 @@
     }
    },
    "proj": {
-    "round": 3,
-    "pick": 2,
-    "overall_pick": 66,
-    "team": "LAC",
-    "team_name": "Los Angeles Chargers",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png"
+    "round": 2,
+    "pick": 32,
+    "overall_pick": 64,
+    "team": "SF",
+    "team_name": "San Francisco 49ers",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png",
+    "need": 0.85,
+    "reach": 2.0
    }
   },
   {
@@ -1163,7 +1915,9 @@
     "overall_pick": 68,
     "team": "ARI",
     "team_name": "Arizona Cardinals",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png"
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
+    "need": 0.7,
+    "reach": 0.0
    }
   },
   {
@@ -1201,11 +1955,13 @@
    },
    "proj": {
     "round": 3,
-    "pick": 9,
-    "overall_pick": 73,
-    "team": "BAL",
-    "team_name": "Baltimore Ravens",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png"
+    "pick": 8,
+    "overall_pick": 72,
+    "team": "IND",
+    "team_name": "Indianapolis Colts",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png",
+    "need": 0.75,
+    "reach": 1.0
    }
   },
   {
@@ -1240,7 +1996,9 @@
     "overall_pick": 78,
     "team": "HOU",
     "team_name": "Houston Texans",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/hou.png"
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/hou.png",
+    "need": 0.73,
+    "reach": 0.0
    }
   },
   {
@@ -1277,7 +2035,9 @@
     "overall_pick": 84,
     "team": "CAR",
     "team_name": "Carolina Panthers",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png"
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png",
+    "need": 0.39,
+    "reach": 0.0
    }
   },
   {
@@ -1307,7 +2067,9 @@
     "overall_pick": 85,
     "team": "NYG",
     "team_name": "New York Giants",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png",
+    "need": 0.46,
+    "reach": 0.0
    }
   },
   {
@@ -1338,11 +2100,13 @@
    },
    "proj": {
     "round": 3,
-    "pick": 22,
-    "overall_pick": 86,
-    "team": "PIT",
-    "team_name": "Pittsburgh Steelers",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png"
+    "pick": 23,
+    "overall_pick": 87,
+    "team": "CIN",
+    "team_name": "Cincinnati Bengals",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png",
+    "need": 0.72,
+    "reach": -1.0
    }
   },
   {
@@ -1375,11 +2139,13 @@
    },
    "proj": {
     "round": 3,
-    "pick": 25,
-    "overall_pick": 89,
-    "team": "SEA",
-    "team_name": "Seattle Seahawks",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png"
+    "pick": 22,
+    "overall_pick": 86,
+    "team": "PIT",
+    "team_name": "Pittsburgh Steelers",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
+    "need": 0.75,
+    "reach": 3.0
    }
   },
   {
@@ -1403,7 +2169,9 @@
     "overall_pick": 90,
     "team": "MIN",
     "team_name": "Minnesota Vikings",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png"
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png",
+    "need": 0.36,
+    "reach": 0.0
    }
   },
   {
@@ -1434,11 +2202,13 @@
    },
    "proj": {
     "round": 3,
-    "pick": 29,
-    "overall_pick": 93,
-    "team": "DET",
-    "team_name": "Detroit Lions",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
+    "pick": 30,
+    "overall_pick": 94,
+    "team": "CHI",
+    "team_name": "Chicago Bears",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png",
+    "need": 0.49,
+    "reach": -1.0
    }
   },
   {
@@ -1468,7 +2238,9 @@
     "overall_pick": 96,
     "team": "SF",
     "team_name": "San Francisco 49ers",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png"
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png",
+    "need": 0.51,
+    "reach": 0.0
    }
   },
   {
@@ -1503,14 +2275,6 @@
      "receivingYards": 964.0,
      "receivingTouchdowns": 9.0
     }
-   },
-   "proj": {
-    "round": 4,
-    "pick": 3,
-    "overall_pick": 99,
-    "team": "TEN",
-    "team_name": "Tennessee Titans",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ten.png"
    }
   }
  ]

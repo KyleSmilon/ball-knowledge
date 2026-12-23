@@ -962,7 +962,9 @@ function slotCell(r, owner, slot, pid) {
   const saved = S.taxiHist?.[r.w];
   if (saved) {
     const onTaxi = (saved[r.f.rid] || saved[String(r.f.rid)] || []).includes(pid);
-    return `<span class="slot ${onTaxi ? 'taxi' : 'bench'}">${onTaxi ? 'Taxi' : 'Bench'}</span>${other ? `<span class="muted xs">${other}</span>` : ''}`;
+    const guess = S.taxiInferred?.[r.w];
+    if (guess && !onTaxi) return `<span class="slot bench">Bench / taxi</span>${other ? `<span class="muted xs">${other}</span>` : ''}`;
+    return `<span class="slot ${onTaxi ? 'taxi' : 'bench'}" ${guess ? 'title="Worked out from the taxi deadline: he is on taxi now and could not have been added after it"' : ''}>${onTaxi ? 'Taxi' : 'Bench'}${guess ? '*' : ''}</span>${other ? `<span class="muted xs">${other}</span>` : ''}`;
   }
   return `<span class="slot bench">Bench / taxi</span>${other ? `<span class="muted xs">${other}</span>` : ''}`;
 }
@@ -1548,7 +1550,25 @@ function saveTaxiHistory() {
   }
   h[S.week] = Object.fromEntries(S.teams.map(t => [t.rid, t.taxi]));
   store.set(key, JSON.stringify(h));
-  S.taxiHist = h;
+  // Fill in unsaved weeks after the taxi deadline: no one can be added to a taxi squad after it,
+  // so a player on taxi now was on taxi every week since, for the weeks he was on that roster.
+  const dl = Number(S.league.settings?.taxi_deadline) || 0;
+  S.taxiInferred = {};
+  const full = { ...h };
+  if (dl) {
+    for (const w of S.doneWeeks) {
+      if (w <= dl || full[w]) continue;
+      const ms = S.matchups[w] || [];
+      if (!ms.some(m => Array.isArray(m.players))) continue;
+      full[w] = Object.fromEntries(S.teams.map(t => {
+        const m = ms.find(x => x.roster_id === t.rid);
+        return [t.rid, t.taxi.filter(p => (m?.players || []).includes(p) && !(m?.starters || []).includes(p))];
+      }));
+      S.taxiInferred[w] = true;
+    }
+  }
+  S.taxiHist = full;
+  S.taxiSaved = Object.keys(h).map(Number);
 }
 
 // Players seen on a taxi squad in one saved week and on the active roster in a later one.
@@ -1570,7 +1590,7 @@ function taxiCallups() {
   }
   rows.sort((a, b) => b.upWeeks[0] - a.upWeeks[0]);
   return `<div class="card">
-    <div class="card-h"><h2>Taxi call-ups</h2><span class="muted xs">From taxi squads saved weeks ${weeks[0]}–${weeks[weeks.length - 1]}</span></div>
+    <div class="card-h"><h2>Taxi call-ups</h2><span class="muted xs">From taxi squads for weeks ${weeks[0]}–${weeks[weeks.length - 1]}</span></div>
     ${rows.length ? `<div class="table-wrap"><table class="tbl compact">
       <thead><tr><th class="l">Player</th><th class="l">Team</th><th>Weeks on taxi</th><th>Called up</th><th>Weeks active since</th><th class="l">Now</th></tr></thead>
       <tbody>${rows.map(r => `<tr><td class="l"><button class="plink" data-player="${esc(r.pid)}">${posBadge(P(r.pid).pos)} ${esc(P(r.pid).n)}</button></td><td class="l">${teamTag(r.t.rid)}</td>
@@ -1620,7 +1640,8 @@ function viewTaxi() {
         <thead><tr><th class="l">Player</th><th class="l">Team</th><th>Starts</th><th>Pts as starter</th><th>Best game</th></tr></thead>
         <tbody>${started.map(x => `<tr><td class="l"><button class="plink" data-player="${esc(x.p)}">${posBadge(P(x.p).pos)} ${esc(P(x.p).n)}</button></td><td class="l">${teamTag(x.r.t.rid)}</td><td>${x.u.started}</td><td>${fmt(x.u.startPts, 1)}</td><td>${fmt(x.u.best, 1)} (wk ${x.u.bestWeek})</td></tr>`).join('')}</tbody>
       </table></div>` : '<p class="empty">No current taxi player has started a game this season.</p>'}
-      <p class="muted xs note">Sleeper doesn't keep past taxi squads, so this only catches players who are back on taxi now. ${histWeeks > 1 ? `Taxi squads are saved for ${histWeeks} weeks so far, and the list above uses them.` : 'Taxi squads are saved every day from here on, so call-ups will show up as they happen.'}</p>
+      <p class="muted xs note">Sleeper doesn't keep past taxi squads, so this only catches players who are back on taxi now. ${(() => { const sv = (S.taxiSaved || []).sort((a, b) => a - b), inf = Object.keys(S.taxiInferred || {}).map(Number).sort((a, b) => a - b), dl = S.league.settings?.taxi_deadline;
+  return `${sv.length ? `Taxi squads are saved daily, starting week ${sv[0]}.` : ''}${inf.length ? ` Weeks ${inf[0]}–${inf[inf.length - 1]} are worked out from the week-${dl} taxi deadline: nobody can be added to a taxi squad after it, so current taxi players were on taxi every one of those weeks they were on the roster (marked * on player cards). Weeks before the deadline, and players called up before the saving started, can't be recovered.` : ''}`; })()}</p>
     </div>`;
 }
 

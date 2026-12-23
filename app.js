@@ -1238,9 +1238,9 @@ function openRegret(rid) {
   m.innerHTML = `<div class="drawer-bg" data-pclose></div>
     <div class="pcard">
       <button class="x" data-pclose aria-label="Close">✕</button>
-      <div class="dh">${teamAvatar(t, 'lg')}<div><h2>${esc(t.name)}</h2><div class="muted">With their best lineup every week: <b>${rec(x.tot)}</b> instead of ${rec(x.act)}</div></div></div>
+      <div class="dh">${teamAvatar(t, 'lg')}<div><h2>${esc(t.name)}</h2><div class="muted">Actual record ${rec(x.act)}</div></div></div>
       <div class="tc-stats wide">
-        <div><b>+${x.gain}</b><span>Wins left on the bench</span></div>
+        <div><b>${rec(x.tot)}</b><span>Record with their best lineup vs real opponents</span></div><div><b>+${x.gain}</b><span>Wins left on the bench</span></div>
         <div><b>${fmt(x.opt - x.pts, 1)}</b><span>Points left on the bench</span></div>
         <div><b>${t.eff ? pct(t.eff) : '—'}</b><span>Lineup IQ</span></div>
       </div>
@@ -1265,8 +1265,8 @@ function standingsCard() {
     t.divWinner ? `<span class="badge crown" title="Won ${esc(divName(t.div))}">👑 Div</span>` : '',
     t.seed <= S.byes ? '<span class="badge bye">Bye</span>' : '',
   ].join('');
-  const toggle = `<div class="seg sm"><button data-stand="actual" class="${S.standMode !== 'perfect' ? 'on' : ''}">Actual</button><button data-stand="perfect" class="${S.standMode === 'perfect' ? 'on' : ''}">My best</button><button data-stand="everyone" class="${S.standMode === 'everyone' ? 'on' : ''}">Everyone's best</button></div>`;
-  if (S.standMode === 'everyone' && S.doneWeeks.some(w => w <= S.rsEnd)) {
+  const toggle = `<div class="seg sm"><button data-stand="actual" class="${S.standMode !== 'best' ? 'on' : ''}">Actual</button><button data-stand="best" class="${S.standMode === 'best' ? 'on' : ''}">Best lineups</button></div>`;
+  if (S.standMode === 'best' && S.doneWeeks.some(w => w <= S.rsEnd)) {
     const X = computePerfect();
     const rows = [...S.teams].sort((a, b) => X[a.rid].allSeed - X[b.rid].allSeed);
     const moved = S.teams.filter(t => (t.seed <= P) !== (X[t.rid].allSeed <= P));
@@ -1276,7 +1276,7 @@ function standingsCard() {
       <div class="card-h"><h2>Standings</h2>${toggle}</div>
       <p class="muted xs" style="margin:-4px 0 10px">What if every team had started its best legal lineup every week, so both sides of every game (and the median) were maxed out? ${ins.length ? `In: <b>${ins.map(t => esc(t.name)).join(', ')}</b>. Out: <b>${outs.map(t => esc(t.name)).join(', ')}</b>.` : 'The same teams would make the playoffs.'}</p>
       <div class="table-wrap"><table class="tbl">
-        <thead><tr><th>Seed</th><th class="l">Team</th><th>Record</th><th>Actual</th><th title="Real seed minus what-if seed">vs real seed</th><th title="Points with the best lineup every week">Best-lineup PF</th></tr></thead>
+        <thead><tr><th>Seed</th><th class="l">Team</th><th>Record</th><th>Actual</th><th title="Real seed minus what-if seed">vs real seed</th><th title="Points with the best lineup every week">Best PF</th><th title="Best-lineup points minus points actually scored. Tap to see the games the bench would have won">Bench pts</th><th title="Points scored ÷ best possible">Lineup IQ</th></tr></thead>
         <tbody>${rows.map(t => { const x = X[t.rid]; return `<tr class="${x.allSeed === P ? 'cutline' : ''}">
           <td><span class="seed ${x.allSeed <= P ? 'in' : ''}">${x.allSeed}</span></td>
           <td class="l"><div class="tline">${teamTag(t.rid)}${x.allDiv ? '<span class="badge crown">👑 Div</span>' : ''}${x.allSeed <= S.byes ? '<span class="badge bye">Bye</span>' : ''}</div></td>
@@ -1284,32 +1284,11 @@ function standingsCard() {
           <td class="muted">${rec(x.act)} · #${t.seed}</td>
           <td>${arrow(t)}</td>
           <td>${fmt(x.opt, 1)}</td>
+          <td>${x.opt - x.pts > 0.05 ? `<button class="link regret" data-regret="${t.rid}">${fmt(x.opt - x.pts, 1)}</button>` : '<span class="muted">0</span>'}</td>
+          <td>${x.opt ? pct(x.pts / x.opt) : '—'}</td>
         </tr>`; }).join('')}</tbody>
       </table></div>
-      <p class="muted xs note">Same rules as the real standings: division winners take the top seeds, then record, then points. Taxi squad and IR players can't start. Regular season only.</p>
-    </div>`;
-  }
-  if (S.standMode === 'perfect' && S.doneWeeks.some(w => w <= S.rsEnd)) {
-    const X = computePerfect();
-    const pr = [...S.teams].sort((a, b) => wp(X[b.rid].tot) - wp(X[a.rid].tot) || X[b.rid].opt - X[a.rid].opt);
-    const most = [...S.teams].sort((a, b) => X[b.rid].gain - X[a.rid].gain || (X[b.rid].opt - X[b.rid].pts) - (X[a.rid].opt - X[a.rid].pts))[0];
-    return `<div class="card" id="standings">
-      <div class="card-h"><h2>Standings</h2>${toggle}</div>
-      <p class="muted xs" style="margin:-4px 0 10px">What if every team had started its best legal lineup every week (no taxi or IR players)? Opponents keep their real scores. ${most && X[most.rid].gain ? `Biggest regret: <b>${esc(most.name)}</b>, ${X[most.rid].gain} win${X[most.rid].gain === 1 ? '' : 's'} left on the bench.` : ''}</p>
-      <div class="table-wrap"><table class="tbl">
-        <thead><tr><th title="Rank by best-lineup record">#</th><th class="l">Team</th><th>Actual</th><th>Best lineup</th><th title="Extra wins a perfect lineup would have earned">Wins lost</th><th title="Max points minus points scored">Bench pts</th><th>Lineup IQ</th><th>Seed</th></tr></thead>
-        <tbody>${pr.map((t, i) => { const x = X[t.rid]; return `<tr>
-          <td class="muted">${i + 1}</td>
-          <td class="l">${teamTag(t.rid)}</td>
-          <td>${rec(x.act)}</td>
-          <td class="b">${rec(x.tot)}</td>
-          <td>${x.gain ? `<button class="link regret" data-regret="${t.rid}">+${x.gain}</button>` : '<span class="muted">0</span>'}</td>
-          <td>${fmt(x.opt - x.pts, 1)}</td>
-          <td>${t.eff ? pct(t.eff) : '—'}</td>
-          <td><span class="seed ${t.seed <= P ? 'in' : ''}">${t.seed}</span></td>
-        </tr>`; }).join('')}</tbody>
-      </table></div>
-      <p class="muted xs note">Tap a team's wins lost to see the games their bench would have flipped${S.hasMedian ? ' (head-to-head and median games both count)' : ''}. Regular season only.</p>
+      <p class="muted xs note">Same rules as the real standings: division winners take the top seeds, then record, then points. Taxi squad and IR players can't start. Tap a team's bench points to see the real games their bench would have won. Regular season only.</p>
     </div>`;
   }
   return `<div class="card" id="standings">

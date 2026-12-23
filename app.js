@@ -1840,8 +1840,9 @@ async function loadTradeData() {
     const ds = await get(`/league/${sz.league.league_id}/drafts`).catch(() => []) || [];
     for (const d of ds) {
       if (d.status !== 'complete') continue;
-      const picks = await get(`/draft/${d.draft_id}/picks`).catch(() => []) || [];
-      drafts.push({ season: String(d.season), slots: d.slot_to_roster_id || {}, picks });
+      // the league's draft list leaves out slot_to_roster_id; the draft itself has it
+      const [full, picks] = await Promise.all([get(`/draft/${d.draft_id}`).catch(() => null), get(`/draft/${d.draft_id}/picks`).catch(() => [])]);
+      drafts.push({ season: String(d.season), slots: full?.slot_to_roster_id || d.slot_to_roster_id || {}, picks: picks || [] });
     }
   }
   S.tradeData = { seasons: seasons.sort((a, b) => Number(a.league.season) - Number(b.league.season)), drafts };

@@ -723,3 +723,4 @@ button.callout.rv:hover { border-color: var(--accent); }
   .pros-nfl img { width: 22px; height: 22px; }
   .pros-link { grid-column: 3; }
 }
+.need-tag { display: inline-block; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: #062019; background: var(--accent); border-radius: 4px; padding: 1px 4px; vertical-align: 2px; }

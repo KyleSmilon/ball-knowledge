@@ -96,8 +96,8 @@ def nfl_order(year):
 SLEEPER_TO_ESPN = {"WAS": "WSH"}
 SLOTS = {"QB": 1, "RB": 1, "WR": 3, "TE": 1}
 OLD = {"QB": 34, "RB": 28, "WR": 30, "TE": 31}       # age when a starter starts to look like a need
-REACH = {"QB": 14, "RB": 5, "WR": 8, "TE": 5}          # how many board spots a team will reach at most
-DEFENSE_REACH = 3                                     # defense needs aren't modeled: an average nudge
+REACH = {"QB": 14, "RB": 5, "WR": 8, "TE": 5}          # how far a team will move a position up or down its board
+DEFENSE_REACH = 2.5                                   # defense needs aren't modeled: an average nudge
 
 
 def load_values():
@@ -198,7 +198,8 @@ def mock_draft(order, board, needs, rounds=3):
             window = [b for b in avail if b["overall"] <= top + 16]
             nd = need.get(t["abbr"], {})
             def score(b):
-                bonus = REACH[b["pos"]] * nd.get(b["pos"], 0.5) if b["pos"] in REACH else DEFENSE_REACH
+                # a big need moves a position up the board; a position the team is set at moves down
+                bonus = REACH[b["pos"]] * (1.6 * nd.get(b["pos"], 0.5) - 0.5) if b["pos"] in REACH else DEFENSE_REACH
                 return b["overall"] - bonus
             pick = min(window, key=score)
             avail.remove(pick)

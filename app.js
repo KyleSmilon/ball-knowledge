@@ -178,6 +178,7 @@ async function loadAll(id) {
     rsEnd: (league.settings?.playoff_week_start || 15) - 1,
     inSeason: league.season === nfl.season && nfl.season_type === 'regular' && week > 0,
     history: null, tradeData: null, tradeLoading: false, archive: null, archiveLoading: false,
+    prevPPG: null, proj: null, oddsInputsLoaded: false, oddsInputsLoading: false, ppgCache: {},
   });
   buildTeams();
   computeStats();
@@ -302,7 +303,7 @@ function computeStats() {
   computeUsage();
   S.awards = null;
   S.outlook = null;
-  S.odds = null; S.oddsTrend = null;
+  S.odds = null; S.oddsTrend = null; S.ppgCache = {};
   saveTaxiHistory();
   [...S.teams].sort((a, b) => b.power - a.power).forEach((t, i) => { t.powerRank = i + 1; });
 }
@@ -596,6 +597,77 @@ function weekPairs(list) {
 }
 function seedOrder(n) { let o = [1]; while (o.length < n) { const m = o.length * 2 + 1; o = o.flatMap(s => [s, m - s]); } return o; }
 
+// ---------- team strength: recent form + roster + Sleeper projections ----------
+const LINEUP_ELIG = { QB: ['QB'], RB: ['RB'], WR: ['WR'], TE: ['TE'], K: ['K'], DEF: ['DEF'], FLEX: ['RB', 'WR', 'TE'], WRRB_FLEX: ['RB', 'WR'], REC_FLEX: ['WR', 'TE'], SUPER_FLEX: ['QB', 'RB', 'WR', 'TE'] };
+// points from the best lineup a roster could set, given a value per player
+function bestLineup(pids, val) {
+  const slots = (S.league.roster_positions || []).filter(x => LINEUP_ELIG[x]).sort((a, b) => LINEUP_ELIG[a].length - LINEUP_ELIG[b].length);
+  const pool = [...new Set(pids)].map(p => ({ p, pos: P(p).pos, v: val(p) || 0 })).sort((a, b) => b.v - a.v);
+  const used = new Set(); let tot = 0;
+  for (const x of slots) { const c = pool.find(q => !used.has(q.p) && LINEUP_ELIG[x].includes(q.pos)); if (c) { used.add(c.p); tot += c.v; } }
+  return tot;
+}
+// each player's points per game through week w (weeks he scored; byes and DNPs left out), leaning on last season early on
+function ppgThrough(w) {
+  S.ppgCache ||= {};
+  if (S.ppgCache[w]) return S.ppgCache[w];
+  const tot = {}, n = {};
+  for (const wk of S.doneWeeks.filter(x => x <= w)) for (const m of S.matchups[wk] || []) for (const [pid, pts] of Object.entries(m.players_points || {})) {
+    if (!pts) continue; tot[pid] = (tot[pid] || 0) + pts; n[pid] = (n[pid] || 0) + 1;
+  }
+  const prev = S.prevPPG || {}, out = {};
+  for (const pid of new Set([...Object.keys(tot), ...Object.keys(prev)])) {
+    const k = n[pid] || 0, pv = prev[pid];
+    out[pid] = pv != null ? ((tot[pid] || 0) + pv * 3) / (k + 3) : k ? tot[pid] / k : 0;
+  }
+  return (S.ppgCache[w] = out);
+}
+// who a team could start as of week w: the roster that week, or today's for the latest week
+function rosterAt(rid, w) {
+  const latest = w >= Math.max(0, ...S.doneWeeks);
+  if (latest || !w) {
+    if (latest) { const t = S.byRid[rid]; return t ? t.players.filter(p => !t.taxi.includes(p) && !t.reserve.includes(p)) : []; }
+    return (S.matchups[1] || []).find(m => m.roster_id === rid)?.players || [];
+  }
+  return (S.matchups[w] || []).find(m => m.roster_id === rid)?.players || [];
+}
+function projPoints(stats, pos) {
+  const sc = S.league.scoring_settings || {};
+  let pts = 0;
+  for (const [k, v] of Object.entries(sc)) if (v && typeof stats[k] === 'number') pts += stats[k] * v;
+  if (pos === 'TE' && sc.bonus_rec_te && stats.bonus_rec_te == null) pts += (stats.rec || 0) * sc.bonus_rec_te;
+  return pts;
+}
+// last season's points per game, and Sleeper projections for the weeks still to play
+async function loadOddsInputs() {
+  if (S.oddsInputsLoading) return;
+  S.oddsInputsLoading = true;
+  const jobs = [];
+  const prevId = S.league.previous_league_id;
+  if (prevId && prevId !== '0' && !S.prevPPG) jobs.push((async () => {
+    const ms = await Promise.all(range(1, 17).map(w => getM(`/league/${prevId}/matchups/${w}`).catch(() => [])));
+    const tot = {}, n = {}, teamPts = [];
+    for (const list of ms) for (const m of list || []) {
+      if ((m.points || 0) > 0) teamPts.push(m.points);
+      for (const [pid, pts] of Object.entries(m.players_points || {})) if (pts) { tot[pid] = (tot[pid] || 0) + pts; n[pid] = (n[pid] || 0) + 1; }
+    }
+    S.prevPPG = Object.fromEntries(Object.keys(tot).map(p => [p, tot[p] / n[p]]));
+  })());
+  const P0 = S.playoffTeams, rounds = Math.ceil(Math.log2(P0 || 6));
+  const last = S.rsEnd + rounds + ((S.league.settings?.playoff_round_type || 0) ? rounds : 0);
+  const weeks = range(Math.max(1, S.week), last).filter(w => !S.doneWeeks.includes(w) && !(S.proj || {})[w]);
+  if (weeks.length && S.inSeason !== undefined) jobs.push((async () => {
+    const pos = ['QB', 'RB', 'WR', 'TE', 'K', 'DEF'].map(x => `position[]=${x}`).join('&');
+    const got = await Promise.all(weeks.map(w => fetch(`https://api.sleeper.com/projections/nfl/${S.league.season}/${w}?season_type=regular&${pos}`).then(r => r.ok ? r.json() : []).catch(() => [])));
+    S.proj ||= {};
+    weeks.forEach((w, i) => { const m = {}; for (const x of got[i] || []) if (x?.player_id && x.stats) m[x.player_id] = projPoints(x.stats, P(x.player_id).pos); if (Object.keys(m).length) S.proj[w] = m; });
+  })());
+  await Promise.all(jobs).catch(e => console.warn('odds inputs', e));
+  S.oddsInputsLoaded = true;
+  S.ppgCache = {}; S.odds = null; S.oddsTrend = null;
+  if (['overview', 'power'].includes(S.tab) && !document.querySelector('.pmodal,.sheet') && $('#drawer')?.hidden !== false) { const y = scrollY; render(); scrollTo(0, y); }
+}
+
 function simulateOdds(asOf, sims, useBracket = true) {
   const st = S.league.settings || {};
   const rids = S.teams.map(t => t.rid), div = Object.fromEntries(S.teams.map(t => [t.rid, t.div || 0]));
@@ -621,14 +693,40 @@ function simulateOdds(asOf, sims, useBracket = true) {
   // week-to-week swing: needs at least two scores per team to mean anything
   const resid = rids.filter(r => base[r].sc.length >= 2).flatMap(r => { const m = avg(base[r].sc); return base[r].sc.map(x => x - m); });
   const lgSd = resid.length >= 24 ? Math.max(18, Math.sqrt(avg(resid.map(x => x * x)) * resid.length / Math.max(1, resid.length - rids.length))) : Math.max(25, lgMu * 0.2);
-  // K is how many games of league-average scoring each team starts with (weekly swing² / spread of true talent²)
-  const K = 6, model = {};
+  // 1) recent form: every week counts, the latest ones most (a week loses ~15% of its weight each week back)
+  const decay = 0.85;
+  const form = {};
+  for (const r of rids) {
+    const sc = base[r].sc, k = sc.length;
+    let sw = 0, sw2 = 0, sx = 0;
+    sc.forEach((x, i) => { const wt = decay ** (k - 1 - i); sw += wt; sw2 += wt * wt; sx += wt * x; });
+    form[r] = { mean: sw ? sx / sw : lgMu, n: sw ? (sw * sw) / sw2 : 0 };
+  }
+  // 2) roster strength: the best lineup from who's on the team, scaled to how the league actually scores
+  const ppg = ppgThrough(asOf);
+  const raw = Object.fromEntries(rids.map(r => [r, bestLineup(rosterAt(r, asOf), p => ppg[p])]));
+  const rawAvg = avg(Object.values(raw).filter(Boolean));
+  const roster = r => raw[r] && rawAvg ? raw[r] * (lgMu / rawAvg) : lgMu;
+  // blend: the roster is worth K games of evidence; form takes over as the season goes
+  const K = 4, model = {};
   for (const r of rids) {
     const sc = base[r].sc, n = sc.length, m = n ? avg(sc) : lgMu;
     const v = n > 1 ? avg(sc.map(x => (x - m) ** 2)) : lgSd ** 2;
-    model[r] = { mu: (n * m + K * lgMu) / (n + K), sd: Math.max(18, Math.sqrt((n * v + K * lgSd ** 2) / (n + K))), unc: lgSd / Math.sqrt(n + K) };
+    const prior = 0.75 * roster(r) + 0.25 * lgMu, f = form[r];
+    model[r] = { mu: (f.n * f.mean + K * prior) / (f.n + K), sd: Math.max(18, Math.sqrt((n * v + K * lgSd ** 2) / (n + K))), unc: lgSd / Math.sqrt(f.n + K), roster: roster(r), form: f.mean };
   }
-  const schedule = range(asOf + 1, S.rsEnd).map(w => weekPairs((S.matchups[w] || []).length ? S.matchups[w] : S.future?.[w]));
+  // 3) Sleeper projections for the weeks still to play (live odds only; past weeks never peek ahead)
+  const adj = {};
+  const latestWeek = asOf >= Math.max(0, ...S.doneWeeks);
+  if (useBracket && latestWeek && S.proj) for (const [wk, pm] of Object.entries(S.proj)) {
+    const w = Number(wk); if (w <= asOf) continue;
+    const proj = Object.fromEntries(rids.map(r => [r, bestLineup(rosterAt(r, asOf), p => pm[p])]));
+    const pAvg = avg(Object.values(proj).filter(Boolean)), mAvg = avg(rids.map(r => model[r].mu));
+    if (!pAvg) continue;
+    adj[w] = Object.fromEntries(rids.map(r => [r, proj[r] ? 0.5 * (proj[r] * (mAvg / pAvg) - model[r].mu) : 0]));
+  }
+  const schedWeeks = range(asOf + 1, S.rsEnd);
+  const schedule = schedWeeks.map(w => weekPairs((S.matchups[w] || []).length ? S.matchups[w] : S.future?.[w]));
 
   // once the regular season is over, play from the real bracket
   const inPlayoffs = useBracket && asOf >= S.rsEnd && (S.bracket || []).length;
@@ -648,12 +746,13 @@ function simulateOdds(asOf, sims, useBracket = true) {
   const R = mulberry(9001 + asOf * 31 + S.rsEnd);
   // each simulated season gets its own guess at every team's true strength
   let simMu = {};
-  const draw = r => simMu[r] + model[r].sd * gauss(R);
+  const draw = (r, w) => simMu[r] + (adj[w]?.[r] || 0) + model[r].sd * gauss(R);
   const play = (a, b, r) => {
     const k = known[[a, b].sort().join('|')];
     if (k) return k;
     let sa = 0, sb = 0;
-    for (let i = 0; i < wpr(r); i++) { sa += draw(a); sb += draw(b); }
+    const w0 = S.rsEnd + 1 + (type === 2 ? (r - 1) * 2 : r - 1);
+    for (let i = 0; i < wpr(r); i++) { sa += draw(a, w0 + i); sb += draw(b, w0 + i); }
     return sa >= sb ? a : b;
   };
   const C = {}; rids.forEach(r => { C[r] = { po: 0, bye: 0, div: 0, title: 0, final: 0, seed: 0 }; });
@@ -666,16 +765,16 @@ function simulateOdds(asOf, sims, useBracket = true) {
     if (inPlayoffs) S.teams.forEach(t => { seedOf[t.rid] = t.seed; });
     else {
       const rec = {}; rids.forEach(r => { const b = base[r]; rec[r] = { rid: r, w: b.w, l: b.l, t: b.t, pf: b.pf }; });
-      for (const pairs of schedule) {
-        const pts = {};
+      schedule.forEach((pairs, si) => {
+        const pts = {}, wk = schedWeeks[si];
         for (const [a, b] of pairs) {
           if (!rec[a] || !rec[b]) continue;
-          const pa = draw(a), pb = draw(b); pts[a] = pa; pts[b] = pb;
+          const pa = draw(a, wk), pb = draw(b, wk); pts[a] = pa; pts[b] = pb;
           rec[a].pf += pa; rec[b].pf += pb;
           if (pa > pb) { rec[a].w++; rec[b].l++; } else { rec[b].w++; rec[a].l++; }
         }
         if (median) medianGame(rec, pts);
-      }
+      });
       const teams = Object.values(rec);
       let order;
       if (divs.length >= 2) {
@@ -721,7 +820,7 @@ function simulateOdds(asOf, sims, useBracket = true) {
   const out = {};
   for (const r of rids) {
     const c = C[r];
-    out[r] = { po: inPlayoffs ? (alive0.includes(r) ? 1 : 0) : c.po / sims, bye: c.bye / sims, div: c.div / sims, title: c.title / sims, final: c.final / sims, seed: c.seed / sims, mu: model[r].mu };
+    out[r] = { po: inPlayoffs ? (alive0.includes(r) ? 1 : 0) : c.po / sims, bye: c.bye / sims, div: c.div / sims, title: c.title / sims, final: c.final / sims, seed: c.seed / sims, mu: model[r].mu, roster: model[r].roster, form: model[r].form };
   }
   return out;
 }
@@ -731,12 +830,14 @@ function medianGame(rec, pts) {
   v.forEach(([r], i) => { if (!rec[r]) return; if (i < half) rec[r].w++; else rec[r].l++; });
 }
 function getOdds() {
+  if (!S.oddsInputsLoaded) loadOddsInputs();
   if (S.odds) return S.odds;
   const asOf = Math.max(0, ...S.doneWeeks);
   return (S.odds = simulateOdds(asOf, 6000));
 }
 // odds as they stood after each week of the regular season
 function getOddsTrend() {
+  if (!S.oddsInputsLoaded) loadOddsInputs();
   if (S.oddsTrend) return S.oddsTrend;
   const last = Math.min(S.rsEnd, Math.max(0, ...S.doneWeeks));
   const weeks = range(0, last);

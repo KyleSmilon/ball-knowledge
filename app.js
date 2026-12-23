@@ -853,13 +853,13 @@ function oddsCard() {
     const alive = S.teams.filter(t => o[t.rid].title > 0 || o[t.rid].final > 0).sort((a, b) => o[b.rid].title - o[a.rid].title);
     if (!alive.length) return '';
     return `<div class="card">
-      <div class="card-h"><h2>Championship odds</h2><span class="muted xs">6,000 simulated playoffs from each team's season scoring</span></div>
+      <div class="card-h"><h2>Championship odds</h2><span class="muted xs">6,000 simulated playoffs</span></div>
       <div class="odds">${alive.map(t => `<div class="orow p2">
         <span class="seed in">${t.seed}</span>${teamTag(t.rid)}
         <span class="ocell"><b>${oddsPct(o[t.rid].title)}</b>${oddsBar(o[t.rid].title, 'gold')}<span class="muted xs">title</span></span>
         <span class="ocell"><b>${oddsPct(o[t.rid].final)}</b>${oddsBar(o[t.rid].final)}<span class="muted xs">final</span></span>
       </div>`).join('')}</div>
-      <p class="muted xs note">Scores are simulated from each team's average and week-to-week swings this season. Games that are already final count as played.</p>
+      <p class="muted xs note">Each team's strength blends three things: recent form (the last few weeks count most), the best lineup its current roster can field, and Sleeper's projections for the lineup it has this week. Games already final count as played.</p>
     </div>`;
   }
   if (phase !== 'regular' || !S.doneWeeks.length) return '';
@@ -877,7 +877,7 @@ function oddsCard() {
         <span class="ocell"><b>${oddsPct(x.title)}</b>${oddsBar(x.title, 'gold')}</span>
       </div>`; }).join('')}
     </div>
-    <p class="muted xs note">Each sim plays out the remaining schedule, including the median game, then seeds division winners first, like Sleeper does. Weekly scores come from each team's average and swings so far, pulled toward the league average early in the season.</p>
+    <p class="muted xs note">Each sim plays out the remaining schedule, including the median game, then seeds division winners first, like Sleeper does. Team strength blends recent form (the last few weeks count most), the best lineup the current roster can field, and Sleeper's projections for each remaining week, so trades, byes and injuries show up right away.</p>
   </div>`;
 }
 
@@ -965,7 +965,7 @@ function oddsHistoryCard() {
   S.ohRows = rows; S.ohGeom = { padL, iw, n, weeks: T.weeks };
   const lastW = T.weeks[n - 1];
   return `<div class="card" id="oddsHistory">
-    <div class="card-h"><h2>Playoff odds, week by week</h2><span class="muted xs">Odds as they stood after each week's games, re-simulated from what was known then · tap teams below to add or remove them</span></div>
+    <div class="card-h"><h2>Playoff odds, week by week</h2><span class="muted xs">Re-simulated after each week using only what was known then: form so far and that week's rosters · tap teams below to add or remove them</span></div>
     <div class="ohchart" style="height:${H}px">
       <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Playoff odds for every team from the start of the season to week ${lastW}">
         ${grid}${xl}${gray}${lines}${labels}

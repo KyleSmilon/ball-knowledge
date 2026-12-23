@@ -2891,7 +2891,7 @@ const LG_REACH = { QB: 8, RB: 4, WR: 5, TE: 3 };
 
 function needsTable() {
   const N = leagueNeeds(), R = S.lgRooms || {}, pos = ['QB', 'RB', 'WR', 'TE'];
-  const tip = (rid, k) => (R[rid]?.[k] || []).filter(x => x.s || fillIn(x.pid) || HURT.test(P(x.pid).inj || '')).map(x => `${P(x.pid).n}${HURT.test(P(x.pid).inj || '') ? ' (hurt, counts)' : fillIn(x.pid) ? ' (fill-in, doesn\'t count)' : x.s === 0.5 ? ' (half)' : ''}`).join(', ') || 'none';
+  const tip = (rid, k) => (R[rid]?.[k] || []).filter(x => x.s || fillIn(x.pid)).map(x => `${P(x.pid).n}${!x.s ? ' (fill-in, doesn\'t count)' : HURT.test(P(x.pid).inj || '') ? ' (hurt, still counts)' : x.s === 0.5 ? ' (half)' : ''}`).join(', ') || 'none';
   const cell = (rid, k) => { const x = N[rid]?.[k]; if (!x) return '<td>–</td>'; const st = Math.round(x.starters * 10) / 10;
     const cls = x.hole > 0.3 ? 'need-hi' : x.hole > 0.05 ? 'need-md' : 'need-ok';
     return `<td class="${cls}" title="${esc(tip(rid, k))}">${st}/${x.want}${x.age > 0.5 ? ' <span title="aging">⏳</span>' : ''}</td>`; };

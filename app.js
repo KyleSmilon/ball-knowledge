@@ -618,11 +618,12 @@ function simulateOdds(asOf, sims, useBracket = true) {
   // week-to-week swing: needs at least two scores per team to mean anything
   const resid = rids.filter(r => base[r].sc.length >= 2).flatMap(r => { const m = avg(base[r].sc); return base[r].sc.map(x => x - m); });
   const lgSd = resid.length >= 24 ? Math.max(18, Math.sqrt(avg(resid.map(x => x * x)) * resid.length / Math.max(1, resid.length - rids.length))) : Math.max(25, lgMu * 0.2);
-  const K = 4, model = {};
+  // K is how many games of league-average scoring each team starts with (weekly swing² / spread of true talent²)
+  const K = 6, model = {};
   for (const r of rids) {
     const sc = base[r].sc, n = sc.length, m = n ? avg(sc) : lgMu;
     const v = n > 1 ? avg(sc.map(x => (x - m) ** 2)) : lgSd ** 2;
-    model[r] = { mu: (n * m + K * lgMu) / (n + K), sd: Math.max(18, Math.sqrt((n * v + K * lgSd ** 2) / (n + K))) };
+    model[r] = { mu: (n * m + K * lgMu) / (n + K), sd: Math.max(18, Math.sqrt((n * v + K * lgSd ** 2) / (n + K))), unc: lgSd / Math.sqrt(n + K) };
   }
   const schedule = range(asOf + 1, S.rsEnd).map(w => weekPairs((S.matchups[w] || []).length ? S.matchups[w] : S.future?.[w]));
 
@@ -642,7 +643,9 @@ function simulateOdds(asOf, sims, useBracket = true) {
   }
 
   const R = mulberry(9001 + asOf * 31 + S.rsEnd);
-  const draw = r => model[r].mu + model[r].sd * gauss(R);
+  // each simulated season gets its own guess at every team's true strength
+  let simMu = {};
+  const draw = r => simMu[r] + model[r].sd * gauss(R);
   const play = (a, b, r) => {
     const k = known[[a, b].sort().join('|')];
     if (k) return k;
@@ -655,6 +658,7 @@ function simulateOdds(asOf, sims, useBracket = true) {
   const divs = [...new Set(Object.values(div).filter(Boolean))];
 
   for (let s = 0; s < sims; s++) {
+    for (const r of rids) simMu[r] = model[r].mu + model[r].unc * gauss(R);
     let seedOf = {};
     if (inPlayoffs) S.teams.forEach(t => { seedOf[t.rid] = t.seed; });
     else {

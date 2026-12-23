@@ -417,6 +417,7 @@ let spyRaf = 0;
 window.addEventListener('scroll', () => { if (!spyRaf) spyRaf = requestAnimationFrame(() => { spyRaf = 0; spyChips(); }); }, { passive: true });
 
 function afterRender() {
+  bindOh();
   try { document.querySelector('.tabs .on')?.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch { /* older browsers */ }
   jumpChips();
   if (!S.scrollTo) return;
@@ -464,6 +465,7 @@ function viewOverview() {
   const head = phase === 'done' ? championBanner() + bracketCard() : phase === 'playoffs' ? bracketCard() + oddsCard() : '';
   return `
     ${head}
+    ${phase !== 'regular' ? oddsHistoryCard() : ''}
     <section class="grid-main">
       <div class="col">
         ${matchupsCard()}
@@ -476,6 +478,7 @@ function viewOverview() {
         ${recentMovesCard()}
       </div>
     </section>
+    ${phase === 'regular' ? oddsHistoryCard() : ''}
     ${heatmapCard()}`;
 }
 
@@ -809,6 +812,106 @@ function oddsTrendCard() {
     <div class="otrend">${rows.map(r => `<div class="otr">${teamTag(r.t.rid)}${spark(r.v)}<b class="${r.end >= 0.5 ? 'up' : 'down'}">${oddsPct(r.end)}</b></div>`).join('')}</div>
   </div>`;
 }
+
+// ---------- playoff odds history chart (Overview) ----------
+const OH_COLORS = ['#338ced', '#e76624', '#00a888']; // validated on the dark card surface, all pairs
+function ohDefaultSel(rows) {
+  const climb = [...rows].sort((a, b) => (b.end - b.low) - (a.end - a.low))[0];
+  const fall = [...rows].sort((a, b) => (b.peak - b.end) - (a.peak - a.end))[0];
+  const wild = [...rows].sort((a, b) => b.maxSwing - a.maxSwing)[0];
+  const out = [];
+  for (const r of [climb, fall, wild, ...rows]) if (r && !out.includes(r.t.rid)) out.push(r.t.rid);
+  return out.slice(0, 3);
+}
+function oddsHistoryCard() {
+  if (!S.doneWeeks.length || seasonPhase() === 'pre') return '';
+  const T = getOddsTrend();
+  if (T.weeks.length < 3) return '';
+  const rows = S.teams.map(t => {
+    const v = T.by.map(o => o[t.rid].po);
+    let maxSwing = 0; for (let i = 1; i < v.length; i++) maxSwing = Math.max(maxSwing, Math.abs(v[i] - v[i - 1]));
+    return { t, v, end: v[v.length - 1], peak: Math.max(...v), low: Math.min(...v), maxSwing };
+  });
+  if (!S.ohSel || !S.ohSel.every(s => S.byRid[s.rid])) S.ohSel = ohDefaultSel(rows).map((rid, i) => ({ rid, c: i }));
+  const sel = S.ohSel, colorOf = rid => { const x = sel.find(s => s.rid === rid); return x ? OH_COLORS[x.c] : null; };
+  const vw = Math.max(320, Math.min(1180, ($('#view')?.clientWidth || innerWidth) - 40));
+  const phone = vw < 560;
+  const W = vw, H = phone ? 240 : 300, padL = 42, padR = phone ? 104 : 140, padT = 12, padB = 26;
+  const iw = W - padL - padR, ih = H - padT - padB, n = T.weeks.length;
+  const x = i => padL + (i / (n - 1)) * iw, y = p => padT + (1 - p) * ih;
+  const path = v => v.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p).toFixed(1)}`).join('');
+  const grid = [0, 0.25, 0.5, 0.75, 1].map(p => `<line x1="${padL}" x2="${padL + iw}" y1="${y(p)}" y2="${y(p)}" class="${p === 0.5 ? 'g50' : 'g'}"/><text x="${padL - 6}" y="${y(p) + 4}" class="ax" text-anchor="end">${p * 100}%</text>`).join('');
+  const step = phone ? 3 : 1;
+  const xl = T.weeks.map((w, i) => (i % step && i !== n - 1) || (i !== n - 1 && n - 1 - i < step && i % step === 0 && phone) ? '' : `<text x="${x(i)}" y="${H - 8}" class="ax" text-anchor="middle">${w === 0 ? 'Start' : 'W' + w}</text>`).join('');
+  const gray = rows.filter(r => !colorOf(r.t.rid)).map(r => `<path d="${path(r.v)}" class="ohl dim"/>`).join('');
+  // highlighted lines with direct end labels, nudged apart so they don't collide
+  const hl = sel.map(s => rows.find(r => r.t.rid === s.rid)).filter(Boolean);
+  const labY = hl.map(r => ({ r, y: y(r.end) })).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < labY.length; i++) if (labY[i].y - labY[i - 1].y < 15) labY[i].y = labY[i - 1].y + 15;
+  // keep the stack inside the plot: if it runs off the bottom, push it back up
+  const maxY = padT + ih - 2;
+  for (let i = labY.length - 1; i >= 0; i--) { const cap = i === labY.length - 1 ? maxY : labY[i + 1].y - 15; if (labY[i].y > cap) labY[i].y = cap; }
+  const lines = hl.map(r => `<path d="${path(r.v)}" class="ohl" style="stroke:${colorOf(r.t.rid)}"/><circle cx="${x(n - 1)}" cy="${y(r.end)}" r="4" class="ohdot" style="fill:${colorOf(r.t.rid)}"/>`).join('');
+  const labels = labY.map(({ r, y: ly }) => `<text x="${x(n - 1) + 9}" y="${ly + 4}" class="ohlab">${esc(r.t.name.length > (phone ? 8 : 15) ? r.t.name.slice(0, phone ? 7 : 14) + '…' : r.t.name)} <tspan class="ohv">${oddsPct(r.end)}</tspan></text>`).join('');
+  const chips = [...rows].sort((a, b) => b.end - a.end || a.t.seed - b.t.seed).map(r => {
+    const c = colorOf(r.t.rid);
+    return `<button class="ohchip ${c ? 'on' : ''}" data-oh="${r.t.rid}">${c ? `<i style="background:${c}"></i>` : '<i class="off"></i>'}${esc(r.t.name)}</button>`;
+  }).join('');
+  S.ohRows = rows; S.ohGeom = { padL, iw, n, weeks: T.weeks };
+  const lastW = T.weeks[n - 1];
+  return `<div class="card" id="oddsHistory">
+    <div class="card-h"><h2>Playoff odds, week by week</h2><span class="muted xs">Odds as they stood after each week's games, re-simulated from what was known then · tap teams to compare (up to 3)</span></div>
+    <div class="ohchart" style="height:${H}px">
+      <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Playoff odds for every team from the start of the season to week ${lastW}">
+        ${grid}${xl}${gray}${lines}${labels}
+        <line class="ohx" x1="0" x2="0" y1="${padT}" y2="${padT + ih}" style="display:none"/>
+      </svg>
+      <div class="ohtip" hidden></div>
+    </div>
+    <div class="ohchips">${chips}</div>
+    <details class="ohtable"><summary class="muted xs">Show as a table</summary>
+      <div class="table-wrap"><table class="tbl compact"><thead><tr><th class="l">Team</th>${T.weeks.map(w => `<th>${w === 0 ? 'Start' : 'W' + w}</th>`).join('')}</tr></thead>
+      <tbody>${[...rows].sort((a, b) => b.end - a.end).map(r => `<tr><td class="l">${teamTag(r.t.rid)}</td>${r.v.map(p => `<td>${oddsPct(p)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    </details>
+  </div>`;
+}
+function ohHover(e) {
+  const box = e.currentTarget, svg = box.querySelector('svg'), tip = box.querySelector('.ohtip'), g = S.ohGeom;
+  if (!svg || !g || !S.ohRows) return;
+  const rect = svg.getBoundingClientRect(), px = e.clientX - rect.left;
+  const i = Math.max(0, Math.min(g.n - 1, Math.round((px - g.padL) / g.iw * (g.n - 1))));
+  const xx = g.padL + (i / (g.n - 1)) * g.iw;
+  const ln = svg.querySelector('.ohx'); ln.setAttribute('x1', xx); ln.setAttribute('x2', xx); ln.style.display = '';
+  const w = g.weeks[i];
+  const list = [...S.ohRows].sort((a, b) => b.v[i] - a.v[i]);
+  const col = rid => { const s = S.ohSel.find(x => x.rid === rid); return s ? OH_COLORS[s.c] : null; };
+  tip.innerHTML = `<div class="ohtip-h">${w === 0 ? 'Before week 1' : `After week ${w}`}</div>${list.map(r => `<div class="ohtip-r ${col(r.t.rid) ? 'hl' : ''}"><i style="background:${col(r.t.rid) || 'var(--line)'}"></i><span>${esc(r.t.name)}</span><b>${oddsPct(r.v[i])}</b></div>`).join('')}`;
+  tip.hidden = false;
+  const left = xx + 14 + 200 > rect.width ? xx - 214 : xx + 14;
+  tip.style.left = Math.max(0, left) + 'px';
+}
+function ohLeave(e) { const b = e.currentTarget; b.querySelector('.ohtip').hidden = true; const l = b.querySelector('.ohx'); if (l) l.style.display = 'none'; }
+function ohToggle(rid) {
+  const sel = S.ohSel || [];
+  const i = sel.findIndex(s => s.rid === rid);
+  if (i >= 0) sel.splice(i, 1);
+  else {
+    if (sel.length >= OH_COLORS.length) sel.shift(); // drop the oldest pick
+    const used = sel.map(s => s.c), c = [0, 1, 2].find(k => !used.includes(k));
+    sel.push({ rid, c });
+  }
+  S.ohSel = sel;
+  const card = $('#oddsHistory'); if (card) { card.outerHTML = oddsHistoryCard(); bindOh(); }
+}
+function bindOh() {
+  const box = document.querySelector('#oddsHistory .ohchart'); if (!box || box.dataset.bound) return;
+  box.dataset.bound = '1';
+  box.addEventListener('pointermove', ohHover);
+  box.addEventListener('pointerdown', ohHover);
+  box.addEventListener('pointerleave', ohLeave);
+}
+let ohResize = 0;
+window.addEventListener('resize', () => { clearTimeout(ohResize); ohResize = setTimeout(() => { const c = $('#oddsHistory'); if (c) { c.outerHTML = oddsHistoryCard(); bindOh(); } }, 200); });
 
 function matchupsCard() {
   if (!S.week) return `<div class="card"><h2>Matchups</h2><p class="empty">The season hasn't started yet. Matchups show up here from week 1.</p></div>`;
@@ -3118,8 +3221,9 @@ async function openLeague(id) {
 
 // ---------- events ----------
 document.addEventListener('click', e => {
-  const el = e.target.closest('#more,[data-jump],[data-sheet],[data-mgr],[data-rival],[data-nm],[data-ledger],[data-tpr],#moreMoves,[data-pclose],[data-matchup],[data-trade],[data-player],[data-tab],[data-team],[data-txf],[data-league],[data-close],#refresh,#switch');
+  const el = e.target.closest('[data-oh],#more,[data-jump],[data-sheet],[data-mgr],[data-rival],[data-nm],[data-ledger],[data-tpr],#moreMoves,[data-pclose],[data-matchup],[data-trade],[data-player],[data-tab],[data-team],[data-txf],[data-league],[data-close],#refresh,#switch');
   if (!el) return;
+  if (el.dataset.oh) return ohToggle(Number(el.dataset.oh));
   if (el.id === 'more') return openMore();
   if (el.dataset.jump) { const t = document.getElementById(el.dataset.jump); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 58, behavior: 'smooth' }); return; }
   if (el.dataset.sheet != null) { document.querySelector('.sheet')?.remove(); document.body.classList.remove('noscroll'); if (el.dataset.sheet) { el.dataset.tab = el.dataset.sheet; } else return; }

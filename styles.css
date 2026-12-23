@@ -652,3 +652,31 @@ button.callout.rv:hover { border-color: var(--accent); }
 .orow.ohead span { font-size: 10px; letter-spacing: .03em; white-space: nowrap; }
 .ocell b { white-space: nowrap; }
 @media (max-width: 700px) { .orow { grid-template-columns: 22px minmax(0, 1fr) 54px 54px 54px; } .orow.ohead span { font-size: 9px; } }
+
+/* ---------- playoff odds history chart ---------- */
+.ohchart { position: relative; width: 100%; overflow: hidden; touch-action: pan-y; }
+.ohchart svg { display: block; max-width: 100%; }
+.ohchart .g { stroke: #ffffff10; }
+.ohchart .g50 { stroke: #ffffff26; stroke-dasharray: 4 4; }
+.ohchart .ax { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.ohl { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.ohl.dim { stroke: #8b96b8; stroke-opacity: .22; stroke-width: 1.5; }
+.ohdot { stroke: var(--card); stroke-width: 2; }
+.ohlab { fill: var(--text); font-size: 12px; font-weight: 600; }
+.ohlab .ohv { fill: var(--muted); font-weight: 500; }
+.ohx { stroke: var(--text); stroke-opacity: .35; stroke-width: 1; }
+.ohtip { position: absolute; top: 4px; width: 200px; background: #0b1020f0; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 12px; pointer-events: none; box-shadow: 0 6px 24px #0008; z-index: 2; }
+.ohtip-h { font-weight: 700; margin-bottom: 4px; }
+.ohtip-r { display: grid; grid-template-columns: 10px 1fr auto; gap: 6px; align-items: center; color: var(--muted); line-height: 1.55; }
+.ohtip-r i { width: 8px; height: 8px; border-radius: 50%; }
+.ohtip-r span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ohtip-r b { font-variant-numeric: tabular-nums; color: var(--text); font-weight: 600; }
+.ohtip-r.hl { color: var(--text); }
+.ohchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.ohchip { display: inline-flex; align-items: center; gap: 6px; background: var(--bg); border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 600; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ohchip.on { color: var(--text); border-color: #ffffff40; }
+.ohchip i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.ohchip i.off { border: 1.5px solid var(--muted); width: 8px; height: 8px; }
+.ohtable { margin-top: 10px; }
+.ohtable summary { cursor: pointer; }
+.ohtable .tbl td, .ohtable .tbl th { padding: 5px 6px; font-size: 12px; }

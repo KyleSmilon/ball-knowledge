@@ -305,6 +305,12 @@ function computeStats() {
   S.outlook = null;
   S.odds = null; S.oddsTrend = null; S.ppgCache = {}; S.perfect = null;
   saveTaxiHistory();
+  // Max PF without taxi/IR players, which Sleeper's own number includes
+  for (const t of S.teams) {
+    let mx = 0, any = false;
+    for (const w of S.doneWeeks.filter(x => x <= S.rsEnd)) { const m = (S.matchups[w] || []).find(x => x.roster_id === t.rid); if (m) { mx += maxLineupPts(m, w); any = true; } }
+    if (any && mx > 0) { t.pptsSleeper = t.ppts; t.ppts = Math.max(mx, t.pf); t.eff = t.ppts ? t.pf / t.ppts : 0; }
+  }
   [...S.teams].sort((a, b) => b.power - a.power).forEach((t, i) => { t.powerRank = i + 1; });
 }
 
@@ -1145,6 +1151,21 @@ function divArt(d, size = '') {
 const rec = r => `${r.w}-${r.l}${r.t ? '-' + r.t : ''}`;
 
 // ---------- what if: every team starts its best possible lineup ----------
+// Players a team could actually have started that week: Sleeper's weekly roster also lists taxi squad and IR players
+// (and its own Max PF counts them), but neither can be started without a roster move.
+function startable(rid, w, m) {
+  const h = S.taxiHist?.[w];
+  const t = S.byRid[rid];
+  const started = new Set((m.starters || []).filter(p => p && p !== '0'));
+  let taxi = h ? (h[rid] || h[String(rid)] || []) : null;
+  // weeks with no saved taxi data: today's taxi players who were on the roster and not started that week
+  if (!taxi) taxi = (t?.taxi || []).filter(p => (m.players || []).includes(p) && !started.has(p));
+  const ir = S.sharedTaxi?.league_id === S.league.league_id ? (S.sharedTaxi.weeks?.[`${S.league.season}-${w}`]?.[rid]?.ir || []) : [];
+  const out = new Set([...taxi, ...ir].filter(p => !started.has(p)));
+  return (m.players || []).filter(p => !out.has(p));
+}
+function maxLineupPts(m, w) { return Math.max(m.points || 0, bestLineup(startable(m.roster_id, w, m), p => m.players_points?.[p])); }
+
 // Each team's best lineup each week (from that week's roster and scores, the same way Sleeper counts max points),
 // replayed against its real opponent's actual score and against that week's median. Opponents don't change.
 function computePerfect() {
@@ -1154,7 +1175,7 @@ function computePerfect() {
   for (const w of S.doneWeeks.filter(x => x <= S.rsEnd)) {
     const list = S.matchups[w] || [];
     const pts = Object.fromEntries(list.map(m => [m.roster_id, m.points || 0]));
-    const opt = Object.fromEntries(list.map(m => [m.roster_id, bestLineup(m.players || [], p => m.players_points?.[p])]));
+    const opt = Object.fromEntries(list.map(m => [m.roster_id, maxLineupPts(m, w)]));
     const oppOf = {};
     for (const [a, b] of weekPairs(list)) { oppOf[a] = b; oppOf[b] = a; }
     const sorted = Object.values(pts).sort((x, y) => y - x), half = Math.floor(sorted.length / 2);
@@ -1211,7 +1232,7 @@ function openRegret(rid) {
           <td class="l">${[f.opp != null ? `${esc(S.byRid[f.opp]?.name || '')} (${fmt(f.op, 1)})` : '', f.median ? 'the median' : ''].filter(Boolean).join(' + ')}</td>
           <td class="l">${f.bench ? `<button class="link pl" data-player="${esc(f.bench.p)}">${posBadge(P(f.bench.p).pos)} ${esc(P(f.bench.p).n)}</button> <span class="muted xs">${fmt(f.bench.v, 1)}</span>` : '—'}</td></tr>`).join('')}</tbody>
       </table></div>` : '<p class="muted">Their lineup choices never cost them a game. Nothing to regret.</p>'}
-      <p class="muted xs note">Best lineup uses that week's roster and actual scores, the same way Sleeper counts max points. Opponents keep the scores they really put up.</p>
+      <p class="muted xs note">Best lineup: the highest-scoring legal lineup from players who could actually start that week. Taxi squad and IR players are left out (Sleeper's own max points counts them). Opponents keep the scores they really put up.</p>
     </div>`;
   document.body.appendChild(m);
   document.body.classList.add('noscroll');
@@ -1232,7 +1253,7 @@ function standingsCard() {
     const most = [...S.teams].sort((a, b) => X[b.rid].gain - X[a.rid].gain || (X[b.rid].opt - X[b.rid].pts) - (X[a.rid].opt - X[a.rid].pts))[0];
     return `<div class="card" id="standings">
       <div class="card-h"><h2>Standings</h2>${toggle}</div>
-      <p class="muted xs" style="margin:-4px 0 10px">What if every team had started its best possible lineup every week? Opponents keep their real scores. ${most && X[most.rid].gain ? `Biggest regret: <b>${esc(most.name)}</b>, ${X[most.rid].gain} win${X[most.rid].gain === 1 ? '' : 's'} left on the bench.` : ''}</p>
+      <p class="muted xs" style="margin:-4px 0 10px">What if every team had started its best legal lineup every week (no taxi or IR players)? Opponents keep their real scores. ${most && X[most.rid].gain ? `Biggest regret: <b>${esc(most.name)}</b>, ${X[most.rid].gain} win${X[most.rid].gain === 1 ? '' : 's'} left on the bench.` : ''}</p>
       <div class="table-wrap"><table class="tbl">
         <thead><tr><th title="Rank by best-lineup record">#</th><th class="l">Team</th><th>Actual</th><th>Best lineup</th><th title="Extra wins a perfect lineup would have earned">Wins lost</th><th title="Max points minus points scored">Bench pts</th><th>Lineup IQ</th><th>Seed</th></tr></thead>
         <tbody>${pr.map((t, i) => { const x = X[t.rid]; return `<tr>
@@ -1252,7 +1273,7 @@ function standingsCard() {
   return `<div class="card" id="standings">
     <div class="card-h"><h2>Standings</h2><span class="muted xs">${rules.charAt(0).toUpperCase() + rules.slice(1)}</span>${S.doneWeeks.length ? toggle : ''}</div>
     <div class="table-wrap"><table class="tbl">
-      <thead><tr><th>Seed</th><th class="l">Team</th><th>Record</th>${S.hasMedian ? '<th title="Head-to-head games">H2H</th><th title="Win or loss vs the weekly median score">vs Median</th>' : ''}<th>PF</th><th>PA</th><th title="Max points if you'd started your best lineup every week">Max PF</th><th title="Points scored ÷ max possible points">Lineup IQ</th><th>Streak</th></tr></thead>
+      <thead><tr><th>Seed</th><th class="l">Team</th><th>Record</th>${S.hasMedian ? '<th title="Head-to-head games">H2H</th><th title="Win or loss vs the weekly median score">vs Median</th>' : ''}<th>PF</th><th>PA</th><th title="Max points if you'd started your best lineup every week (taxi and IR players left out, since they can't start)">Max PF</th><th title="Points scored ÷ max possible points">Lineup IQ</th><th>Streak</th></tr></thead>
       <tbody>${rows.map(t => `<tr class="${t.seed === P ? 'cutline' : ''}">
         <td><span class="seed ${t.seed <= P ? 'in' : ''}">${t.seed}</span></td>
         <td class="l"><div class="tline">${teamTag(t.rid)}${badge(t)}</div><div class="muted xs owner">${esc(t.owner)}${S.divisions.length ? ` · ${divArt(t.div, 'xs')} ${esc(divName(t.div))}` : ''}</div></td>

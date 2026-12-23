@@ -684,3 +684,5 @@ button.callout.rv:hover { border-color: var(--accent); }
 .ohtip-r { grid-template-columns: 22px 1fr auto; }
 .ohtip-r > i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); justify-self: center; }
 .ohbtns { display: inline-flex; gap: 12px; align-items: center; margin-left: 4px; font-size: 12px; }
+.seg.sm button { padding: 4px 10px; font-size: 12px; }
+.link.regret { font-weight: 700; color: var(--gold); }

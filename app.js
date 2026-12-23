@@ -303,7 +303,7 @@ function computeStats() {
   computeUsage();
   S.awards = null;
   S.outlook = null;
-  S.odds = null; S.oddsTrend = null; S.ppgCache = {};
+  S.odds = null; S.oddsTrend = null; S.ppgCache = {}; S.perfect = null;
   saveTaxiHistory();
   [...S.teams].sort((a, b) => b.power - a.power).forEach((t, i) => { t.powerRank = i + 1; });
 }
@@ -1144,6 +1144,79 @@ function divArt(d, size = '') {
 }
 const rec = r => `${r.w}-${r.l}${r.t ? '-' + r.t : ''}`;
 
+// ---------- what if: every team starts its best possible lineup ----------
+// Each team's best lineup each week (from that week's roster and scores, the same way Sleeper counts max points),
+// replayed against its real opponent's actual score and against that week's median. Opponents don't change.
+function computePerfect() {
+  if (S.perfect) return S.perfect;
+  const out = {};
+  S.teams.forEach(t => { out[t.rid] = { w: 0, l: 0, t: 0, mw: 0, ml: 0, aw: 0, al: 0, at: 0, amw: 0, aml: 0, opt: 0, pts: 0, flips: [] }; });
+  for (const w of S.doneWeeks.filter(x => x <= S.rsEnd)) {
+    const list = S.matchups[w] || [];
+    const pts = Object.fromEntries(list.map(m => [m.roster_id, m.points || 0]));
+    const opt = Object.fromEntries(list.map(m => [m.roster_id, bestLineup(m.players || [], p => m.players_points?.[p])]));
+    const oppOf = {};
+    for (const [a, b] of weekPairs(list)) { oppOf[a] = b; oppOf[b] = a; }
+    const sorted = Object.values(pts).sort((x, y) => y - x), half = Math.floor(sorted.length / 2);
+    for (const m of list) {
+      const r = m.roster_id, x = out[r]; if (!x) continue;
+      const mine = pts[r], best = Math.max(opt[r], mine), o = oppOf[r];
+      x.opt += best; x.pts += mine;
+      let flip = null;
+      if (o != null) {
+        const op = pts[o];
+        if (mine > op) x.aw++; else if (mine < op) x.al++; else x.at++;
+        if (best > op) x.w++; else if (best < op) x.l++; else x.t++;
+        if (mine <= op && best > op) flip = { kind: 'h2h', opp: o, op };
+      }
+      if (S.hasMedian) {
+        // where would the better score rank against everyone else's real score?
+        const others = list.filter(q => q.roster_id !== r).map(q => pts[q.roster_id]).sort((a, b) => b - a);
+        const actualWin = sorted.indexOf(mine) < half;
+        const betterRank = others.filter(v => v > best).length;
+        const perfectWin = betterRank < half;
+        if (actualWin) x.amw++; else x.aml++;
+        if (perfectWin) x.mw++; else x.ml++;
+        if (!actualWin && perfectWin) flip = flip ? { ...flip, median: true } : { kind: 'median', median: true };
+      }
+      if (flip) {
+        // the bench player who would have helped most
+        const st = new Set((m.starters || []).filter(p => p && p !== '0'));
+        const bench = (m.players || []).filter(p => !st.has(p)).map(p => ({ p, v: m.players_points?.[p] || 0 })).sort((a, b) => b.v - a.v)[0];
+        x.flips.push({ week: w, mine, best, ...flip, bench });
+      }
+    }
+  }
+  for (const x of Object.values(out)) { x.tot = { w: x.w + x.mw, l: x.l + x.ml, t: x.t }; x.act = { w: x.aw + x.amw, l: x.al + x.aml, t: x.at }; x.gain = x.tot.w - x.act.w; }
+  return (S.perfect = out);
+}
+
+function openRegret(rid) {
+  const t = S.byRid[rid], x = computePerfect()[rid]; if (!t || !x) return;
+  const m = document.createElement('div');
+  m.className = 'pmodal';
+  m.innerHTML = `<div class="drawer-bg" data-pclose></div>
+    <div class="pcard">
+      <button class="x" data-pclose aria-label="Close">✕</button>
+      <div class="dh">${teamAvatar(t, 'lg')}<div><h2>${esc(t.name)}</h2><div class="muted">With their best lineup every week: <b>${rec(x.tot)}</b> instead of ${rec(x.act)}</div></div></div>
+      <div class="tc-stats wide">
+        <div><b>+${x.gain}</b><span>Wins left on the bench</span></div>
+        <div><b>${fmt(x.opt - x.pts, 1)}</b><span>Points left on the bench</span></div>
+        <div><b>${t.eff ? pct(t.eff) : '—'}</b><span>Lineup IQ</span></div>
+      </div>
+      ${x.flips.length ? `<h3>Games the bench would have flipped</h3>
+      <div class="table-wrap"><table class="tbl compact">
+        <thead><tr><th class="l">Week</th><th>Scored</th><th>Best lineup</th><th class="l">Would have beaten</th><th class="l">Best player on the bench</th></tr></thead>
+        <tbody>${x.flips.map(f => `<tr><td class="l"><button class="link" data-matchup="${f.week}|${rid}">Week ${f.week}</button></td><td>${fmt(f.mine, 1)}</td><td class="b">${fmt(f.best, 1)}</td>
+          <td class="l">${[f.opp != null ? `${esc(S.byRid[f.opp]?.name || '')} (${fmt(f.op, 1)})` : '', f.median ? 'the median' : ''].filter(Boolean).join(' + ')}</td>
+          <td class="l">${f.bench ? `<button class="link pl" data-player="${esc(f.bench.p)}">${posBadge(P(f.bench.p).pos)} ${esc(P(f.bench.p).n)}</button> <span class="muted xs">${fmt(f.bench.v, 1)}</span>` : '—'}</td></tr>`).join('')}</tbody>
+      </table></div>` : '<p class="muted">Their lineup choices never cost them a game. Nothing to regret.</p>'}
+      <p class="muted xs note">Best lineup uses that week's roster and actual scores, the same way Sleeper counts max points. Opponents keep the scores they really put up.</p>
+    </div>`;
+  document.body.appendChild(m);
+  document.body.classList.add('noscroll');
+}
+
 function standingsCard() {
   const rows = [...S.teams].sort((a, b) => a.seed - b.seed);
   const P = S.playoffTeams;
@@ -1152,8 +1225,32 @@ function standingsCard() {
     t.divWinner ? `<span class="badge crown" title="Won ${esc(divName(t.div))}">👑 Div</span>` : '',
     t.seed <= S.byes ? '<span class="badge bye">Bye</span>' : '',
   ].join('');
-  return `<div class="card">
-    <div class="card-h"><h2>Standings</h2><span class="muted xs">${rules.charAt(0).toUpperCase() + rules.slice(1)}</span></div>
+  const toggle = `<div class="seg sm"><button data-stand="actual" class="${S.standMode !== 'perfect' ? 'on' : ''}">Actual</button><button data-stand="perfect" class="${S.standMode === 'perfect' ? 'on' : ''}">Best lineups</button></div>`;
+  if (S.standMode === 'perfect' && S.doneWeeks.some(w => w <= S.rsEnd)) {
+    const X = computePerfect();
+    const pr = [...S.teams].sort((a, b) => wp(X[b.rid].tot) - wp(X[a.rid].tot) || X[b.rid].opt - X[a.rid].opt);
+    const most = [...S.teams].sort((a, b) => X[b.rid].gain - X[a.rid].gain || (X[b.rid].opt - X[b.rid].pts) - (X[a.rid].opt - X[a.rid].pts))[0];
+    return `<div class="card" id="standings">
+      <div class="card-h"><h2>Standings</h2>${toggle}</div>
+      <p class="muted xs" style="margin:-4px 0 10px">What if every team had started its best possible lineup every week? Opponents keep their real scores. ${most && X[most.rid].gain ? `Biggest regret: <b>${esc(most.name)}</b>, ${X[most.rid].gain} win${X[most.rid].gain === 1 ? '' : 's'} left on the bench.` : ''}</p>
+      <div class="table-wrap"><table class="tbl">
+        <thead><tr><th title="Rank by best-lineup record">#</th><th class="l">Team</th><th>Actual</th><th>Best lineup</th><th title="Extra wins a perfect lineup would have earned">Wins lost</th><th title="Max points minus points scored">Bench pts</th><th>Lineup IQ</th><th>Seed</th></tr></thead>
+        <tbody>${pr.map((t, i) => { const x = X[t.rid]; return `<tr>
+          <td class="muted">${i + 1}</td>
+          <td class="l">${teamTag(t.rid)}</td>
+          <td>${rec(x.act)}</td>
+          <td class="b">${rec(x.tot)}</td>
+          <td>${x.gain ? `<button class="link regret" data-regret="${t.rid}">+${x.gain}</button>` : '<span class="muted">0</span>'}</td>
+          <td>${fmt(x.opt - x.pts, 1)}</td>
+          <td>${t.eff ? pct(t.eff) : '—'}</td>
+          <td><span class="seed ${t.seed <= P ? 'in' : ''}">${t.seed}</span></td>
+        </tr>`; }).join('')}</tbody>
+      </table></div>
+      <p class="muted xs note">Tap a team's wins lost to see the games their bench would have flipped${S.hasMedian ? ' (head-to-head and median games both count)' : ''}. Regular season only.</p>
+    </div>`;
+  }
+  return `<div class="card" id="standings">
+    <div class="card-h"><h2>Standings</h2><span class="muted xs">${rules.charAt(0).toUpperCase() + rules.slice(1)}</span>${S.doneWeeks.length ? toggle : ''}</div>
     <div class="table-wrap"><table class="tbl">
       <thead><tr><th>Seed</th><th class="l">Team</th><th>Record</th>${S.hasMedian ? '<th title="Head-to-head games">H2H</th><th title="Win or loss vs the weekly median score">vs Median</th>' : ''}<th>PF</th><th>PA</th><th title="Max points if you'd started your best lineup every week">Max PF</th><th title="Points scored ÷ max possible points">Lineup IQ</th><th>Streak</th></tr></thead>
       <tbody>${rows.map(t => `<tr class="${t.seed === P ? 'cutline' : ''}">
@@ -3329,8 +3426,10 @@ async function openLeague(id) {
 
 // ---------- events ----------
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-ohall],[data-oh],#more,[data-jump],[data-sheet],[data-mgr],[data-rival],[data-nm],[data-ledger],[data-tpr],#moreMoves,[data-pclose],[data-matchup],[data-trade],[data-player],[data-tab],[data-team],[data-txf],[data-league],[data-close],#refresh,#switch');
+  const el = e.target.closest('[data-stand],[data-regret],[data-ohall],[data-oh],#more,[data-jump],[data-sheet],[data-mgr],[data-rival],[data-nm],[data-ledger],[data-tpr],#moreMoves,[data-pclose],[data-matchup],[data-trade],[data-player],[data-tab],[data-team],[data-txf],[data-league],[data-close],#refresh,#switch');
   if (!el) return;
+  if (el.dataset.stand) { S.standMode = el.dataset.stand; const c = $('#standings'); if (c) c.outerHTML = standingsCard(); return; }
+  if (el.dataset.regret) return openRegret(Number(el.dataset.regret));
   if (el.dataset.ohall) return ohAll(el.dataset.ohall === '1');
   if (el.dataset.oh) return ohToggle(Number(el.dataset.oh));
   if (el.id === 'more') return openMore();

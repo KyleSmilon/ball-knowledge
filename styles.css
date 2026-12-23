@@ -565,3 +565,5 @@ button.callout.rv:hover { border-color: var(--accent); }
   .tw-t .av { display: none; }
   .rgrid .teamtag span:not(.av) { max-width: 80px; }
 }
+.foot.hint { text-align: center; margin-top: 14px; font-size: 13px; }
+.foot.hint b { color: var(--text); }

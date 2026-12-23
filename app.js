@@ -835,7 +835,8 @@ function viewTeams() {
       <div class="tc-pos">${counts.map(([pos, n]) => `<span class="pos pos-${pos}">${pos} ${n}</span>`).join('')}</div>
       ${DPV ? `<div class="tc-olk">${outlookTag(t.rid)}<span class="muted xs">Value ${kfmt(computeOutlook()[t.rid].total)} · #${computeOutlook()[t.rid].rank}</span></div>` : ''}
     </button>`;
-  }).join('')}</div>`;
+  }).join('')}</div>
+    <p class="muted xs foot hint">👆 Tap any team to open its roster. From there, <b>Career profile →</b> shows that manager's all-time record, titles, rivalries, best games and trades. You can also tap a manager's name on the Rivals and History tabs.</p>`;
 }
 
 function openTeam(rid) {

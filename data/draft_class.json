@@ -1,6 +1,6 @@
 {
  "year": 2027,
- "updated": "2026-12-23T21:02Z",
+ "updated": "2026-12-23T21:05Z",
  "source": "ESPN draft board",
  "board_size": 100,
  "nfl_order": [
@@ -1473,13 +1473,13 @@
    },
    "proj": {
     "round": 1,
-    "pick": 2,
-    "overall_pick": 2,
-    "team": "LAC",
-    "team_name": "Los Angeles Chargers",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png",
-    "need": 0.26,
-    "reach": -1.0
+    "pick": 4,
+    "overall_pick": 4,
+    "team": "ARI",
+    "team_name": "Arizona Cardinals",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
+    "need": 0.34,
+    "reach": -3.0
    }
   },
   {
@@ -1517,13 +1517,13 @@
    },
    "proj": {
     "round": 1,
-    "pick": 1,
-    "overall_pick": 1,
-    "team": "MIA",
-    "team_name": "Miami Dolphins",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png",
-    "need": 0.44,
-    "reach": 4.0
+    "pick": 5,
+    "overall_pick": 5,
+    "team": "PHI",
+    "team_name": "Philadelphia Eagles",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png",
+    "need": 0.46,
+    "reach": 0.0
    }
   },
   {
@@ -1554,13 +1554,13 @@
    },
    "proj": {
     "round": 1,
-    "pick": 6,
-    "overall_pick": 6,
-    "team": "ATL",
-    "team_name": "Atlanta Falcons",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png",
-    "need": 0.34,
-    "reach": 0.0
+    "pick": 8,
+    "overall_pick": 8,
+    "team": "IND",
+    "team_name": "Indianapolis Colts",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png",
+    "need": 0.49,
+    "reach": -2.0
    }
   },
   {
@@ -1676,13 +1676,13 @@
    },
    "proj": {
     "round": 1,
-    "pick": 17,
-    "overall_pick": 17,
-    "team": "GB",
-    "team_name": "Green Bay Packers",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png",
-    "need": 0.15,
-    "reach": -2.0
+    "pick": 18,
+    "overall_pick": 18,
+    "team": "LAR",
+    "team_name": "Los Angeles Rams",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png",
+    "need": 0.41,
+    "reach": -3.0
    }
   },
   {
@@ -1715,13 +1715,13 @@
    },
    "proj": {
     "round": 1,
-    "pick": 18,
-    "overall_pick": 18,
-    "team": "LAR",
-    "team_name": "Los Angeles Rams",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png",
-    "need": 0.16,
-    "reach": 0.0
+    "pick": 20,
+    "overall_pick": 20,
+    "team": "CAR",
+    "team_name": "Carolina Panthers",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png",
+    "need": 0.27,
+    "reach": -2.0
    }
   },
   {
@@ -1747,13 +1747,13 @@
    },
    "proj": {
     "round": 1,
-    "pick": 21,
-    "overall_pick": 21,
-    "team": "NYG",
-    "team_name": "New York Giants",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png",
-    "need": 0.18,
-    "reach": 0.0
+    "pick": 23,
+    "overall_pick": 23,
+    "team": "CIN",
+    "team_name": "Cincinnati Bengals",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png",
+    "need": 0.24,
+    "reach": -2.0
    }
   },
   {
@@ -1784,13 +1784,13 @@
    },
    "proj": {
     "round": 1,
-    "pick": 23,
-    "overall_pick": 23,
-    "team": "CIN",
-    "team_name": "Cincinnati Bengals",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png",
-    "need": 0.24,
-    "reach": -1.0
+    "pick": 24,
+    "overall_pick": 24,
+    "team": "KC",
+    "team_name": "Kansas City Chiefs",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png",
+    "need": 0.33,
+    "reach": -2.0
    }
   },
   {
@@ -1975,13 +1975,13 @@
    },
    "proj": {
     "round": 2,
-    "pick": 2,
-    "overall_pick": 34,
-    "team": "LAC",
-    "team_name": "Los Angeles Chargers",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png",
-    "need": 0.36,
-    "reach": 0.0
+    "pick": 6,
+    "overall_pick": 38,
+    "team": "ATL",
+    "team_name": "Atlanta Falcons",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png",
+    "need": 0.44,
+    "reach": -4.0
    }
   },
   {
@@ -2012,13 +2012,13 @@
    },
    "proj": {
     "round": 2,
-    "pick": 9,
-    "overall_pick": 41,
-    "team": "BAL",
-    "team_name": "Baltimore Ravens",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png",
-    "need": 0.27,
-    "reach": -1.0
+    "pick": 11,
+    "overall_pick": 43,
+    "team": "NYJ",
+    "team_name": "New York Jets",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png",
+    "need": 0.04,
+    "reach": -3.0
    }
   },
   {
@@ -2051,13 +2051,13 @@
    },
    "proj": {
     "round": 2,
-    "pick": 12,
-    "overall_pick": 44,
-    "team": "DAL",
-    "team_name": "Dallas Cowboys",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png",
-    "need": 0.27,
-    "reach": 0.0
+    "pick": 13,
+    "overall_pick": 45,
+    "team": "TB",
+    "team_name": "Tampa Bay Buccaneers",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png",
+    "need": 0.34,
+    "reach": -1.0
    }
   },
   {
@@ -2095,13 +2095,13 @@
    },
    "proj": {
     "round": 2,
-    "pick": 16,
-    "overall_pick": 48,
-    "team": "CLE",
-    "team_name": "Cleveland Browns",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
-    "need": 0.04,
-    "reach": -1.0
+    "pick": 17,
+    "overall_pick": 49,
+    "team": "GB",
+    "team_name": "Green Bay Packers",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png",
+    "need": 0.53,
+    "reach": -2.0
    }
   },
   {
@@ -2127,13 +2127,13 @@
    },
    "proj": {
     "round": 2,
-    "pick": 18,
-    "overall_pick": 50,
-    "team": "LAR",
-    "team_name": "Los Angeles Rams",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png",
-    "need": 0.41,
-    "reach": -1.0
+    "pick": 19,
+    "overall_pick": 51,
+    "team": "NE",
+    "team_name": "New England Patriots",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png",
+    "need": 0.46,
+    "reach": -2.0
    }
   },
   {
@@ -2171,13 +2171,13 @@
    },
    "proj": {
     "round": 2,
-    "pick": 20,
-    "overall_pick": 52,
-    "team": "CAR",
-    "team_name": "Carolina Panthers",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png",
-    "need": 0.27,
-    "reach": -1.0
+    "pick": 21,
+    "overall_pick": 53,
+    "team": "NYG",
+    "team_name": "New York Giants",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png",
+    "need": 0.51,
+    "reach": -2.0
    }
   },
   {
@@ -2208,13 +2208,13 @@
    },
    "proj": {
     "round": 2,
-    "pick": 28,
-    "overall_pick": 60,
-    "team": "DEN",
-    "team_name": "Denver Broncos",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png",
-    "need": 0.34,
-    "reach": -1.0
+    "pick": 30,
+    "overall_pick": 62,
+    "team": "CHI",
+    "team_name": "Chicago Bears",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png",
+    "need": 0.26,
+    "reach": -3.0
    }
   },
   {
@@ -2245,13 +2245,13 @@
    },
    "proj": {
     "round": 2,
-    "pick": 31,
-    "overall_pick": 63,
-    "team": "BUF",
-    "team_name": "Buffalo Bills",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
-    "need": 0.21,
-    "reach": 0.0
+    "pick": 32,
+    "overall_pick": 64,
+    "team": "SF",
+    "team_name": "San Francisco 49ers",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png",
+    "need": 0.68,
+    "reach": -1.0
    }
   },
   {
@@ -2318,14 +2318,14 @@
     }
    },
    "proj": {
-    "round": 2,
-    "pick": 32,
-    "overall_pick": 64,
-    "team": "SF",
-    "team_name": "San Francisco 49ers",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png",
-    "need": 0.68,
-    "reach": 2.0
+    "round": 3,
+    "pick": 5,
+    "overall_pick": 69,
+    "team": "PHI",
+    "team_name": "Philadelphia Eagles",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png",
+    "need": 0.2,
+    "reach": -3.0
    }
   },
   {
@@ -2400,13 +2400,13 @@
    },
    "proj": {
     "round": 3,
-    "pick": 10,
-    "overall_pick": 74,
-    "team": "LV",
-    "team_name": "Las Vegas Raiders",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png",
-    "need": 0.22,
-    "reach": -1.0
+    "pick": 13,
+    "overall_pick": 77,
+    "team": "TB",
+    "team_name": "Tampa Bay Buccaneers",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png",
+    "need": 0.12,
+    "reach": -4.0
    }
   },
   {
@@ -2437,13 +2437,13 @@
    },
    "proj": {
     "round": 3,
-    "pick": 14,
-    "overall_pick": 78,
-    "team": "HOU",
-    "team_name": "Houston Texans",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/hou.png",
-    "need": 0.4,
-    "reach": 0.0
+    "pick": 17,
+    "overall_pick": 81,
+    "team": "GB",
+    "team_name": "Green Bay Packers",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png",
+    "need": 0.45,
+    "reach": -3.0
    }
   },
   {
@@ -2476,13 +2476,13 @@
    },
    "proj": {
     "round": 3,
-    "pick": 21,
-    "overall_pick": 85,
-    "team": "NYG",
-    "team_name": "New York Giants",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png",
-    "need": 0.51,
-    "reach": -1.0
+    "pick": 22,
+    "overall_pick": 86,
+    "team": "PIT",
+    "team_name": "Pittsburgh Steelers",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
+    "need": 0.3,
+    "reach": -2.0
    }
   },
   {
@@ -2545,13 +2545,13 @@
    },
    "proj": {
     "round": 3,
-    "pick": 22,
-    "overall_pick": 86,
-    "team": "PIT",
-    "team_name": "Pittsburgh Steelers",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
-    "need": 0.48,
-    "reach": 0.0
+    "pick": 23,
+    "overall_pick": 87,
+    "team": "CIN",
+    "team_name": "Cincinnati Bengals",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png",
+    "need": 0.47,
+    "reach": -1.0
    }
   },
   {
@@ -2584,13 +2584,13 @@
    },
    "proj": {
     "round": 3,
-    "pick": 25,
-    "overall_pick": 89,
-    "team": "SEA",
-    "team_name": "Seattle Seahawks",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png",
-    "need": 0.32,
-    "reach": 0.0
+    "pick": 28,
+    "overall_pick": 92,
+    "team": "DEN",
+    "team_name": "Denver Broncos",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png",
+    "need": 0.34,
+    "reach": -3.0
    }
   },
   {
@@ -2610,13 +2610,13 @@
    "stats": {},
    "proj": {
     "round": 3,
-    "pick": 26,
-    "overall_pick": 90,
-    "team": "MIN",
-    "team_name": "Minnesota Vikings",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png",
-    "need": 0.3,
-    "reach": 0.0
+    "pick": 29,
+    "overall_pick": 93,
+    "team": "DET",
+    "team_name": "Detroit Lions",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png",
+    "need": 0.13,
+    "reach": -3.0
    }
   },
   {
@@ -2647,13 +2647,13 @@
    },
    "proj": {
     "round": 3,
-    "pick": 30,
-    "overall_pick": 94,
-    "team": "CHI",
-    "team_name": "Chicago Bears",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png",
-    "need": 0.26,
-    "reach": -1.0
+    "pick": 31,
+    "overall_pick": 95,
+    "team": "BUF",
+    "team_name": "Buffalo Bills",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
+    "need": 0.21,
+    "reach": -2.0
    }
   },
   {
@@ -2676,16 +2676,6 @@
      "receivingYards": 827.0,
      "receivingTouchdowns": 9.0
     }
-   },
-   "proj": {
-    "round": 3,
-    "pick": 32,
-    "overall_pick": 96,
-    "team": "SF",
-    "team_name": "San Francisco 49ers",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png",
-    "need": 0.41,
-    "reach": 0.0
    }
   },
   {

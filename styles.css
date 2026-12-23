@@ -714,3 +714,12 @@ button.callout.rv:hover { border-color: var(--accent); }
   .callouts.dc-top .callout { padding: 10px 12px; min-width: 0; }
   .callouts.dc-top .callout b { font-size: 14px; }
 }
+.pros { grid-template-columns: 34px 34px minmax(0, 1fr) 96px auto; }
+.pros-nfl { display: flex; align-items: center; gap: 8px; }
+.pros-nfl img { width: 28px; height: 28px; object-fit: contain; }
+.pros-nfl > div { display: flex; flex-direction: column; line-height: 1.2; }
+@media (max-width: 600px) {
+  .pros { grid-template-columns: 26px 26px minmax(0, 1fr) 70px; }
+  .pros-nfl img { width: 22px; height: 22px; }
+  .pros-link { grid-column: 3; }
+}

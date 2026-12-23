@@ -2810,6 +2810,7 @@ function prospectRow(p, extra = '') {
       <div class="muted xs">${esc(p.college || '')}${p.height ? ` · ${esc(p.height)}` : ''}${p.weight ? `, ${p.weight} lbs` : ''}</div>
       ${prospectLine(p)}
     </div>
+    ${p.proj ? `<div class="pros-nfl" title="Projected: the pick that matches his ESPN rank, in today's projected NFL draft order">${p.proj.logo ? `<img src="${esc(p.proj.logo)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : ''}<div><b>${esc(p.proj.team)}</b><span class="muted xs">Rd ${p.proj.round} · #${p.proj.pick}</span></div></div>` : '<div class="pros-nfl muted xs">Day 3+</div>'}
     ${extra}
     ${p.link ? `<a class="link pros-link" href="${esc(p.link)}" target="_blank" rel="noopener">ESPN ↗</a>` : ''}
   </div>`;
@@ -2851,7 +2852,7 @@ function viewDraftClass() {
       <div class="card-h"><h2>${esc(D.year)} draft class · offense</h2><span class="muted xs">${D.players.length} offensive players on ESPN's top ${D.board_size || ''} · ranked by ESPN's board</span></div>
       <div class="seg dc-seg">${['ALL', 'QB', 'RB', 'WR', 'TE'].map(k => `<button data-dcpos="${k}" class="${pos === k ? 'on' : ''}">${k === 'ALL' ? 'All' : k}${k === 'ALL' ? '' : ` <span class="muted">${counts[k]}</span>`}</button>`).join('')}</div>
       <div class="pros-list">${list.map(p => prospectRow(p)).join('')}</div>
-      <p class="muted xs note">Rank is ESPN's overall big-board rank across every position, not a fantasy ranking. Stats are each player's last college season. Updated ${esc((D.updated || '').slice(0, 10))}.</p>
+      <p class="muted xs note">Rank is ESPN's overall big-board rank across every position, not a fantasy ranking. Stats are each player's last college season. <b>Projected team:</b> today's NFL draft order from the live standings (teams out of playoff position first, worst record first), with each prospect going at the pick that matches his ESPN rank. It ignores team needs and traded NFL picks, so treat it as a rough guide. Updated ${esc((D.updated || '').slice(0, 10))}.</p>
     </div>
     ${hasPicks ? `<div class="card">
       <div class="card-h"><h2>Way-too-early rookie mock</h2><span class="muted xs">${rounds} round${rounds === 1 ? '' : 's'} · each pick takes the best offensive prospect left on ESPN's board</span></div>

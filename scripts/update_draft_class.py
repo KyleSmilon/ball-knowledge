@@ -213,6 +213,137 @@ def mock_draft(order, board, needs, rounds=3):
     return picks
 
 
+# ---------- college career: every season's class year, stats and team totals ----------
+CFB = f"{CORE}/leagues/college-football"
+CLASS_NUM = {"FR": 1, "SO": 2, "JR": 3, "SR": 4, "GR": 5}
+_team_cache = {}
+
+
+def team_receiving(season, team_id):
+    k = (season, team_id)
+    if k not in _team_cache:
+        d = get(f"{CFB}/seasons/{season}/types/2/teams/{team_id}/statistics") or {}
+        rec = next((c for c in (d.get("splits") or {}).get("categories", []) if c.get("name") == "receiving"), {})
+        vals = {x["name"]: x.get("value") or 0 for x in rec.get("stats", [])}
+        _team_cache[k] = {"yds": vals.get("receivingYards", 0), "td": vals.get("receivingTouchdowns", 0)}
+    return _team_cache[k]
+
+
+def career(cfb_id, year):
+    """Oldest season first: class year, team receiving totals and the player's stats."""
+    out = []
+    for season in range(year - 6, year):
+        info = get(f"{CFB}/seasons/{season}/athletes/{cfb_id}")
+        if not info:
+            continue
+        stats = {}
+        d = get(f"{CFB}/seasons/{season}/types/2/athletes/{cfb_id}/statistics")
+        for cat in ((d or {}).get("splits") or {}).get("categories", []):
+            if cat.get("name") in ("passing", "rushing", "receiving", "general"):
+                stats[cat["name"]] = {x["name"]: x.get("value") or 0 for x in cat.get("stats", [])}
+        if not stats:
+            continue
+        tref = (info.get("team") or {}).get("$ref", "")
+        tid = tref.split("/teams/")[-1].split("?")[0] if "/teams/" in tref else None
+        cls = ((info.get("experience") or {}).get("abbreviation") or "").upper()
+        out.append({"season": season, "cls": CLASS_NUM.get(cls), "team": tid,
+                    "team_recv": team_receiving(season, tid) if tid else None, "stats": stats})
+    return out
+
+
+# ---------- hit chance ----------
+# A "hit": a top-24 season (RB, WR) or top-12 season (QB, TE) within his first three NFL seasons.
+# Start from how often players at his position taken around his projected pick have hit, then shift
+# the odds for the college signals research ties to NFL success. Every step is saved so the site can
+# show its work. These are estimates built from published hit-rate studies, not a fitted model.
+import math
+BASE = {   # (projected pick, hit rate) anchors; between anchors the rate is interpolated
+    "WR": [(1, .62), (10, .55), (20, .45), (32, .36), (64, .2), (100, .09), (160, .04), (260, .02)],
+    "RB": [(1, .82), (15, .75), (32, .62), (64, .42), (100, .24), (160, .09), (260, .04)],
+    "QB": [(1, .52), (10, .42), (32, .25), (64, .1), (100, .05), (260, .02)],
+    "TE": [(1, .58), (20, .5), (32, .42), (64, .28), (100, .14), (160, .05), (260, .02)],
+}
+
+
+def base_rate(pos, pick):
+    pts = BASE[pos]
+    pick = max(1, min(pick, pts[-1][0]))
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+        if x1 <= pick <= x2:
+            f = (math.log(pick) - math.log(x1)) / (math.log(x2) - math.log(x1))
+            return y1 + (y2 - y1) * f
+    return pts[-1][1]
+
+
+def clamp(x, lo, hi):
+    return max(lo, min(hi, x))
+
+
+def hit_chance(pos, pick, car):
+    base = base_rate(pos, pick)
+    steps = []
+    def add(label, shift):
+        if abs(shift) >= 0.02:
+            steps.append({"label": label, "shift": round(shift, 2)})
+    seasons = [c for c in car if c["stats"]]
+    last = seasons[-1] if seasons else None
+    gp = lambda c: (c["stats"].get("general") or {}).get("gamesPlayed") or 12
+    if last and last.get("cls"):
+        if last["cls"] <= 3:
+            add("Leaves school early (produced young)", 0.25)
+        elif last["cls"] >= 5:
+            add("Sixth-year / graduate player (older prospect)", -0.3)
+    if pos in ("WR", "TE") and seasons:
+        thresh = 0.2 if pos == "WR" else 0.15
+        def dom(c):
+            r, t = c["stats"].get("receiving") or {}, c.get("team_recv") or {}
+            if not t or not t.get("yds"):
+                return None
+            ys = (r.get("receivingYards") or 0) / t["yds"]
+            ts = (r.get("receivingTouchdowns") or 0) / t["td"] if t.get("td") else ys
+            return (ys + ts) / 2
+        doms = [(c, dom(c)) for c in seasons]
+        brk = next((c for c, d in doms if d is not None and d >= thresh), None)
+        if brk and brk.get("cls"):
+            shift = {1: 0.65, 2: 0.3, 3: -0.25, 4: -0.6}.get(brk["cls"], -0.8)
+            add(f"Broke out as a {['', 'freshman', 'sophomore', 'junior', 'senior', 'grad'][min(brk['cls'], 5)]} ({round(dom(brk) * 100)}% of team production)", shift)
+        elif any(d is not None for _, d in doms):
+            add(f"Never had {int(thresh * 100)}% of his team's receiving production", -0.9)
+        dl = doms[-1][1]
+        if dl is not None:
+            add(f"Final season: {round(dl * 100)}% of team receiving yards and TDs", clamp((dl - (0.27 if pos == 'WR' else 0.17)) * 3, -0.6, 0.6))
+    if pos == "RB" and last:
+        ru, rc = last["stats"].get("rushing") or {}, last["stats"].get("receiving") or {}
+        g = gp(last)
+        scrim = ((ru.get("rushingYards") or 0) + (rc.get("receivingYards") or 0)) / g
+        add(f"{round(scrim)} scrimmage yards per game", clamp((scrim - 100) / 100, -0.6, 0.6))
+        rpg = (rc.get("receptions") or 0) / g
+        add(f"{rpg:.1f} catches per game (passing-down role)", clamp((rpg - 1.5) * 0.25, -0.35, 0.4))
+        att = ru.get("rushingAttempts") or 0
+        if att >= 50:
+            ypc = (ru.get("rushingYards") or 0) / att
+            add(f"{ypc:.1f} yards per carry", clamp((ypc - 5.5) * 0.2, -0.3, 0.3))
+    if pos == "QB" and last:
+        pa, ru = last["stats"].get("passing") or {}, last["stats"].get("rushing") or {}
+        g = gp(last)
+        att = pa.get("passingAttempts") or 0
+        if att >= 100:
+            cmp = (pa.get("completions") or 0) / att
+            add(f"{cmp * 100:.0f}% completions", clamp((cmp - 0.64) * 4, -0.5, 0.5))
+            ypa = (pa.get("passingYards") or 0) / att
+            add(f"{ypa:.1f} yards per attempt", clamp((ypa - 8) * 0.25, -0.4, 0.4))
+        rpg = (ru.get("rushingYards") or 0) / g
+        add(f"{round(rpg)} rushing yards per game", clamp((rpg - 20) / 40 * 0.6, -0.4, 0.7))
+        starts = sum(1 for c in seasons if ((c["stats"].get("passing") or {}).get("passingAttempts") or 0) >= 150)
+        if starts >= 3:
+            add(f"{starts} seasons as a starter", 0.1)
+        elif starts <= 1:
+            add("One season or less as a starter", -0.2)
+    logit = math.log(base / (1 - base)) + sum(x["shift"] for x in steps)
+    p = clamp(1 / (1 + math.exp(-logit)), 0.01, 0.95)
+    return {"p": round(p, 3), "base": round(base, 3), "pick": pick, "steps": steps}
+
+
 def main():
     year = int(sys.argv[1]) if len(sys.argv) > 1 else class_year(dt.date.today())
     board = get(f"{CORE}/leagues/nfl/seasons/{year}/draft/athletes?limit=1000")
@@ -239,12 +370,14 @@ def main():
         cfb_id = cfb_ref.rstrip("/").split("/athletes/")[-1].split("?")[0] if "/athletes/" in cfb_ref else None
         link = next((l["href"] for l in a.get("links", []) if "playercard" in l.get("rel", []) and "desktop" in l.get("rel", [])), "")
         stat_season, stats = college_stats(cfb_id, year) if cfb_id else (None, {})
+        car = career(cfb_id, year) if cfb_id else []
         players.append({
             "id": a.get("id"), "cfb_id": cfb_id, "name": a.get("displayName") or a.get("fullName"),
             "pos": pos, "pos_rank": attrs.get("rank"), "overall": attrs.get("overall"),
             "height": a.get("displayHeight"), "weight": a.get("weight"),
             "college": college["name"], "college_abbr": college["abbr"], "logo": college["logo"],
             "link": link, "stat_season": stat_season, "stats": stats,
+            "_career": car,
         })
         time.sleep(0.05)
     players.sort(key=lambda p: (p["overall"] or 9999, p["pos_rank"] or 99))
@@ -255,6 +388,9 @@ def main():
     for p in players:
         if p["id"] in picks:
             p["proj"] = picks[p["id"]]
+        # hit chance from the projected pick (or his board rank, if the mock didn't reach him)
+        pick = (p.get("proj") or {}).get("overall_pick") or int(p["overall"] or 150) + 10
+        p["hit"] = hit_chance(p["pos"], pick, p.pop("_career"))
     data = {
         "year": year,
         "updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),

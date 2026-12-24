@@ -1,8 +1,8 @@
 {
  "year": 2027,
- "updated": "2026-12-23T21:09Z",
+ "updated": "2026-12-24T17:42Z",
  "source": "ESPN draft board",
- "board_size": 100,
+ "board_size": 104,
  "nfl_order": [
   {
    "abbr": "MIA",
@@ -894,7 +894,7 @@
    "QB": 0.254,
    "RB": 0.022,
    "WR": 0.387,
-   "TE": 0.024,
+   "TE": 0.017,
    "_starters": {
     "QB": [
      "Carson Beck"
@@ -923,7 +923,9 @@
      "Harrison Wallace III (rookie)",
      "Reggie Virgil (2026 Rd 5)"
     ],
-    "TE": []
+    "TE": [
+     "Lake McRee (rookie)"
+    ]
    }
   },
   "CAR": {
@@ -1531,7 +1533,7 @@
    "name": "Drew Mestemaker",
    "pos": "QB",
    "pos_rank": 1.0,
-   "overall": 5.0,
+   "overall": 4.0,
    "height": "6' 3\"",
    "weight": 215.0,
    "college": "Oklahoma St",
@@ -1566,7 +1568,7 @@
     "team_name": "Atlanta Falcons",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png",
     "need": 0.41,
-    "reach": -1.0
+    "reach": -2.0
    }
   },
   {
@@ -1651,7 +1653,7 @@
    "name": "CJ Carr",
    "pos": "QB",
    "pos_rank": 3.0,
-   "overall": 12.0,
+   "overall": 13.0,
    "height": "6' 2\"",
    "weight": 215.0,
    "college": "Notre Dame",
@@ -1686,46 +1688,7 @@
     "team_name": "Tampa Bay Buccaneers",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png",
     "need": 0.39,
-    "reach": -1.0
-   }
-  },
-  {
-   "id": "4582874",
-   "cfb_id": "5114311",
-   "name": "Jackson Harris",
-   "pos": "WR",
-   "pos_rank": 3.0,
-   "overall": 15.0,
-   "height": "6' 2\"",
-   "weight": 202.0,
-   "college": "LSU",
-   "college_abbr": "LSU",
-   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/99.png",
-   "link": "https://www.espn.com/college-football/player/_/id/5114311/jackson-harris",
-   "stat_season": 2026,
-   "stats": {
-    "passing": {
-     "completions": 1.0,
-     "passingAttempts": 1.0,
-     "passingYards": 41.0,
-     "passingTouchdowns": 1.0,
-     "interceptions": 0
-    },
-    "receiving": {
-     "receptions": 61.0,
-     "receivingYards": 925.0,
-     "receivingTouchdowns": 9.0
-    }
-   },
-   "proj": {
-    "round": 1,
-    "pick": 18,
-    "overall_pick": 18,
-    "team": "LAR",
-    "team_name": "Los Angeles Rams",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png",
-    "need": 0.33,
-    "reach": -3.0
+    "reach": 0.0
    }
   },
   {
@@ -1768,24 +1731,31 @@
    }
   },
   {
-   "id": "4582844",
-   "cfb_id": "5079600",
-   "name": "Nick Marsh",
+   "id": "4582874",
+   "cfb_id": "5114311",
+   "name": "Jackson Harris",
    "pos": "WR",
-   "pos_rank": 4.0,
+   "pos_rank": 3.0,
    "overall": 21.0,
-   "height": "6' 3\"",
-   "weight": 210.0,
-   "college": "Indiana",
-   "college_abbr": "IU",
-   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/84.png",
-   "link": "https://www.espn.com/college-football/player/_/id/5079600/nick-marsh",
+   "height": "6' 2\"",
+   "weight": 202.0,
+   "college": "LSU",
+   "college_abbr": "LSU",
+   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/99.png",
+   "link": "https://www.espn.com/college-football/player/_/id/5114311/jackson-harris",
    "stat_season": 2026,
    "stats": {
+    "passing": {
+     "completions": 1.0,
+     "passingAttempts": 1.0,
+     "passingYards": 41.0,
+     "passingTouchdowns": 1.0,
+     "interceptions": 0
+    },
     "receiving": {
-     "receptions": 50.0,
-     "receivingYards": 861.0,
-     "receivingTouchdowns": 10.0
+     "receptions": 61.0,
+     "receivingYards": 925.0,
+     "receivingTouchdowns": 9.0
     }
    },
    "proj": {
@@ -1804,8 +1774,8 @@
    "cfb_id": "5031157",
    "name": "Reed Harris",
    "pos": "WR",
-   "pos_rank": 5.0,
-   "overall": 22.0,
+   "pos_rank": 4.0,
+   "overall": 23.0,
    "height": "6' 5\"",
    "weight": 220.0,
    "college": "Arizona St",
@@ -1827,12 +1797,44 @@
    },
    "proj": {
     "round": 1,
-    "pick": 25,
-    "overall_pick": 25,
-    "team": "SEA",
-    "team_name": "Seattle Seahawks",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png",
-    "need": 0.27,
+    "pick": 24,
+    "overall_pick": 24,
+    "team": "KC",
+    "team_name": "Kansas City Chiefs",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png",
+    "need": 0.2,
+    "reach": -1.0
+   }
+  },
+  {
+   "id": "4582844",
+   "cfb_id": "5079600",
+   "name": "Nick Marsh",
+   "pos": "WR",
+   "pos_rank": 5.0,
+   "overall": 25.0,
+   "height": "6' 3\"",
+   "weight": 210.0,
+   "college": "Indiana",
+   "college_abbr": "IU",
+   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/84.png",
+   "link": "https://www.espn.com/college-football/player/_/id/5079600/nick-marsh",
+   "stat_season": 2026,
+   "stats": {
+    "receiving": {
+     "receptions": 50.0,
+     "receivingYards": 861.0,
+     "receivingTouchdowns": 10.0
+    }
+   },
+   "proj": {
+    "round": 1,
+    "pick": 28,
+    "overall_pick": 28,
+    "team": "DEN",
+    "team_name": "Denver Broncos",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png",
+    "need": 0.37,
     "reach": -3.0
    }
   },
@@ -1842,7 +1844,7 @@
    "name": "Jadan Baugh",
    "pos": "RB",
    "pos_rank": 1.0,
-   "overall": 27.0,
+   "overall": 26.0,
    "height": "6' 1\"",
    "weight": 225.0,
    "college": "Florida",
@@ -1870,83 +1872,7 @@
     "team_name": "Chicago Bears",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png",
     "need": 0.34,
-    "reach": -3.0
-   }
-  },
-  {
-   "id": "4582855",
-   "cfb_id": "5084771",
-   "name": "KJ Duff",
-   "pos": "WR",
-   "pos_rank": 6.0,
-   "overall": 30.0,
-   "height": "6' 6\"",
-   "weight": 225.0,
-   "college": "Rutgers",
-   "college_abbr": "RUTG",
-   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/164.png",
-   "link": "https://www.espn.com/college-football/player/_/id/5084771/kj-duff",
-   "stat_season": 2026,
-   "stats": {
-    "receiving": {
-     "receptions": 45.0,
-     "receivingYards": 774.0,
-     "receivingTouchdowns": 9.0
-    }
-   },
-   "proj": {
-    "round": 1,
-    "pick": 31,
-    "overall_pick": 31,
-    "team": "BUF",
-    "team_name": "Buffalo Bills",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
-    "need": 0.38,
-    "reach": -1.0
-   }
-  },
-  {
-   "id": "4582838",
-   "cfb_id": "4922988",
-   "name": "Jamari Johnson",
-   "pos": "TE",
-   "pos_rank": 1.0,
-   "overall": 31.0,
-   "height": "6' 5\"",
-   "weight": 255.0,
-   "college": "Oregon",
-   "college_abbr": "ORE",
-   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2483.png",
-   "link": "https://www.espn.com/college-football/player/_/id/4922988/jamari-johnson",
-   "stat_season": 2026,
-   "stats": {
-    "passing": {
-     "completions": 1.0,
-     "passingAttempts": 1.0,
-     "passingYards": 10.0,
-     "passingTouchdowns": 1.0,
-     "interceptions": 0
-    },
-    "rushing": {
-     "rushingAttempts": 1.0,
-     "rushingYards": 2.0,
-     "rushingTouchdowns": 1.0
-    },
-    "receiving": {
-     "receptions": 39.0,
-     "receivingYards": 458.0,
-     "receivingTouchdowns": 4.0
-    }
-   },
-   "proj": {
-    "round": 1,
-    "pick": 32,
-    "overall_pick": 32,
-    "team": "SF",
-    "team_name": "San Francisco 49ers",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png",
-    "need": 0.45,
-    "reach": -1.0
+    "reach": -4.0
    }
   },
   {
@@ -1955,7 +1881,7 @@
    "name": "Arch Manning",
    "pos": "QB",
    "pos_rank": 5.0,
-   "overall": 32.0,
+   "overall": 29.0,
    "height": "6' 4\"",
    "weight": 222.0,
    "college": "Texas",
@@ -1985,46 +1911,83 @@
     "team_name": "Minnesota Vikings",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png",
     "need": 0.93,
-    "reach": 6.0
+    "reach": 3.0
    }
   },
   {
-   "id": "4582837",
-   "cfb_id": "4870921",
-   "name": "Dante Moore",
-   "pos": "QB",
+   "id": "4582855",
+   "cfb_id": "5084771",
+   "name": "KJ Duff",
+   "pos": "WR",
    "pos_rank": 6.0,
-   "overall": 34.0,
-   "height": "6' 3\"",
-   "weight": 220.0,
-   "college": "Oregon",
-   "college_abbr": "ORE",
-   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2483.png",
-   "link": "https://www.espn.com/college-football/player/_/id/4870921/dante-moore",
+   "overall": 32.0,
+   "height": "6' 6\"",
+   "weight": 225.0,
+   "college": "Rutgers",
+   "college_abbr": "RUTG",
+   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/164.png",
+   "link": "https://www.espn.com/college-football/player/_/id/5084771/kj-duff",
    "stat_season": 2026,
    "stats": {
-    "passing": {
-     "completions": 69.0,
-     "passingAttempts": 99.0,
-     "passingYards": 926.0,
-     "passingTouchdowns": 9.0,
-     "interceptions": 0
-    },
-    "rushing": {
-     "rushingAttempts": 10.0,
-     "rushingYards": -7.0,
-     "rushingTouchdowns": 0
+    "receiving": {
+     "receptions": 45.0,
+     "receivingYards": 774.0,
+     "receivingTouchdowns": 9.0
     }
    },
    "proj": {
     "round": 2,
-    "pick": 1,
-    "overall_pick": 33,
-    "team": "MIA",
-    "team_name": "Miami Dolphins",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png",
-    "need": 0.5,
-    "reach": 1.0
+    "pick": 4,
+    "overall_pick": 36,
+    "team": "ARI",
+    "team_name": "Arizona Cardinals",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
+    "need": 0.23,
+    "reach": -4.0
+   }
+  },
+  {
+   "id": "4582838",
+   "cfb_id": "4922988",
+   "name": "Jamari Johnson",
+   "pos": "TE",
+   "pos_rank": 1.0,
+   "overall": 33.0,
+   "height": "6' 5\"",
+   "weight": 255.0,
+   "college": "Oregon",
+   "college_abbr": "ORE",
+   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2483.png",
+   "link": "https://www.espn.com/college-football/player/_/id/4922988/jamari-johnson",
+   "stat_season": 2026,
+   "stats": {
+    "passing": {
+     "completions": 1.0,
+     "passingAttempts": 1.0,
+     "passingYards": 10.0,
+     "passingTouchdowns": 1.0,
+     "interceptions": 0
+    },
+    "rushing": {
+     "rushingAttempts": 1.0,
+     "rushingYards": 2.0,
+     "rushingTouchdowns": 1.0
+    },
+    "receiving": {
+     "receptions": 39.0,
+     "receivingYards": 458.0,
+     "receivingTouchdowns": 4.0
+    }
+   },
+   "proj": {
+    "round": 2,
+    "pick": 2,
+    "overall_pick": 34,
+    "team": "LAC",
+    "team_name": "Los Angeles Chargers",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png",
+    "need": 0.36,
+    "reach": -1.0
    }
   },
   {
@@ -2033,7 +1996,7 @@
    "name": "Trey'Dez Green",
    "pos": "TE",
    "pos_rank": 2.0,
-   "overall": 40.0,
+   "overall": 39.0,
    "height": "6' 7\"",
    "weight": 237.0,
    "college": "LSU",
@@ -2055,12 +2018,75 @@
    },
    "proj": {
     "round": 2,
-    "pick": 11,
-    "overall_pick": 43,
-    "team": "NYJ",
-    "team_name": "New York Jets",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png",
-    "need": 0.05,
+    "pick": 9,
+    "overall_pick": 41,
+    "team": "BAL",
+    "team_name": "Baltimore Ravens",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png",
+    "need": 0.3,
+    "reach": -2.0
+   }
+  },
+  {
+   "id": "4582920",
+   "cfb_id": null,
+   "name": "Ryan Wingo",
+   "pos": "WR",
+   "pos_rank": 7.0,
+   "overall": 40.0,
+   "height": "6' 2\"",
+   "weight": 214.0,
+   "college": "Texas",
+   "college_abbr": "TEX",
+   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/251.png",
+   "link": "",
+   "stat_season": null,
+   "stats": {},
+   "proj": {
+    "round": 2,
+    "pick": 12,
+    "overall_pick": 44,
+    "team": "DAL",
+    "team_name": "Dallas Cowboys",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png",
+    "need": 0.13,
+    "reach": -4.0
+   }
+  },
+  {
+   "id": "4582851",
+   "cfb_id": "5141711",
+   "name": "Ryan Coleman-Williams",
+   "pos": "WR",
+   "pos_rank": 8.0,
+   "overall": 44.0,
+   "height": "6' 0\"",
+   "weight": 184.0,
+   "college": "Alabama",
+   "college_abbr": "ALA",
+   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/333.png",
+   "link": "https://www.espn.com/college-football/player/_/id/5141711/ryan-coleman-williams",
+   "stat_season": 2026,
+   "stats": {
+    "rushing": {
+     "rushingAttempts": 5.0,
+     "rushingYards": 22.0,
+     "rushingTouchdowns": 1.0
+    },
+    "receiving": {
+     "receptions": 38.0,
+     "receivingYards": 564.0,
+     "receivingTouchdowns": 5.0
+    }
+   },
+   "proj": {
+    "round": 2,
+    "pick": 15,
+    "overall_pick": 47,
+    "team": "WSH",
+    "team_name": "Washington Commanders",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png",
+    "need": 0.18,
     "reach": -3.0
    }
   },
@@ -2069,8 +2095,8 @@
    "cfb_id": "4911529",
    "name": "Trinidad Chambliss",
    "pos": "QB",
-   "pos_rank": 7.0,
-   "overall": 44.0,
+   "pos_rank": 6.0,
+   "overall": 46.0,
    "height": "6' 0\"",
    "weight": 205.0,
    "college": "Ole Miss",
@@ -2094,13 +2120,13 @@
    },
    "proj": {
     "round": 2,
-    "pick": 16,
-    "overall_pick": 48,
-    "team": "CLE",
-    "team_name": "Cleveland Browns",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
-    "need": 0.23,
-    "reach": -4.0
+    "pick": 21,
+    "overall_pick": 53,
+    "team": "NYG",
+    "team_name": "New York Giants",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png",
+    "need": 0.25,
+    "reach": -7.0
    }
   },
   {
@@ -2109,7 +2135,7 @@
    "name": "Luke Reynolds",
    "pos": "TE",
    "pos_rank": 3.0,
-   "overall": 47.0,
+   "overall": 50.0,
    "height": "6' 4\"",
    "weight": 250.0,
    "college": "Virginia Tech",
@@ -2138,13 +2164,13 @@
    },
    "proj": {
     "round": 2,
-    "pick": 15,
-    "overall_pick": 47,
-    "team": "WSH",
-    "team_name": "Washington Commanders",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png",
-    "need": 0.41,
-    "reach": 0.0
+    "pick": 20,
+    "overall_pick": 52,
+    "team": "CAR",
+    "team_name": "Carolina Panthers",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png",
+    "need": 0.57,
+    "reach": -2.0
    }
   },
   {
@@ -2152,8 +2178,8 @@
    "cfb_id": "5079376",
    "name": "Cam Coleman",
    "pos": "WR",
-   "pos_rank": 7.0,
-   "overall": 49.0,
+   "pos_rank": 9.0,
+   "overall": 55.0,
    "height": "6' 3\"",
    "weight": 204.0,
    "college": "Texas",
@@ -2170,83 +2196,41 @@
    },
    "proj": {
     "round": 2,
-    "pick": 19,
-    "overall_pick": 51,
-    "team": "NE",
-    "team_name": "New England Patriots",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png",
-    "need": 0.36,
-    "reach": -2.0
-   }
-  },
-  {
-   "id": "4582875",
-   "cfb_id": "4875127",
-   "name": "LaNorris Sellers",
-   "pos": "QB",
-   "pos_rank": 8.0,
-   "overall": 51.0,
-   "height": "6' 3\"",
-   "weight": 238.0,
-   "college": "South Carolina",
-   "college_abbr": "SC",
-   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2579.png",
-   "link": "https://www.espn.com/college-football/player/_/id/4875127/lanorris-sellers",
-   "stat_season": 2026,
-   "stats": {
-    "passing": {
-     "completions": 199.0,
-     "passingAttempts": 321.0,
-     "passingYards": 2312.0,
-     "passingTouchdowns": 18.0,
-     "interceptions": 8.0
-    },
-    "rushing": {
-     "rushingAttempts": 132.0,
-     "rushingYards": 777.0,
-     "rushingTouchdowns": 8.0
-    },
-    "receiving": {
-     "receptions": 0,
-     "receivingYards": -5.0,
-     "receivingTouchdowns": 0
-    }
-   },
-   "proj": {
-    "round": 2,
-    "pick": 22,
-    "overall_pick": 54,
-    "team": "PIT",
-    "team_name": "Pittsburgh Steelers",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
-    "need": 0.3,
+    "pick": 26,
+    "overall_pick": 58,
+    "team": "MIN",
+    "team_name": "Minnesota Vikings",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png",
+    "need": 0.33,
     "reach": -3.0
    }
   },
   {
-   "id": "4582851",
-   "cfb_id": "5141711",
-   "name": "Ryan Coleman-Williams",
-   "pos": "WR",
-   "pos_rank": 8.0,
-   "overall": 59.0,
-   "height": "6' 0\"",
-   "weight": 184.0,
-   "college": "Alabama",
-   "college_abbr": "ALA",
-   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/333.png",
-   "link": "https://www.espn.com/college-football/player/_/id/5141711/ryan-coleman-williams",
-   "stat_season": 2026,
+   "id": "4582914",
+   "cfb_id": "4899046",
+   "name": "Brendan Sorsby",
+   "pos": "QB",
+   "pos_rank": 7.0,
+   "overall": 60.0,
+   "height": "6' 3\"",
+   "weight": 235.0,
+   "college": "",
+   "college_abbr": "",
+   "logo": "",
+   "link": "https://www.espn.com/college-football/player/_/id/4899046/brendan-sorsby",
+   "stat_season": 2025,
    "stats": {
-    "rushing": {
-     "rushingAttempts": 5.0,
-     "rushingYards": 22.0,
-     "rushingTouchdowns": 1.0
+    "passing": {
+     "completions": 207.0,
+     "passingAttempts": 336.0,
+     "passingYards": 2800.0,
+     "passingTouchdowns": 27.0,
+     "interceptions": 5.0
     },
-    "receiving": {
-     "receptions": 38.0,
-     "receivingYards": 564.0,
-     "receivingTouchdowns": 5.0
+    "rushing": {
+     "rushingAttempts": 100.0,
+     "rushingYards": 580.0,
+     "rushingTouchdowns": 9.0
     }
    },
    "proj": {
@@ -2256,44 +2240,44 @@
     "team": "DEN",
     "team_name": "Denver Broncos",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png",
-    "need": 0.37,
-    "reach": -1.0
+    "need": 0.39,
+    "reach": 0.0
    }
   },
   {
-   "id": "4582895",
-   "cfb_id": "5152158",
-   "name": "Deuce Alexander",
+   "id": "4582923",
+   "cfb_id": "5150424",
+   "name": "Jordan Faison",
    "pos": "WR",
-   "pos_rank": 9.0,
-   "overall": 63.0,
-   "height": "6' 0\"",
-   "weight": 180.0,
-   "college": "Ole Miss",
-   "college_abbr": "MISS",
-   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/145.png",
-   "link": "https://www.espn.com/college-football/player/_/id/5152158/deuce-alexander",
+   "pos_rank": 10.0,
+   "overall": 62.0,
+   "height": "5' 11\"",
+   "weight": 185.0,
+   "college": "Notre Dame",
+   "college_abbr": "ND",
+   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/87.png",
+   "link": "https://www.espn.com/college-football/player/_/id/5150424/jordan-faison",
    "stat_season": 2026,
    "stats": {
     "rushing": {
-     "rushingAttempts": 7.0,
-     "rushingYards": 45.0,
+     "rushingAttempts": 1.0,
+     "rushingYards": 28.0,
      "rushingTouchdowns": 0
     },
     "receiving": {
      "receptions": 62.0,
-     "receivingYards": 854.0,
-     "receivingTouchdowns": 7.0
+     "receivingYards": 836.0,
+     "receivingTouchdowns": 8.0
     }
    },
    "proj": {
     "round": 2,
-    "pick": 32,
-    "overall_pick": 64,
-    "team": "SF",
-    "team_name": "San Francisco 49ers",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png",
-    "need": 0.3,
+    "pick": 31,
+    "overall_pick": 63,
+    "team": "BUF",
+    "team_name": "Buffalo Bills",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
+    "need": 0.38,
     "reach": -1.0
    }
   },
@@ -2303,7 +2287,7 @@
    "name": "Dylan Riley",
    "pos": "RB",
    "pos_rank": 2.0,
-   "overall": 64.0,
+   "overall": 66.0,
    "height": "5' 10\"",
    "weight": 192.0,
    "college": "Boise St",
@@ -2325,13 +2309,13 @@
    },
    "proj": {
     "round": 3,
-    "pick": 2,
-    "overall_pick": 66,
-    "team": "LAC",
-    "team_name": "Los Angeles Chargers",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png",
-    "need": 0.12,
-    "reach": -2.0
+    "pick": 3,
+    "overall_pick": 67,
+    "team": "TEN",
+    "team_name": "Tennessee Titans",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ten.png",
+    "need": 0.41,
+    "reach": -1.0
    }
   },
   {
@@ -2339,8 +2323,8 @@
    "cfb_id": "5078165",
    "name": "Junior Sherrill",
    "pos": "WR",
-   "pos_rank": 10.0,
-   "overall": 66.0,
+   "pos_rank": 11.0,
+   "overall": 68.0,
    "height": "5' 11\"",
    "weight": 200.0,
    "college": "Vanderbilt",
@@ -2362,12 +2346,49 @@
    },
    "proj": {
     "round": 3,
-    "pick": 4,
-    "overall_pick": 68,
-    "team": "ARI",
-    "team_name": "Arizona Cardinals",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
-    "need": 0.23,
+    "pick": 6,
+    "overall_pick": 70,
+    "team": "ATL",
+    "team_name": "Atlanta Falcons",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png",
+    "need": 0.36,
+    "reach": -2.0
+   }
+  },
+  {
+   "id": "4582895",
+   "cfb_id": "5152158",
+   "name": "Deuce Alexander",
+   "pos": "WR",
+   "pos_rank": 12.0,
+   "overall": 70.0,
+   "height": "6' 0\"",
+   "weight": 180.0,
+   "college": "Ole Miss",
+   "college_abbr": "MISS",
+   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/145.png",
+   "link": "https://www.espn.com/college-football/player/_/id/5152158/deuce-alexander",
+   "stat_season": 2026,
+   "stats": {
+    "rushing": {
+     "rushingAttempts": 7.0,
+     "rushingYards": 45.0,
+     "rushingTouchdowns": 0
+    },
+    "receiving": {
+     "receptions": 62.0,
+     "receivingYards": 854.0,
+     "receivingTouchdowns": 7.0
+    }
+   },
+   "proj": {
+    "round": 3,
+    "pick": 8,
+    "overall_pick": 72,
+    "team": "IND",
+    "team_name": "Indianapolis Colts",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png",
+    "need": 0.29,
     "reach": -2.0
    }
   },
@@ -2377,7 +2398,7 @@
    "name": "Wayshawn Parker",
    "pos": "RB",
    "pos_rank": 3.0,
-   "overall": 68.0,
+   "overall": 71.0,
    "height": "5' 10\"",
    "weight": 205.0,
    "college": "Utah",
@@ -2405,7 +2426,184 @@
     "team_name": "Philadelphia Eagles",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png",
     "need": 0.58,
-    "reach": -1.0
+    "reach": 2.0
+   }
+  },
+  {
+   "id": "4582908",
+   "cfb_id": "5086388",
+   "name": "Kewan Lacy",
+   "pos": "RB",
+   "pos_rank": 4.0,
+   "overall": 73.0,
+   "height": "5' 11\"",
+   "weight": 205.0,
+   "college": "Ole Miss",
+   "college_abbr": "MISS",
+   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/145.png",
+   "link": "https://www.espn.com/college-football/player/_/id/5086388/kewan-lacy",
+   "stat_season": 2026,
+   "stats": {
+    "rushing": {
+     "rushingAttempts": 78.0,
+     "rushingYards": 388.0,
+     "rushingTouchdowns": 5.0
+    },
+    "receiving": {
+     "receptions": 10.0,
+     "receivingYards": 33.0,
+     "receivingTouchdowns": 0
+    }
+   },
+   "proj": {
+    "round": 3,
+    "pick": 9,
+    "overall_pick": 73,
+    "team": "BAL",
+    "team_name": "Baltimore Ravens",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png",
+    "need": 0.57,
+    "reach": 0.0
+   }
+  },
+  {
+   "id": "4582931",
+   "cfb_id": "5083747",
+   "name": "Justin Bowick",
+   "pos": "WR",
+   "pos_rank": 13.0,
+   "overall": 75.0,
+   "height": "6' 5\"",
+   "weight": 209.0,
+   "college": "Oklahoma St",
+   "college_abbr": "OKST",
+   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/197.png",
+   "link": "https://www.espn.com/college-football/player/_/id/5083747/justin-bowick",
+   "stat_season": 2026,
+   "stats": {
+    "receiving": {
+     "receptions": 59.0,
+     "receivingYards": 1002.0,
+     "receivingTouchdowns": 10.0
+    }
+   },
+   "proj": {
+    "round": 3,
+    "pick": 15,
+    "overall_pick": 79,
+    "team": "WSH",
+    "team_name": "Washington Commanders",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png",
+    "need": 0.11,
+    "reach": -4.0
+   }
+  },
+  {
+   "id": "4582934",
+   "cfb_id": "4923226",
+   "name": "Collin Dixon",
+   "pos": "WR",
+   "pos_rank": 14.0,
+   "overall": 80.0,
+   "height": "6' 1\"",
+   "weight": 215.0,
+   "college": "Illinois",
+   "college_abbr": "ILL",
+   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/356.png",
+   "link": "https://www.espn.com/college-football/player/_/id/4923226/collin-dixon",
+   "stat_season": 2026,
+   "stats": {
+    "rushing": {
+     "rushingAttempts": 1.0,
+     "rushingYards": 15.0,
+     "rushingTouchdowns": 0
+    },
+    "receiving": {
+     "receptions": 88.0,
+     "receivingYards": 1179.0,
+     "receivingTouchdowns": 14.0
+    }
+   },
+   "proj": {
+    "round": 3,
+    "pick": 18,
+    "overall_pick": 82,
+    "team": "LAR",
+    "team_name": "Los Angeles Rams",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png",
+    "need": 0.33,
+    "reach": -2.0
+   }
+  },
+  {
+   "id": "4582919",
+   "cfb_id": "4685454",
+   "name": "Jayden Maiava",
+   "pos": "QB",
+   "pos_rank": 8.0,
+   "overall": 81.0,
+   "height": "6' 4\"",
+   "weight": 230.0,
+   "college": "USC",
+   "college_abbr": "USC",
+   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/30.png",
+   "link": "https://www.espn.com/college-football/player/_/id/4685454/jayden-maiava",
+   "stat_season": 2026,
+   "stats": {
+    "passing": {
+     "completions": 261.0,
+     "passingAttempts": 395.0,
+     "passingYards": 3251.0,
+     "passingTouchdowns": 25.0,
+     "interceptions": 9.0
+    },
+    "rushing": {
+     "rushingAttempts": 28.0,
+     "rushingYards": -52.0,
+     "rushingTouchdowns": 2.0
+    }
+   },
+   "proj": {
+    "round": 3,
+    "pick": 22,
+    "overall_pick": 86,
+    "team": "PIT",
+    "team_name": "Pittsburgh Steelers",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
+    "need": 0.3,
+    "reach": -5.0
+   }
+  },
+  {
+   "id": "4582915",
+   "cfb_id": "5077060",
+   "name": "Amare Thomas",
+   "pos": "WR",
+   "pos_rank": 15.0,
+   "overall": 88.0,
+   "height": "6' 0\"",
+   "weight": 205.0,
+   "college": "Houston",
+   "college_abbr": "HOU",
+   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/248.png",
+   "link": "https://www.espn.com/college-football/player/_/id/5077060/amare-thomas",
+   "stat_season": 2026,
+   "stats": {
+    "receiving": {
+     "receptions": 66.0,
+     "receivingYards": 932.0,
+     "receivingTouchdowns": 10.0
+    }
+   },
+   "proj": {
+    "round": 3,
+    "pick": 26,
+    "overall_pick": 90,
+    "team": "MIN",
+    "team_name": "Minnesota Vikings",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png",
+    "need": 0.2,
+    "reach": -2.0
    }
   },
   {
@@ -2413,8 +2611,8 @@
    "cfb_id": "5112674",
    "name": "Bryant Wesco Jr.",
    "pos": "WR",
-   "pos_rank": 11.0,
-   "overall": 73.0,
+   "pos_rank": 16.0,
+   "overall": 91.0,
    "height": "6' 2\"",
    "weight": 195.0,
    "college": "Clemson",
@@ -2443,121 +2641,13 @@
    },
    "proj": {
     "round": 3,
-    "pick": 13,
-    "overall_pick": 77,
-    "team": "TB",
-    "team_name": "Tampa Bay Buccaneers",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png",
-    "need": 0.14,
-    "reach": -4.0
-   }
-  },
-  {
-   "id": "4582908",
-   "cfb_id": "5086388",
-   "name": "Kewan Lacy",
-   "pos": "RB",
-   "pos_rank": 4.0,
-   "overall": 78.0,
-   "height": "5' 11\"",
-   "weight": 205.0,
-   "college": "Ole Miss",
-   "college_abbr": "MISS",
-   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/145.png",
-   "link": "https://www.espn.com/college-football/player/_/id/5086388/kewan-lacy",
-   "stat_season": 2026,
-   "stats": {
-    "rushing": {
-     "rushingAttempts": 78.0,
-     "rushingYards": 388.0,
-     "rushingTouchdowns": 5.0
-    },
-    "receiving": {
-     "receptions": 10.0,
-     "receivingYards": 33.0,
-     "receivingTouchdowns": 0
-    }
-   },
-   "proj": {
-    "round": 3,
-    "pick": 17,
-    "overall_pick": 81,
-    "team": "GB",
-    "team_name": "Green Bay Packers",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png",
-    "need": 0.5,
+    "pick": 30,
+    "overall_pick": 94,
+    "team": "CHI",
+    "team_name": "Chicago Bears",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png",
+    "need": 0.28,
     "reach": -3.0
-   }
-  },
-  {
-   "id": "4582914",
-   "cfb_id": "4899046",
-   "name": "Brendan Sorsby",
-   "pos": "QB",
-   "pos_rank": 9.0,
-   "overall": 84.0,
-   "height": "6' 3\"",
-   "weight": 235.0,
-   "college": "",
-   "college_abbr": "",
-   "logo": "",
-   "link": "https://www.espn.com/college-football/player/_/id/4899046/brendan-sorsby",
-   "stat_season": 2025,
-   "stats": {
-    "passing": {
-     "completions": 207.0,
-     "passingAttempts": 336.0,
-     "passingYards": 2800.0,
-     "passingTouchdowns": 27.0,
-     "interceptions": 5.0
-    },
-    "rushing": {
-     "rushingAttempts": 100.0,
-     "rushingYards": 580.0,
-     "rushingTouchdowns": 9.0
-    }
-   },
-   "proj": {
-    "round": 3,
-    "pick": 25,
-    "overall_pick": 89,
-    "team": "SEA",
-    "team_name": "Seattle Seahawks",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png",
-    "need": 0.37,
-    "reach": -5.0
-   }
-  },
-  {
-   "id": "4582915",
-   "cfb_id": "5077060",
-   "name": "Amare Thomas",
-   "pos": "WR",
-   "pos_rank": 12.0,
-   "overall": 85.0,
-   "height": "6' 0\"",
-   "weight": 205.0,
-   "college": "Houston",
-   "college_abbr": "HOU",
-   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/248.png",
-   "link": "https://www.espn.com/college-football/player/_/id/5077060/amare-thomas",
-   "stat_season": 2026,
-   "stats": {
-    "receiving": {
-     "receptions": 66.0,
-     "receivingYards": 932.0,
-     "receivingTouchdowns": 10.0
-    }
-   },
-   "proj": {
-    "round": 3,
-    "pick": 23,
-    "overall_pick": 87,
-    "team": "CIN",
-    "team_name": "Cincinnati Bengals",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png",
-    "need": 0.17,
-    "reach": -2.0
    }
   },
   {
@@ -2566,7 +2656,7 @@
    "name": "DJ Vonnahme",
    "pos": "TE",
    "pos_rank": 4.0,
-   "overall": 86.0,
+   "overall": 93.0,
    "height": "6' 4\"",
    "weight": 241.0,
    "college": "Iowa",
@@ -2588,136 +2678,39 @@
    },
    "proj": {
     "round": 3,
-    "pick": 20,
-    "overall_pick": 84,
-    "team": "CAR",
-    "team_name": "Carolina Panthers",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png",
-    "need": 0.57,
-    "reach": 2.0
+    "pick": 32,
+    "overall_pick": 96,
+    "team": "SF",
+    "team_name": "San Francisco 49ers",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png",
+    "need": 0.45,
+    "reach": -3.0
    }
   },
   {
-   "id": "4582919",
-   "cfb_id": "4685454",
-   "name": "Jayden Maiava",
-   "pos": "QB",
-   "pos_rank": 10.0,
-   "overall": 89.0,
+   "id": "4582936",
+   "cfb_id": "5136838",
+   "name": "Willie Rodriguez",
+   "pos": "TE",
+   "pos_rank": 5.0,
+   "overall": 98.0,
    "height": "6' 4\"",
-   "weight": 230.0,
-   "college": "USC",
-   "college_abbr": "USC",
-   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/30.png",
-   "link": "https://www.espn.com/college-football/player/_/id/4685454/jayden-maiava",
-   "stat_season": 2026,
-   "stats": {
-    "passing": {
-     "completions": 261.0,
-     "passingAttempts": 395.0,
-     "passingYards": 3251.0,
-     "passingTouchdowns": 25.0,
-     "interceptions": 9.0
-    },
-    "rushing": {
-     "rushingAttempts": 28.0,
-     "rushingYards": -52.0,
-     "rushingTouchdowns": 2.0
-    }
-   },
-   "proj": {
-    "round": 3,
-    "pick": 28,
-    "overall_pick": 92,
-    "team": "DEN",
-    "team_name": "Denver Broncos",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png",
-    "need": 0.39,
-    "reach": -3.0
-   }
-  },
-  {
-   "id": "4582920",
-   "cfb_id": null,
-   "name": "Ryan Wingo",
-   "pos": "WR",
-   "pos_rank": 13.0,
-   "overall": 90.0,
-   "height": "6' 2\"",
-   "weight": 214.0,
-   "college": "Texas",
-   "college_abbr": "TEX",
-   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/251.png",
-   "link": "",
-   "stat_season": null,
-   "stats": {},
-   "proj": {
-    "round": 3,
-    "pick": 29,
-    "overall_pick": 93,
-    "team": "DET",
-    "team_name": "Detroit Lions",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png",
-    "need": 0.12,
-    "reach": -3.0
-   }
-  },
-  {
-   "id": "4582923",
-   "cfb_id": "5150424",
-   "name": "Jordan Faison",
-   "pos": "WR",
-   "pos_rank": 14.0,
-   "overall": 93.0,
-   "height": "5' 11\"",
-   "weight": 185.0,
-   "college": "Notre Dame",
-   "college_abbr": "ND",
-   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/87.png",
-   "link": "https://www.espn.com/college-football/player/_/id/5150424/jordan-faison",
+   "weight": 249.0,
+   "college": "Kentucky",
+   "college_abbr": "UK",
+   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/96.png",
+   "link": "https://www.espn.com/college-football/player/_/id/5136838/willie-rodriguez",
    "stat_season": 2026,
    "stats": {
     "rushing": {
-     "rushingAttempts": 1.0,
-     "rushingYards": 28.0,
-     "rushingTouchdowns": 0
+     "rushingAttempts": 4.0,
+     "rushingYards": 6.0,
+     "rushingTouchdowns": 1.0
     },
     "receiving": {
      "receptions": 62.0,
-     "receivingYards": 836.0,
-     "receivingTouchdowns": 8.0
-    }
-   },
-   "proj": {
-    "round": 3,
-    "pick": 31,
-    "overall_pick": 95,
-    "team": "BUF",
-    "team_name": "Buffalo Bills",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
-    "need": 0.23,
-    "reach": -2.0
-   }
-  },
-  {
-   "id": "4582926",
-   "cfb_id": "4804878",
-   "name": "Cooper Barkate",
-   "pos": "WR",
-   "pos_rank": 15.0,
-   "overall": 96.0,
-   "height": "6' 1\"",
-   "weight": 195.0,
-   "college": "Miami",
-   "college_abbr": "MIA",
-   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2390.png",
-   "link": "https://www.espn.com/college-football/player/_/id/4804878/cooper-barkate",
-   "stat_season": 2026,
-   "stats": {
-    "receiving": {
-     "receptions": 69.0,
-     "receivingYards": 827.0,
-     "receivingTouchdowns": 9.0
+     "receivingYards": 599.0,
+     "receivingTouchdowns": 4.0
     }
    }
   },
@@ -2726,8 +2719,8 @@
    "cfb_id": "5148787",
    "name": "Wyatt Young",
    "pos": "WR",
-   "pos_rank": 16.0,
-   "overall": 99.0,
+   "pos_rank": 17.0,
+   "overall": 100.0,
    "height": "6' 0\"",
    "weight": 199.0,
    "college": "Oklahoma St",
@@ -2751,6 +2744,28 @@
     "receiving": {
      "receptions": 63.0,
      "receivingYards": 964.0,
+     "receivingTouchdowns": 9.0
+    }
+   }
+  },
+  {
+   "id": "4582926",
+   "cfb_id": "4804878",
+   "name": "Cooper Barkate",
+   "pos": "WR",
+   "pos_rank": 18.0,
+   "overall": 103.0,
+   "height": "6' 1\"",
+   "weight": 195.0,
+   "college": "Miami",
+   "college_abbr": "MIA",
+   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2390.png",
+   "link": "https://www.espn.com/college-football/player/_/id/4804878/cooper-barkate",
+   "stat_season": 2026,
+   "stats": {
+    "receiving": {
+     "receptions": 69.0,
+     "receivingYards": 827.0,
      "receivingTouchdowns": 9.0
     }
    }

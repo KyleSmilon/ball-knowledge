@@ -1,6 +1,6 @@
 {
  "year": 2027,
- "updated": "2026-12-24T17:42Z",
+ "updated": "2026-12-24T19:15Z",
  "source": "ESPN draft board",
  "board_size": 104,
  "nfl_order": [
@@ -1525,6 +1525,25 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
     "need": 0.39,
     "reach": -3.0
+   },
+   "hit": {
+    "p": 0.714,
+    "base": 0.578,
+    "pick": 4,
+    "steps": [
+     {
+      "label": "Leaves school early (produced young)",
+      "shift": 0.25
+     },
+     {
+      "label": "Broke out as a junior (33% of team production)",
+      "shift": -0.25
+     },
+     {
+      "label": "Final season: 52% of team receiving yards and TDs",
+      "shift": 0.6
+     }
+    ]
    }
   },
   {
@@ -1569,6 +1588,29 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png",
     "need": 0.41,
     "reach": -2.0
+   },
+   "hit": {
+    "p": 0.569,
+    "base": 0.442,
+    "pick": 6,
+    "steps": [
+     {
+      "label": "Leaves school early (produced young)",
+      "shift": 0.25
+     },
+     {
+      "label": "66% completions",
+      "shift": 0.07
+     },
+     {
+      "label": "9.0 yards per attempt",
+      "shift": 0.26
+     },
+     {
+      "label": "15 rushing yards per game",
+      "shift": -0.07
+     }
+    ]
    }
   },
   {
@@ -1606,6 +1648,25 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png",
     "need": 0.49,
     "reach": -2.0
+   },
+   "hit": {
+    "p": 0.679,
+    "base": 0.557,
+    "pick": 8,
+    "steps": [
+     {
+      "label": "Leaves school early (produced young)",
+      "shift": 0.25
+     },
+     {
+      "label": "Broke out as a junior (44% of team production)",
+      "shift": -0.25
+     },
+     {
+      "label": "Final season: 44% of team receiving yards and TDs",
+      "shift": 0.52
+     }
+    ]
    }
   },
   {
@@ -1645,6 +1706,25 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png",
     "need": 0.58,
     "reach": 0.0
+   },
+   "hit": {
+    "p": 0.332,
+    "base": 0.406,
+    "pick": 11,
+    "steps": [
+     {
+      "label": "8.6 yards per attempt",
+      "shift": 0.16
+     },
+     {
+      "label": "1 rushing yards per game",
+      "shift": -0.28
+     },
+     {
+      "label": "One season or less as a starter",
+      "shift": -0.2
+     }
+    ]
    }
   },
   {
@@ -1689,6 +1769,29 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png",
     "need": 0.39,
     "reach": 0.0
+   },
+   "hit": {
+    "p": 0.477,
+    "base": 0.382,
+    "pick": 13,
+    "steps": [
+     {
+      "label": "Leaves school early (produced young)",
+      "shift": 0.25
+     },
+     {
+      "label": "68% completions",
+      "shift": 0.14
+     },
+     {
+      "label": "8.7 yards per attempt",
+      "shift": 0.17
+     },
+     {
+      "label": "8 rushing yards per game",
+      "shift": -0.17
+     }
+    ]
    }
   },
   {
@@ -1728,6 +1831,33 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png",
     "need": 0.32,
     "reach": -2.0
+   },
+   "hit": {
+    "p": 0.557,
+    "base": 0.319,
+    "pick": 20,
+    "steps": [
+     {
+      "label": "Leaves school early (produced young)",
+      "shift": 0.25
+     },
+     {
+      "label": "76% completions",
+      "shift": 0.49
+     },
+     {
+      "label": "9.1 yards per attempt",
+      "shift": 0.26
+     },
+     {
+      "label": "13 rushing yards per game",
+      "shift": -0.11
+     },
+     {
+      "label": "3 seasons as a starter",
+      "shift": 0.1
+     }
+    ]
    }
   },
   {
@@ -1767,6 +1897,25 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png",
     "need": 0.29,
     "reach": -2.0
+   },
+   "hit": {
+    "p": 0.463,
+    "base": 0.423,
+    "pick": 23,
+    "steps": [
+     {
+      "label": "Leaves school early (produced young)",
+      "shift": 0.25
+     },
+     {
+      "label": "Broke out as a junior (37% of team production)",
+      "shift": -0.25
+     },
+     {
+      "label": "Final season: 32% of team receiving yards and TDs",
+      "shift": 0.16
+     }
+    ]
    }
   },
   {
@@ -1804,6 +1953,21 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png",
     "need": 0.2,
     "reach": -1.0
+   },
+   "hit": {
+    "p": 0.415,
+    "base": 0.415,
+    "pick": 24,
+    "steps": [
+     {
+      "label": "Broke out as a senior (23% of team production)",
+      "shift": -0.6
+     },
+     {
+      "label": "Final season: 48% of team receiving yards and TDs",
+      "shift": 0.6
+     }
+    ]
    }
   },
   {
@@ -1836,6 +2000,25 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png",
     "need": 0.37,
     "reach": -3.0
+   },
+   "hit": {
+    "p": 0.395,
+    "base": 0.386,
+    "pick": 28,
+    "steps": [
+     {
+      "label": "Leaves school early (produced young)",
+      "shift": 0.25
+     },
+     {
+      "label": "Broke out as a junior (24% of team production)",
+      "shift": -0.25
+     },
+     {
+      "label": "Final season: 28% of team receiving yards and TDs",
+      "shift": 0.04
+     }
+    ]
    }
   },
   {
@@ -1873,6 +2056,29 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png",
     "need": 0.34,
     "reach": -4.0
+   },
+   "hit": {
+    "p": 0.629,
+    "base": 0.631,
+    "pick": 30,
+    "steps": [
+     {
+      "label": "Leaves school early (produced young)",
+      "shift": 0.25
+     },
+     {
+      "label": "96 scrimmage yards per game",
+      "shift": -0.04
+     },
+     {
+      "label": "1.1 catches per game (passing-down role)",
+      "shift": -0.1
+     },
+     {
+      "label": "4.9 yards per carry",
+      "shift": -0.12
+     }
+    ]
    }
   },
   {
@@ -1912,6 +2118,25 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png",
     "need": 0.93,
     "reach": 3.0
+   },
+   "hit": {
+    "p": 0.242,
+    "base": 0.28,
+    "pick": 26,
+    "steps": [
+     {
+      "label": "65% completions",
+      "shift": 0.02
+     },
+     {
+      "label": "7.4 yards per attempt",
+      "shift": -0.15
+     },
+     {
+      "label": "15 rushing yards per game",
+      "shift": -0.07
+     }
+    ]
    }
   },
   {
@@ -1944,6 +2169,25 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
     "need": 0.23,
     "reach": -4.0
+   },
+   "hit": {
+    "p": 0.4,
+    "base": 0.333,
+    "pick": 36,
+    "steps": [
+     {
+      "label": "Leaves school early (produced young)",
+      "shift": 0.25
+     },
+     {
+      "label": "Broke out as a junior (33% of team production)",
+      "shift": -0.25
+     },
+     {
+      "label": "Final season: 37% of team receiving yards and TDs",
+      "shift": 0.29
+     }
+    ]
    }
   },
   {
@@ -1988,6 +2232,21 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png",
     "need": 0.36,
     "reach": -1.0
+   },
+   "hit": {
+    "p": 0.204,
+    "base": 0.408,
+    "pick": 34,
+    "steps": [
+     {
+      "label": "Never had 15% of his team's receiving production",
+      "shift": -0.9
+     },
+     {
+      "label": "Final season: 14% of team receiving yards and TDs",
+      "shift": -0.09
+     }
+    ]
    }
   },
   {
@@ -2025,6 +2284,21 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png",
     "need": 0.3,
     "reach": -2.0
+   },
+   "hit": {
+    "p": 0.37,
+    "base": 0.37,
+    "pick": 41,
+    "steps": [
+     {
+      "label": "Leaves school early (produced young)",
+      "shift": 0.25
+     },
+     {
+      "label": "Broke out as a junior (21% of team production)",
+      "shift": -0.25
+     }
+    ]
    }
   },
   {
@@ -2051,6 +2325,12 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png",
     "need": 0.13,
     "reach": -4.0
+   },
+   "hit": {
+    "p": 0.286,
+    "base": 0.286,
+    "pick": 44,
+    "steps": []
    }
   },
   {
@@ -2088,6 +2368,25 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png",
     "need": 0.18,
     "reach": -3.0
+   },
+   "hit": {
+    "p": 0.214,
+    "base": 0.271,
+    "pick": 47,
+    "steps": [
+     {
+      "label": "Leaves school early (produced young)",
+      "shift": 0.25
+     },
+     {
+      "label": "Broke out as a junior (40% of team production)",
+      "shift": -0.25
+     },
+     {
+      "label": "Final season: 17% of team receiving yards and TDs",
+      "shift": -0.31
+     }
+    ]
    }
   },
   {
@@ -2127,6 +2426,21 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png",
     "need": 0.25,
     "reach": -7.0
+   },
+   "hit": {
+    "p": 0.133,
+    "base": 0.141,
+    "pick": 53,
+    "steps": [
+     {
+      "label": "7.5 yards per attempt",
+      "shift": -0.13
+     },
+     {
+      "label": "24 rushing yards per game",
+      "shift": 0.06
+     }
+    ]
    }
   },
   {
@@ -2171,6 +2485,25 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png",
     "need": 0.57,
     "reach": -2.0
+   },
+   "hit": {
+    "p": 0.381,
+    "base": 0.322,
+    "pick": 52,
+    "steps": [
+     {
+      "label": "Leaves school early (produced young)",
+      "shift": 0.25
+     },
+     {
+      "label": "Broke out as a junior (26% of team production)",
+      "shift": -0.25
+     },
+     {
+      "label": "Final season: 26% of team receiving yards and TDs",
+      "shift": 0.26
+     }
+    ]
    }
   },
   {
@@ -2203,6 +2536,25 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png",
     "need": 0.33,
     "reach": -3.0
+   },
+   "hit": {
+    "p": 0.203,
+    "base": 0.223,
+    "pick": 58,
+    "steps": [
+     {
+      "label": "Leaves school early (produced young)",
+      "shift": 0.25
+     },
+     {
+      "label": "Broke out as a junior (24% of team production)",
+      "shift": -0.25
+     },
+     {
+      "label": "Final season: 23% of team receiving yards and TDs",
+      "shift": -0.12
+     }
+    ]
    }
   },
   {
@@ -2242,6 +2594,33 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png",
     "need": 0.39,
     "reach": 0.0
+   },
+   "hit": {
+    "p": 0.214,
+    "base": 0.114,
+    "pick": 60,
+    "steps": [
+     {
+      "label": "Leaves school early (produced young)",
+      "shift": 0.25
+     },
+     {
+      "label": "62% completions",
+      "shift": -0.1
+     },
+     {
+      "label": "8.3 yards per attempt",
+      "shift": 0.08
+     },
+     {
+      "label": "48 rushing yards per game",
+      "shift": 0.42
+     },
+     {
+      "label": "3 seasons as a starter",
+      "shift": 0.1
+     }
+    ]
    }
   },
   {
@@ -2279,6 +2658,17 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
     "need": 0.38,
     "reach": -1.0
+   },
+   "hit": {
+    "p": 0.123,
+    "base": 0.204,
+    "pick": 63,
+    "steps": [
+     {
+      "label": "Broke out as a senior (27% of team production)",
+      "shift": -0.6
+     }
+    ]
    }
   },
   {
@@ -2316,6 +2706,29 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ten.png",
     "need": 0.41,
     "reach": -1.0
+   },
+   "hit": {
+    "p": 0.62,
+    "base": 0.402,
+    "pick": 67,
+    "steps": [
+     {
+      "label": "Leaves school early (produced young)",
+      "shift": 0.25
+     },
+     {
+      "label": "135 scrimmage yards per game",
+      "shift": 0.35
+     },
+     {
+      "label": "2.1 catches per game (passing-down role)",
+      "shift": 0.16
+     },
+     {
+      "label": "6.2 yards per carry",
+      "shift": 0.13
+     }
+    ]
    }
   },
   {
@@ -2353,6 +2766,21 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png",
     "need": 0.36,
     "reach": -2.0
+   },
+   "hit": {
+    "p": 0.162,
+    "base": 0.178,
+    "pick": 70,
+    "steps": [
+     {
+      "label": "Broke out as a senior (22% of team production)",
+      "shift": -0.6
+     },
+     {
+      "label": "Final season: 43% of team receiving yards and TDs",
+      "shift": 0.49
+     }
+    ]
    }
   },
   {
@@ -2390,6 +2818,25 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png",
     "need": 0.29,
     "reach": -2.0
+   },
+   "hit": {
+    "p": 0.164,
+    "base": 0.171,
+    "pick": 72,
+    "steps": [
+     {
+      "label": "Leaves school early (produced young)",
+      "shift": 0.25
+     },
+     {
+      "label": "Broke out as a junior (25% of team production)",
+      "shift": -0.25
+     },
+     {
+      "label": "Final season: 25% of team receiving yards and TDs",
+      "shift": -0.05
+     }
+    ]
    }
   },
   {
@@ -2427,6 +2874,29 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png",
     "need": 0.58,
     "reach": 2.0
+   },
+   "hit": {
+    "p": 0.495,
+    "base": 0.39,
+    "pick": 69,
+    "steps": [
+     {
+      "label": "Leaves school early (produced young)",
+      "shift": 0.25
+     },
+     {
+      "label": "86 scrimmage yards per game",
+      "shift": -0.14
+     },
+     {
+      "label": "2.7 catches per game (passing-down role)",
+      "shift": 0.3
+     },
+     {
+      "label": "5.6 yards per carry",
+      "shift": 0.02
+     }
+    ]
    }
   },
   {
@@ -2464,6 +2934,29 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png",
     "need": 0.57,
     "reach": 0.0
+   },
+   "hit": {
+    "p": 0.34,
+    "base": 0.367,
+    "pick": 73,
+    "steps": [
+     {
+      "label": "Leaves school early (produced young)",
+      "shift": 0.25
+     },
+     {
+      "label": "70 scrimmage yards per game",
+      "shift": -0.3
+     },
+     {
+      "label": "1.7 catches per game (passing-down role)",
+      "shift": 0.04
+     },
+     {
+      "label": "5.0 yards per carry",
+      "shift": -0.11
+     }
+    ]
    }
   },
   {
@@ -2496,6 +2989,21 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png",
     "need": 0.11,
     "reach": -4.0
+   },
+   "hit": {
+    "p": 0.086,
+    "base": 0.148,
+    "pick": 79,
+    "steps": [
+     {
+      "label": "Broke out as a senior (26% of team production)",
+      "shift": -0.6
+     },
+     {
+      "label": "Final season: 26% of team receiving yards and TDs",
+      "shift": -0.02
+     }
+    ]
    }
   },
   {
@@ -2533,6 +3041,21 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png",
     "need": 0.33,
     "reach": -2.0
+   },
+   "hit": {
+    "p": 0.139,
+    "base": 0.139,
+    "pick": 82,
+    "steps": [
+     {
+      "label": "Broke out as a senior (21% of team production)",
+      "shift": -0.6
+     },
+     {
+      "label": "Final season: 48% of team receiving yards and TDs",
+      "shift": 0.6
+     }
+    ]
    }
   },
   {
@@ -2572,6 +3095,29 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
     "need": 0.3,
     "reach": -5.0
+   },
+   "hit": {
+    "p": 0.06,
+    "base": 0.067,
+    "pick": 86,
+    "steps": [
+     {
+      "label": "66% completions",
+      "shift": 0.08
+     },
+     {
+      "label": "8.2 yards per attempt",
+      "shift": 0.06
+     },
+     {
+      "label": "-4 rushing yards per game",
+      "shift": -0.36
+     },
+     {
+      "label": "3 seasons as a starter",
+      "shift": 0.1
+     }
+    ]
    }
   },
   {
@@ -2604,6 +3150,21 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png",
     "need": 0.2,
     "reach": -2.0
+   },
+   "hit": {
+    "p": 0.077,
+    "base": 0.116,
+    "pick": 90,
+    "steps": [
+     {
+      "label": "Broke out as a senior (27% of team production)",
+      "shift": -0.6
+     },
+     {
+      "label": "Final season: 32% of team receiving yards and TDs",
+      "shift": 0.15
+     }
+    ]
    }
   },
   {
@@ -2648,6 +3209,25 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png",
     "need": 0.28,
     "reach": -3.0
+   },
+   "hit": {
+    "p": 0.091,
+    "base": 0.105,
+    "pick": 94,
+    "steps": [
+     {
+      "label": "Leaves school early (produced young)",
+      "shift": 0.25
+     },
+     {
+      "label": "Broke out as a junior (22% of team production)",
+      "shift": -0.25
+     },
+     {
+      "label": "Final season: 22% of team receiving yards and TDs",
+      "shift": -0.16
+     }
+    ]
    }
   },
   {
@@ -2685,6 +3265,25 @@
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png",
     "need": 0.45,
     "reach": -3.0
+   },
+   "hit": {
+    "p": 0.172,
+    "base": 0.153,
+    "pick": 96,
+    "steps": [
+     {
+      "label": "Leaves school early (produced young)",
+      "shift": 0.25
+     },
+     {
+      "label": "Broke out as a junior (19% of team production)",
+      "shift": -0.25
+     },
+     {
+      "label": "Final season: 22% of team receiving yards and TDs",
+      "shift": 0.14
+     }
+    ]
    }
   },
   {
@@ -2712,6 +3311,25 @@
      "receivingYards": 599.0,
      "receivingTouchdowns": 4.0
     }
+   },
+   "hit": {
+    "p": 0.15,
+    "base": 0.125,
+    "pick": 108,
+    "steps": [
+     {
+      "label": "Leaves school early (produced young)",
+      "shift": 0.25
+     },
+     {
+      "label": "Broke out as a junior (24% of team production)",
+      "shift": -0.25
+     },
+     {
+      "label": "Final season: 24% of team receiving yards and TDs",
+      "shift": 0.21
+     }
+    ]
    }
   },
   {
@@ -2746,6 +3364,25 @@
      "receivingYards": 964.0,
      "receivingTouchdowns": 9.0
     }
+   },
+   "hit": {
+    "p": 0.074,
+    "base": 0.08,
+    "pick": 110,
+    "steps": [
+     {
+      "label": "Leaves school early (produced young)",
+      "shift": 0.25
+     },
+     {
+      "label": "Broke out as a junior (30% of team production)",
+      "shift": -0.25
+     },
+     {
+      "label": "Final season: 24% of team receiving yards and TDs",
+      "shift": -0.08
+     }
+    ]
    }
   },
   {
@@ -2768,6 +3405,21 @@
      "receivingYards": 827.0,
      "receivingTouchdowns": 9.0
     }
+   },
+   "hit": {
+    "p": 0.036,
+    "base": 0.077,
+    "pick": 113,
+    "steps": [
+     {
+      "label": "Broke out as a senior (25% of team production)",
+      "shift": -0.6
+     },
+     {
+      "label": "Final season: 20% of team receiving yards and TDs",
+      "shift": -0.21
+     }
+    ]
    }
   }
  ]

@@ -248,6 +248,11 @@ def career(cfb_id, year):
         cls = ((info.get("experience") or {}).get("abbreviation") or "").upper()
         out.append({"season": season, "cls": CLASS_NUM.get(cls), "team": tid,
                     "team_recv": team_receiving(season, tid) if tid else None, "stats": stats})
+    # ESPN reports today's class on every season, so count back from the latest one
+    if out and out[-1]["cls"]:
+        now, last = out[-1]["cls"], out[-1]["season"]
+        for c in out:
+            c["cls"] = max(1, now - (last - c["season"]))
     return out
 
 

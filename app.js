@@ -2802,6 +2802,37 @@ function prospectLine(p) {
   }
   return bits.length ? `<span class="muted xs">${esc(p.stat_season || '')}: ${bits.join(' · ')}</span>` : '';
 }
+const HIT_DEF = { QB: 'a top-12 QB season', RB: 'a top-24 RB season', WR: 'a top-24 WR season', TE: 'a top-12 TE season' };
+function hitPill(p) {
+  if (!p.hit) return '';
+  const v = p.hit.p, cls = v >= 0.6 ? 'hi' : v >= 0.35 ? 'md' : 'lo';
+  return `<button class="hit ${cls}" data-hit="${esc(p.id)}" title="Chance of ${HIT_DEF[p.pos]} in his first three NFL years. Tap for the breakdown.">${Math.round(v * 100)}%<span>hit</span></button>`;
+}
+function openHit(id) {
+  const p = (S.draftClass?.players || []).find(x => String(x.id) === String(id)); if (!p?.hit) return;
+  const h = p.hit, logit = x => Math.log(x / (1 - x)), inv = x => 1 / (1 + Math.exp(-x));
+  let run = logit(h.base);
+  const rows = h.steps.map(st => { const before = inv(run); run += st.shift; const after = inv(run);
+    return `<tr><td class="l">${esc(st.label)}</td><td class="${after >= before ? 'up' : 'down'}">${after >= before ? '+' : '−'}${Math.abs(Math.round((after - before) * 100))}</td></tr>`; }).join('');
+  const m = document.createElement('div');
+  m.className = 'pmodal';
+  m.innerHTML = `<div class="drawer-bg" data-pclose></div>
+    <div class="pcard">
+      <button class="x" data-pclose aria-label="Close">✕</button>
+      <div class="dh">${p.logo ? `<img class="pros-logo" src="${esc(p.logo)}" alt="" style="width:48px;height:48px" onerror="this.remove()">` : ''}<div><h2>${esc(p.name)}</h2><div class="muted">${posBadge(p.pos)} ${esc(p.college || '')} · #${p.overall} on ESPN's board</div></div></div>
+      <div class="hit-big ${h.p >= 0.6 ? 'hi' : h.p >= 0.35 ? 'md' : 'lo'}"><b>${Math.round(h.p * 100)}%</b><span>chance of ${HIT_DEF[p.pos]} in his first three NFL years</span></div>
+      <div class="table-wrap"><table class="tbl compact">
+        <tbody>
+          <tr><td class="l">Starting point: ${esc(p.pos)}s taken around pick ${h.pick}${p.proj ? ` (projected to ${esc(p.proj.team)})` : ''}</td><td class="b">${Math.round(h.base * 100)}%</td></tr>
+          ${rows}
+          <tr class="leader"><td class="l"><b>Hit chance</b></td><td class="b">${Math.round(h.p * 100)}%</td></tr>
+        </tbody>
+      </table></div>
+      <p class="muted xs note">An estimate, not a promise. It starts from how often players at his position drafted around his projected pick have hit, then adjusts for the college signals research ties to NFL success: early breakouts and share of the offense for receivers and tight ends, scrimmage yards and receiving work for running backs, rushing, accuracy and yards per attempt for quarterbacks, and leaving school early for everyone. Points are shown in the order they're applied, so later ones move the number a little less or more depending on where it stands.</p>
+    </div>`;
+  document.body.appendChild(m);
+  document.body.classList.add('noscroll');
+}
 function prospectRow(p, extra = '') {
   return `<div class="pros">
     <span class="pros-rk" title="ESPN overall rank (all positions)">${p.overall ?? '–'}</span>
@@ -2811,6 +2842,7 @@ function prospectRow(p, extra = '') {
       <div class="muted xs">${esc(p.college || '')}${p.height ? ` · ${esc(p.height)}` : ''}${p.weight ? `, ${p.weight} lbs` : ''}</div>
       ${prospectLine(p)}
     </div>
+    ${hitPill(p)}
     ${p.proj ? `<div class="pros-nfl" title="${esc(p.proj.team_name || '')}: pick ${p.proj.overall_pick} in today's projected order${p.proj.need != null ? ` · ${p.pos} need ${Math.round(p.proj.need * 100)}/100` : ''}">${p.proj.logo ? `<img src="${esc(p.proj.logo)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : ''}<div><b>${esc(p.proj.team)}${p.proj.need >= 0.6 ? ' <span class="need-tag">need</span>' : ''}</b><span class="muted xs">Rd ${p.proj.round} · #${p.proj.pick}</span></div></div>` : '<div class="pros-nfl muted xs">Rd 4+</div>'}
     ${extra}
     ${p.link ? `<a class="link pros-link" href="${esc(p.link)}" target="_blank" rel="noopener">ESPN ↗</a>` : ''}
@@ -2920,6 +2952,7 @@ function viewDraftClass() {
   if (!D || !D.players?.length) return `<div class="card empty">The draft class list isn't available yet. It's refreshed daily from ESPN's draft board once the board for next spring is out.</div>`;
   const pos = S.dcPos || 'ALL';
   const list = D.players.filter(p => pos === 'ALL' || p.pos === pos);
+  if (S.dcSort === 'hit') list.sort((a, b) => (b.hit?.p || 0) - (a.hit?.p || 0));
   const counts = Object.fromEntries(['QB', 'RB', 'WR', 'TE'].map(k => [k, D.players.filter(p => p.pos === k).length]));
   const top = k => D.players.find(p => p.pos === k);
   const topCard = k => { const p = top(k); return p ? `<div class="callout"><div class="co-h"><span>${posBadge(k)}</span><span class="muted xs">Top ${k}</span></div><b>${esc(p.name)}</b><div class="muted xs">${esc(p.college)} · #${p.overall} overall</div></div>` : ''; };
@@ -2957,7 +2990,8 @@ function viewDraftClass() {
     <section class="callouts dc-top">${['QB', 'RB', 'WR', 'TE'].map(topCard).join('')}</section>
     <div class="card">
       <div class="card-h"><h2>${esc(D.year)} draft class · offense</h2><span class="muted xs">${D.players.length} offensive players on ESPN's top ${D.board_size || ''} · ranked by ESPN's board</span></div>
-      <div class="seg dc-seg">${['ALL', 'QB', 'RB', 'WR', 'TE'].map(k => `<button data-dcpos="${k}" class="${pos === k ? 'on' : ''}">${k === 'ALL' ? 'All' : k}${k === 'ALL' ? '' : ` <span class="muted">${counts[k]}</span>`}</button>`).join('')}</div>
+      <div class="dc-bar"><div class="seg dc-seg">${['ALL', 'QB', 'RB', 'WR', 'TE'].map(k => `<button data-dcpos="${k}" class="${pos === k ? 'on' : ''}">${k === 'ALL' ? 'All' : k}${k === 'ALL' ? '' : ` <span class="muted">${counts[k]}</span>`}</button>`).join('')}</div>
+      ${D.players.some(p => p.hit) ? `<div class="seg dc-seg"><button data-dcsort="rank" class="${S.dcSort !== 'hit' ? 'on' : ''}">ESPN rank</button><button data-dcsort="hit" class="${S.dcSort === 'hit' ? 'on' : ''}">Hit %</button></div>` : ''}</div>
       <div class="pros-list">${list.map(p => prospectRow(p)).join('')}</div>
       <p class="muted xs note">Rank is ESPN's overall big-board rank across every position, not a fantasy ranking. Stats are each player's last college season. <b>Projected team:</b> a 3-round mock in today's NFL draft order (live standings: teams out of playoff position first, worst record first). Each team takes the best player on ESPN's board but will reach for a QB, RB, WR or TE it badly needs. Needs come from each NFL team's starters: how good they are (dynasty values) and how old. <span class="need-tag">need</span> marks a pick that fills one of those holes. Defensive needs and traded NFL picks aren't modeled. <a class="link" href="https://www.profootballnetwork.com/nfl-draft-hq/mock-draft-index?year=${esc(D.year)}" target="_blank" rel="noopener">Compare with the expert consensus ↗</a> Updated ${esc((D.updated || '').slice(0, 10))}.</p>
     </div>
@@ -3672,8 +3706,10 @@ async function openLeague(id) {
 
 // ---------- events ----------
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-dcpos],[data-stand],[data-regret],[data-ohall],[data-oh],#more,[data-jump],[data-sheet],[data-mgr],[data-rival],[data-nm],[data-ledger],[data-tpr],#moreMoves,[data-pclose],[data-matchup],[data-trade],[data-player],[data-tab],[data-team],[data-txf],[data-league],[data-close],#refresh,#switch');
+  const el = e.target.closest('[data-dcsort],[data-hit],[data-dcpos],[data-stand],[data-regret],[data-ohall],[data-oh],#more,[data-jump],[data-sheet],[data-mgr],[data-rival],[data-nm],[data-ledger],[data-tpr],#moreMoves,[data-pclose],[data-matchup],[data-trade],[data-player],[data-tab],[data-team],[data-txf],[data-league],[data-close],#refresh,#switch');
   if (!el) return;
+  if (el.dataset.dcsort) { S.dcSort = el.dataset.dcsort; render(); return; }
+  if (el.dataset.hit) return openHit(el.dataset.hit);
   if (el.dataset.dcpos) { S.dcPos = el.dataset.dcpos; render(); return; }
   if (el.dataset.stand) { S.standMode = el.dataset.stand; const c = $('#standings'); if (c) c.outerHTML = standingsCard(); return; }
   if (el.dataset.regret) return openRegret(Number(el.dataset.regret));

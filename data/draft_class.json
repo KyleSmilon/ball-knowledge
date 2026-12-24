@@ -1,6 +1,6 @@
 {
  "year": 2027,
- "updated": "2026-12-24T19:15Z",
+ "updated": "2026-12-24T19:16Z",
  "source": "ESPN draft board",
  "board_size": 104,
  "nfl_order": [
@@ -1527,7 +1527,7 @@
     "reach": -3.0
    },
    "hit": {
-    "p": 0.714,
+    "p": 0.86,
     "base": 0.578,
     "pick": 4,
     "steps": [
@@ -1536,8 +1536,8 @@
       "shift": 0.25
      },
      {
-      "label": "Broke out as a junior (33% of team production)",
-      "shift": -0.25
+      "label": "Broke out as a freshman (33% of team production)",
+      "shift": 0.65
      },
      {
       "label": "Final season: 52% of team receiving yards and TDs",
@@ -1899,7 +1899,7 @@
     "reach": -2.0
    },
    "hit": {
-    "p": 0.463,
+    "p": 0.599,
     "base": 0.423,
     "pick": 23,
     "steps": [
@@ -1908,8 +1908,8 @@
       "shift": 0.25
      },
      {
-      "label": "Broke out as a junior (37% of team production)",
-      "shift": -0.25
+      "label": "Broke out as a sophomore (37% of team production)",
+      "shift": 0.3
      },
      {
       "label": "Final season: 32% of team receiving yards and TDs",
@@ -1955,13 +1955,13 @@
     "reach": -1.0
    },
    "hit": {
-    "p": 0.415,
+    "p": 0.502,
     "base": 0.415,
     "pick": 24,
     "steps": [
      {
-      "label": "Broke out as a senior (23% of team production)",
-      "shift": -0.6
+      "label": "Broke out as a junior (23% of team production)",
+      "shift": -0.25
      },
      {
       "label": "Final season: 48% of team receiving yards and TDs",
@@ -2002,7 +2002,7 @@
     "reach": -3.0
    },
    "hit": {
-    "p": 0.395,
+    "p": 0.616,
     "base": 0.386,
     "pick": 28,
     "steps": [
@@ -2011,8 +2011,8 @@
       "shift": 0.25
      },
      {
-      "label": "Broke out as a junior (24% of team production)",
-      "shift": -0.25
+      "label": "Broke out as a freshman (24% of team production)",
+      "shift": 0.65
      },
      {
       "label": "Final season: 28% of team receiving yards and TDs",
@@ -2171,7 +2171,7 @@
     "reach": -4.0
    },
    "hit": {
-    "p": 0.4,
+    "p": 0.536,
     "base": 0.333,
     "pick": 36,
     "steps": [
@@ -2180,8 +2180,8 @@
       "shift": 0.25
      },
      {
-      "label": "Broke out as a junior (33% of team production)",
-      "shift": -0.25
+      "label": "Broke out as a sophomore (33% of team production)",
+      "shift": 0.3
      },
      {
       "label": "Final season: 37% of team receiving yards and TDs",
@@ -2286,7 +2286,7 @@
     "reach": -2.0
    },
    "hit": {
-    "p": 0.37,
+    "p": 0.504,
     "base": 0.37,
     "pick": 41,
     "steps": [
@@ -2295,8 +2295,8 @@
       "shift": 0.25
      },
      {
-      "label": "Broke out as a junior (21% of team production)",
-      "shift": -0.25
+      "label": "Broke out as a sophomore (21% of team production)",
+      "shift": 0.3
      }
     ]
    }
@@ -2370,7 +2370,7 @@
     "reach": -3.0
    },
    "hit": {
-    "p": 0.214,
+    "p": 0.402,
     "base": 0.271,
     "pick": 47,
     "steps": [
@@ -2379,8 +2379,8 @@
       "shift": 0.25
      },
      {
-      "label": "Broke out as a junior (40% of team production)",
-      "shift": -0.25
+      "label": "Broke out as a freshman (40% of team production)",
+      "shift": 0.65
      },
      {
       "label": "Final season: 17% of team receiving yards and TDs",
@@ -2538,7 +2538,7 @@
     "reach": -3.0
    },
    "hit": {
-    "p": 0.203,
+    "p": 0.385,
     "base": 0.223,
     "pick": 58,
     "steps": [
@@ -2547,8 +2547,8 @@
       "shift": 0.25
      },
      {
-      "label": "Broke out as a junior (24% of team production)",
-      "shift": -0.25
+      "label": "Broke out as a freshman (24% of team production)",
+      "shift": 0.65
      },
      {
       "label": "Final season: 23% of team receiving yards and TDs",
@@ -2768,13 +2768,13 @@
     "reach": -2.0
    },
    "hit": {
-    "p": 0.162,
+    "p": 0.216,
     "base": 0.178,
     "pick": 70,
     "steps": [
      {
-      "label": "Broke out as a senior (22% of team production)",
-      "shift": -0.6
+      "label": "Broke out as a junior (22% of team production)",
+      "shift": -0.25
      },
      {
       "label": "Final season: 43% of team receiving yards and TDs",
@@ -3043,13 +3043,13 @@
     "reach": -2.0
    },
    "hit": {
-    "p": 0.139,
+    "p": 0.186,
     "base": 0.139,
     "pick": 82,
     "steps": [
      {
-      "label": "Broke out as a senior (21% of team production)",
-      "shift": -0.6
+      "label": "Broke out as a junior (21% of team production)",
+      "shift": -0.25
      },
      {
       "label": "Final season: 48% of team receiving yards and TDs",
@@ -3152,13 +3152,13 @@
     "reach": -2.0
    },
    "hit": {
-    "p": 0.077,
+    "p": 0.171,
     "base": 0.116,
     "pick": 90,
     "steps": [
      {
-      "label": "Broke out as a senior (27% of team production)",
-      "shift": -0.6
+      "label": "Broke out as a sophomore (27% of team production)",
+      "shift": 0.3
      },
      {
       "label": "Final season: 32% of team receiving yards and TDs",
@@ -3211,7 +3211,7 @@
     "reach": -3.0
    },
    "hit": {
-    "p": 0.091,
+    "p": 0.148,
     "base": 0.105,
     "pick": 94,
     "steps": [
@@ -3220,8 +3220,8 @@
       "shift": 0.25
      },
      {
-      "label": "Broke out as a junior (22% of team production)",
-      "shift": -0.25
+      "label": "Broke out as a sophomore (22% of team production)",
+      "shift": 0.3
      },
      {
       "label": "Final season: 22% of team receiving yards and TDs",
@@ -3267,7 +3267,7 @@
     "reach": -3.0
    },
    "hit": {
-    "p": 0.172,
+    "p": 0.264,
     "base": 0.153,
     "pick": 96,
     "steps": [
@@ -3276,8 +3276,8 @@
       "shift": 0.25
      },
      {
-      "label": "Broke out as a junior (19% of team production)",
-      "shift": -0.25
+      "label": "Broke out as a sophomore (19% of team production)",
+      "shift": 0.3
      },
      {
       "label": "Final season: 22% of team receiving yards and TDs",
@@ -3366,7 +3366,7 @@
     }
    },
    "hit": {
-    "p": 0.074,
+    "p": 0.122,
     "base": 0.08,
     "pick": 110,
     "steps": [
@@ -3375,8 +3375,8 @@
       "shift": 0.25
      },
      {
-      "label": "Broke out as a junior (30% of team production)",
-      "shift": -0.25
+      "label": "Broke out as a sophomore (30% of team production)",
+      "shift": 0.3
      },
      {
       "label": "Final season: 24% of team receiving yards and TDs",
@@ -3407,13 +3407,13 @@
     }
    },
    "hit": {
-    "p": 0.036,
+    "p": 0.05,
     "base": 0.077,
     "pick": 113,
     "steps": [
      {
-      "label": "Broke out as a senior (25% of team production)",
-      "shift": -0.6
+      "label": "Broke out as a junior (25% of team production)",
+      "shift": -0.25
      },
      {
       "label": "Final season: 20% of team receiving yards and TDs",

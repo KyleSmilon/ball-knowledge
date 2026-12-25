@@ -1,6 +1,6 @@
 {
  "year": 2027,
- "updated": "2026-12-24T19:16Z",
+ "updated": "2026-12-25T17:42Z",
  "source": "ESPN draft board",
  "board_size": 104,
  "nfl_order": [
@@ -32,19 +32,19 @@
    "pick": 3
   },
   {
-   "abbr": "ARI",
-   "name": "Arizona Cardinals",
-   "short": "Cardinals",
-   "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
-   "record": "4-10",
-   "in": false,
-   "pick": 4
-  },
-  {
    "abbr": "PHI",
    "name": "Philadelphia Eagles",
    "short": "Eagles",
    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png",
+   "record": "4-11",
+   "in": false,
+   "pick": 4
+  },
+  {
+   "abbr": "ARI",
+   "name": "Arizona Cardinals",
+   "short": "Cardinals",
+   "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
    "record": "4-10",
    "in": false,
    "pick": 5
@@ -126,7 +126,7 @@
    "name": "Houston Texans",
    "short": "Texans",
    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/hou.png",
-   "record": "5-9",
+   "record": "6-9",
    "in": false,
    "pick": 14
   },
@@ -295,8 +295,8 @@
  ],
  "needs": {
   "JAX": {
-   "QB": 0.153,
-   "RB": 0.166,
+   "QB": 0.134,
+   "RB": 0.151,
    "WR": 0.143,
    "TE": 0.088,
    "_starters": {
@@ -371,9 +371,9 @@
    }
   },
   "DAL": {
-   "QB": 0.315,
-   "RB": 0.315,
-   "WR": 0.132,
+   "QB": 0.29,
+   "RB": 0.266,
+   "WR": 0.088,
    "TE": 0.484,
    "_starters": {
     "QB": [
@@ -403,9 +403,9 @@
   },
   "TB": {
    "QB": 0.39,
-   "RB": 0.242,
-   "WR": 0.139,
-   "TE": 0.44,
+   "RB": 0.363,
+   "WR": 0.133,
+   "TE": 0.456,
    "_starters": {
     "QB": [
      "Baker Mayfield"
@@ -440,8 +440,8 @@
   "CIN": {
    "QB": 0.048,
    "RB": 0.306,
-   "WR": 0.286,
-   "TE": 0.497,
+   "WR": 0.297,
+   "TE": 0.512,
    "_starters": {
     "QB": [
      "Joe Burrow"
@@ -475,8 +475,8 @@
   "CLE": {
    "QB": 0.235,
    "RB": 0.208,
-   "WR": 0.092,
-   "TE": 0.036,
+   "WR": 0.097,
+   "TE": 0.043,
    "_starters": {
     "QB": [
      "Shedeur Sanders"
@@ -519,7 +519,7 @@
   "TEN": {
    "QB": 0.21,
    "RB": 0.412,
-   "WR": 0.111,
+   "WR": 0.121,
    "TE": 0.298,
    "_starters": {
     "QB": [
@@ -557,9 +557,9 @@
    }
   },
   "SF": {
-   "QB": 0.115,
-   "RB": 0.141,
-   "WR": 0.301,
+   "QB": 0.096,
+   "RB": 0.151,
+   "WR": 0.222,
    "TE": 0.454,
    "_starters": {
     "QB": [
@@ -569,8 +569,8 @@
      "Christian McCaffrey"
     ],
     "WR": [
-     "Mike Evans",
      "De'Zhaun Stribling",
+     "Mike Evans",
      "Deebo Samuel Sr."
     ],
     "TE": [
@@ -593,9 +593,9 @@
    }
   },
   "HOU": {
-   "QB": 0.172,
+   "QB": 0.153,
    "RB": 0.47,
-   "WR": 0.085,
+   "WR": 0.092,
    "TE": 0.252,
    "_starters": {
     "QB": [
@@ -632,9 +632,9 @@
    }
   },
   "LAC": {
-   "QB": 0.411,
+   "QB": 0.508,
    "RB": 0.118,
-   "WR": 0.191,
+   "WR": 0.175,
    "TE": 0.363,
    "_starters": {
     "QB": [
@@ -669,7 +669,7 @@
    }
   },
   "BAL": {
-   "QB": 0.085,
+   "QB": 0.102,
    "RB": 0.571,
    "WR": 0.204,
    "TE": 0.304,
@@ -709,8 +709,8 @@
   "NE": {
    "QB": 0.016,
    "RB": 0.271,
-   "WR": 0.356,
-   "TE": 0.194,
+   "WR": 0.39,
+   "TE": 0.181,
    "_starters": {
     "QB": [
      "Drake Maye"
@@ -744,10 +744,10 @@
    }
   },
   "NYG": {
-   "QB": 0.253,
-   "RB": 0.347,
-   "WR": 0.21,
-   "TE": 0.115,
+   "QB": 0.239,
+   "RB": 0.362,
+   "WR": 0.229,
+   "TE": 0.096,
    "_starters": {
     "QB": [
      "Jaxson Dart"
@@ -782,9 +782,9 @@
    }
   },
   "ATL": {
-   "QB": 0.406,
+   "QB": 0.423,
    "RB": 0.0,
-   "WR": 0.363,
+   "WR": 0.351,
    "TE": 0.194,
    "_starters": {
     "QB": [
@@ -853,8 +853,8 @@
    }
   },
   "IND": {
-   "QB": 0.382,
-   "RB": 0.075,
+   "QB": 0.363,
+   "RB": 0.062,
    "WR": 0.488,
    "TE": 0.039,
    "_starters": {
@@ -866,8 +866,8 @@
     ],
     "WR": [
      "Alec Pierce",
-     "Deion Burks",
-     "Anthony Gould"
+     "Anthony Gould",
+     "Deion Burks"
     ],
     "TE": [
      "Tyler Warren"
@@ -892,8 +892,8 @@
   },
   "ARI": {
    "QB": 0.254,
-   "RB": 0.022,
-   "WR": 0.387,
+   "RB": 0.044,
+   "WR": 0.33,
    "TE": 0.017,
    "_starters": {
     "QB": [
@@ -904,8 +904,8 @@
     ],
     "WR": [
      "Michael Wilson",
-     "Kendrick Bourne",
-     "Harrison Wallace III"
+     "Harrison Wallace III",
+     "Reggie Virgil"
     ],
     "TE": [
      "Trey McBride"
@@ -929,10 +929,10 @@
    }
   },
   "CAR": {
-   "QB": 0.322,
-   "RB": 0.401,
-   "WR": 0.168,
-   "TE": 0.573,
+   "QB": 0.271,
+   "RB": 0.363,
+   "WR": 0.154,
+   "TE": 0.535,
    "_starters": {
     "QB": [
      "Bryce Young"
@@ -967,15 +967,15 @@
   },
   "SEA": {
    "QB": 0.373,
-   "RB": 0.138,
+   "RB": 0.132,
    "WR": 0.265,
-   "TE": 0.341,
+   "TE": 0.325,
    "_starters": {
     "QB": [
      "Sam Darnold"
     ],
     "RB": [
-     "Jadarian Price"
+     "Zach Charbonnet"
     ],
     "WR": [
      "Jaxon Smith-Njigba",
@@ -1005,10 +1005,10 @@
    }
   },
   "NO": {
-   "QB": 0.325,
+   "QB": 0.31,
    "RB": 0.268,
-   "WR": 0.087,
-   "TE": 0.201,
+   "WR": 0.092,
+   "TE": 0.21,
    "_starters": {
     "QB": [
      "Tyler Shough"
@@ -1045,7 +1045,7 @@
    }
   },
   "WSH": {
-   "QB": 0.11,
+   "QB": 0.157,
    "RB": 0.307,
    "WR": 0.181,
    "TE": 0.411,
@@ -1083,8 +1083,8 @@
    }
   },
   "LAR": {
-   "QB": 0.127,
-   "RB": 0.254,
+   "QB": 0.122,
+   "RB": 0.22,
    "WR": 0.326,
    "TE": 0.063,
    "_starters": {
@@ -1124,9 +1124,9 @@
   },
   "PHI": {
    "QB": 0.173,
-   "RB": 0.585,
-   "WR": 0.123,
-   "TE": 0.145,
+   "RB": 0.633,
+   "WR": 0.116,
+   "TE": 0.155,
    "_starters": {
     "QB": [
      "Jalen Hurts"
@@ -1159,7 +1159,7 @@
   "BUF": {
    "QB": 0.0,
    "RB": 0.097,
-   "WR": 0.377,
+   "WR": 0.362,
    "TE": 0.134,
    "_starters": {
     "QB": [
@@ -1191,7 +1191,7 @@
   "KC": {
    "QB": 0.063,
    "RB": 0.017,
-   "WR": 0.2,
+   "WR": 0.209,
    "TE": 0.48,
    "_starters": {
     "QB": [
@@ -1231,8 +1231,8 @@
   "NYJ": {
    "QB": 0.578,
    "RB": 0.152,
-   "WR": 0.053,
-   "TE": 0.048,
+   "WR": 0.058,
+   "TE": 0.044,
    "_starters": {
     "QB": [
      "Geno Smith"
@@ -1269,8 +1269,8 @@
   },
   "MIA": {
    "QB": 0.497,
-   "RB": 0.078,
-   "WR": 0.145,
+   "RB": 0.061,
+   "WR": 0.135,
    "TE": 0.138,
    "_starters": {
     "QB": [
@@ -1310,10 +1310,10 @@
    }
   },
   "GB": {
-   "QB": 0.191,
+   "QB": 0.172,
    "RB": 0.501,
    "WR": 0.062,
-   "TE": 0.152,
+   "TE": 0.169,
    "_starters": {
     "QB": [
      "Jordan Love"
@@ -1348,8 +1348,8 @@
    }
   },
   "LV": {
-   "QB": 0.087,
-   "RB": 0.046,
+   "QB": 0.094,
+   "RB": 0.027,
    "WR": 0.246,
    "TE": 0.0,
    "_starters": {
@@ -1385,7 +1385,7 @@
    }
   },
   "DEN": {
-   "QB": 0.387,
+   "QB": 0.435,
    "RB": 0.141,
    "WR": 0.373,
    "TE": 0.449,
@@ -1459,7 +1459,7 @@
   "DET": {
    "QB": 0.339,
    "RB": 0.024,
-   "WR": 0.122,
+   "WR": 0.13,
    "TE": 0.073,
    "_starters": {
     "QB": [
@@ -1518,18 +1518,18 @@
    },
    "proj": {
     "round": 1,
-    "pick": 4,
-    "overall_pick": 4,
+    "pick": 5,
+    "overall_pick": 5,
     "team": "ARI",
     "team_name": "Arizona Cardinals",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
-    "need": 0.39,
-    "reach": -3.0
+    "need": 0.33,
+    "reach": -4.0
    },
    "hit": {
-    "p": 0.86,
-    "base": 0.578,
-    "pick": 4,
+    "p": 0.856,
+    "base": 0.571,
+    "pick": 5,
     "steps": [
      {
       "label": "Leaves school early (produced young)",
@@ -1581,18 +1581,18 @@
    },
    "proj": {
     "round": 1,
-    "pick": 6,
-    "overall_pick": 6,
-    "team": "ATL",
-    "team_name": "Atlanta Falcons",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png",
-    "need": 0.41,
-    "reach": -2.0
+    "pick": 2,
+    "overall_pick": 2,
+    "team": "LAC",
+    "team_name": "Los Angeles Chargers",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png",
+    "need": 0.51,
+    "reach": 2.0
    },
    "hit": {
-    "p": 0.569,
-    "base": 0.442,
-    "pick": 6,
+    "p": 0.615,
+    "base": 0.49,
+    "pick": 2,
     "steps": [
      {
       "label": "Leaves school early (produced young)",
@@ -1829,7 +1829,7 @@
     "team": "CAR",
     "team_name": "Carolina Panthers",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png",
-    "need": 0.32,
+    "need": 0.27,
     "reach": -2.0
    },
    "hit": {
@@ -1895,7 +1895,7 @@
     "team": "CIN",
     "team_name": "Cincinnati Bengals",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png",
-    "need": 0.29,
+    "need": 0.3,
     "reach": -2.0
    },
    "hit": {
@@ -1951,7 +1951,7 @@
     "team": "KC",
     "team_name": "Kansas City Chiefs",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png",
-    "need": 0.2,
+    "need": 0.21,
     "reach": -1.0
    },
    "hit": {
@@ -2162,18 +2162,18 @@
    },
    "proj": {
     "round": 2,
-    "pick": 4,
-    "overall_pick": 36,
+    "pick": 5,
+    "overall_pick": 37,
     "team": "ARI",
     "team_name": "Arizona Cardinals",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
-    "need": 0.23,
-    "reach": -4.0
+    "need": 0.2,
+    "reach": -5.0
    },
    "hit": {
-    "p": 0.536,
-    "base": 0.333,
-    "pick": 36,
+    "p": 0.529,
+    "base": 0.326,
+    "pick": 37,
     "steps": [
      {
       "label": "Leaves school early (produced young)",
@@ -2323,7 +2323,7 @@
     "team": "DAL",
     "team_name": "Dallas Cowboys",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png",
-    "need": 0.13,
+    "need": 0.09,
     "reach": -4.0
    },
    "hit": {
@@ -2424,7 +2424,7 @@
     "team": "NYG",
     "team_name": "New York Giants",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png",
-    "need": 0.25,
+    "need": 0.24,
     "reach": -7.0
    },
    "hit": {
@@ -2483,7 +2483,7 @@
     "team": "CAR",
     "team_name": "Carolina Panthers",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png",
-    "need": 0.57,
+    "need": 0.54,
     "reach": -2.0
    },
    "hit": {
@@ -2592,7 +2592,7 @@
     "team": "DEN",
     "team_name": "Denver Broncos",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png",
-    "need": 0.39,
+    "need": 0.43,
     "reach": 0.0
    },
    "hit": {
@@ -2656,7 +2656,7 @@
     "team": "BUF",
     "team_name": "Buffalo Bills",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
-    "need": 0.38,
+    "need": 0.36,
     "reach": -1.0
    },
    "hit": {
@@ -2764,7 +2764,7 @@
     "team": "ATL",
     "team_name": "Atlanta Falcons",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png",
-    "need": 0.36,
+    "need": 0.35,
     "reach": -2.0
    },
    "hit": {
@@ -2867,18 +2867,18 @@
    },
    "proj": {
     "round": 3,
-    "pick": 5,
-    "overall_pick": 69,
-    "team": "PHI",
-    "team_name": "Philadelphia Eagles",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png",
-    "need": 0.58,
-    "reach": 2.0
+    "pick": 7,
+    "overall_pick": 71,
+    "team": "NO",
+    "team_name": "New Orleans Saints",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png",
+    "need": 0.27,
+    "reach": 0.0
    },
    "hit": {
-    "p": 0.495,
-    "base": 0.39,
-    "pick": 69,
+    "p": 0.483,
+    "base": 0.378,
+    "pick": 71,
     "steps": [
      {
       "label": "Leaves school early (produced young)",

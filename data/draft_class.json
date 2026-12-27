@@ -1,6 +1,6 @@
 {
  "year": 2027,
- "updated": "2026-12-25T17:42Z",
+ "updated": "2026-12-27T17:23Z",
  "source": "ESPN draft board",
  "board_size": 104,
  "nfl_order": [
@@ -41,13 +41,22 @@
    "pick": 4
   },
   {
+   "abbr": "IND",
+   "name": "Indianapolis Colts",
+   "short": "Colts",
+   "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png",
+   "record": "4-11",
+   "in": false,
+   "pick": 5
+  },
+  {
    "abbr": "ARI",
    "name": "Arizona Cardinals",
    "short": "Cardinals",
    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
    "record": "4-10",
    "in": false,
-   "pick": 5
+   "pick": 6
   },
   {
    "abbr": "ATL",
@@ -56,22 +65,13 @@
    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png",
    "record": "4-10",
    "in": false,
-   "pick": 6
+   "pick": 7
   },
   {
    "abbr": "NO",
    "name": "New Orleans Saints",
    "short": "Saints",
    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png",
-   "record": "4-10",
-   "in": false,
-   "pick": 7
-  },
-  {
-   "abbr": "IND",
-   "name": "Indianapolis Colts",
-   "short": "Colts",
-   "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png",
    "record": "4-10",
    "in": false,
    "pick": 8
@@ -135,33 +135,33 @@
    "name": "Washington Commanders",
    "short": "Commanders",
    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png",
-   "record": "6-7-1",
+   "record": "7-7-1",
    "in": false,
    "pick": 15
-  },
-  {
-   "abbr": "CLE",
-   "name": "Cleveland Browns",
-   "short": "Browns",
-   "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
-   "record": "8-6",
-   "in": false,
-   "pick": 16
   },
   {
    "abbr": "GB",
    "name": "Green Bay Packers",
    "short": "Packers",
    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png",
-   "record": "8-6",
+   "record": "8-7",
    "in": false,
-   "pick": 17
+   "pick": 16
   },
   {
    "abbr": "LAR",
    "name": "Los Angeles Rams",
    "short": "Rams",
    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png",
+   "record": "8-7",
+   "in": false,
+   "pick": 17
+  },
+  {
+   "abbr": "CLE",
+   "name": "Cleveland Browns",
+   "short": "Browns",
+   "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
    "record": "8-6",
    "in": false,
    "pick": 18
@@ -203,38 +203,38 @@
    "pick": 22
   },
   {
-   "abbr": "CIN",
-   "name": "Cincinnati Bengals",
-   "short": "Bengals",
-   "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png",
-   "record": "9-5",
-   "in": true,
-   "pick": 23
-  },
-  {
    "abbr": "KC",
    "name": "Kansas City Chiefs",
    "short": "Chiefs",
    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png",
    "record": "9-5",
    "in": true,
-   "pick": 24
-  },
-  {
-   "abbr": "SEA",
-   "name": "Seattle Seahawks",
-   "short": "Seahawks",
-   "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png",
-   "record": "9-5",
-   "in": true,
-   "pick": 25
+   "pick": 23
   },
   {
    "abbr": "MIN",
    "name": "Minnesota Vikings",
    "short": "Vikings",
    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png",
-   "record": "10-4",
+   "record": "10-5",
+   "in": true,
+   "pick": 24
+  },
+  {
+   "abbr": "CIN",
+   "name": "Cincinnati Bengals",
+   "short": "Bengals",
+   "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png",
+   "record": "10-5",
+   "in": true,
+   "pick": 25
+  },
+  {
+   "abbr": "SEA",
+   "name": "Seattle Seahawks",
+   "short": "Seahawks",
+   "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png",
+   "record": "10-5",
    "in": true,
    "pick": 26
   },
@@ -252,7 +252,7 @@
    "name": "Denver Broncos",
    "short": "Broncos",
    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png",
-   "record": "11-3",
+   "record": "11-4",
    "in": true,
    "pick": 28
   },
@@ -270,7 +270,7 @@
    "name": "Chicago Bears",
    "short": "Bears",
    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png",
-   "record": "11-3",
+   "record": "12-3",
    "in": true,
    "pick": 30
   },
@@ -279,7 +279,7 @@
    "name": "Buffalo Bills",
    "short": "Bills",
    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
-   "record": "12-2",
+   "record": "13-2",
    "in": true,
    "pick": 31
   },
@@ -546,6 +546,7 @@
      "Kalel Mullings (2025 Rd 6)"
     ],
     "WR": [
+     "Tyren Montgomery (rookie)",
      "Chimere Dike (2025 Rd 4)",
      "Carnell Tate (2026 Rd 1)",
      "Elic Ayomanor (2025 Rd 4)"
@@ -1047,7 +1048,7 @@
   "WSH": {
    "QB": 0.157,
    "RB": 0.307,
-   "WR": 0.181,
+   "WR": 0.131,
    "TE": 0.411,
    "_starters": {
     "QB": [
@@ -1077,6 +1078,7 @@
     "WR": [
      "Antonio Williams (2026 Rd 3)",
      "Jaylin Lane (2025 Rd 4)",
+     "Nick DeGennaro (rookie)",
      "Jaden Bradley (rookie)"
     ],
     "TE": []
@@ -1520,10 +1522,10 @@
     "round": 1,
     "pick": 5,
     "overall_pick": 5,
-    "team": "ARI",
-    "team_name": "Arizona Cardinals",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
-    "need": 0.33,
+    "team": "IND",
+    "team_name": "Indianapolis Colts",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png",
+    "need": 0.49,
     "reach": -4.0
    },
    "hit": {
@@ -1641,18 +1643,18 @@
    },
    "proj": {
     "round": 1,
-    "pick": 8,
-    "overall_pick": 8,
-    "team": "IND",
-    "team_name": "Indianapolis Colts",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png",
-    "need": 0.49,
-    "reach": -2.0
+    "pick": 9,
+    "overall_pick": 9,
+    "team": "BAL",
+    "team_name": "Baltimore Ravens",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png",
+    "need": 0.2,
+    "reach": -3.0
    },
    "hit": {
-    "p": 0.679,
-    "base": 0.557,
-    "pick": 8,
+    "p": 0.676,
+    "base": 0.553,
+    "pick": 9,
     "steps": [
      {
       "label": "Leaves school early (produced young)",
@@ -1892,10 +1894,10 @@
     "round": 1,
     "pick": 23,
     "overall_pick": 23,
-    "team": "CIN",
-    "team_name": "Cincinnati Bengals",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png",
-    "need": 0.3,
+    "team": "KC",
+    "team_name": "Kansas City Chiefs",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png",
+    "need": 0.21,
     "reach": -2.0
    },
    "hit": {
@@ -1946,18 +1948,18 @@
    },
    "proj": {
     "round": 1,
-    "pick": 24,
-    "overall_pick": 24,
-    "team": "KC",
-    "team_name": "Kansas City Chiefs",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png",
-    "need": 0.21,
-    "reach": -1.0
+    "pick": 25,
+    "overall_pick": 25,
+    "team": "CIN",
+    "team_name": "Cincinnati Bengals",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png",
+    "need": 0.3,
+    "reach": -2.0
    },
    "hit": {
-    "p": 0.502,
-    "base": 0.415,
-    "pick": 24,
+    "p": 0.494,
+    "base": 0.407,
+    "pick": 25,
     "steps": [
      {
       "label": "Broke out as a junior (23% of team production)",
@@ -2111,18 +2113,18 @@
    },
    "proj": {
     "round": 1,
-    "pick": 26,
-    "overall_pick": 26,
+    "pick": 24,
+    "overall_pick": 24,
     "team": "MIN",
     "team_name": "Minnesota Vikings",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png",
     "need": 0.93,
-    "reach": 3.0
+    "reach": 5.0
    },
    "hit": {
-    "p": 0.242,
-    "base": 0.28,
-    "pick": 26,
+    "p": 0.252,
+    "base": 0.292,
+    "pick": 24,
     "steps": [
      {
       "label": "65% completions",
@@ -2164,10 +2166,10 @@
     "round": 2,
     "pick": 5,
     "overall_pick": 37,
-    "team": "ARI",
-    "team_name": "Arizona Cardinals",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
-    "need": 0.2,
+    "team": "IND",
+    "team_name": "Indianapolis Colts",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png",
+    "need": 0.29,
     "reach": -5.0
    },
    "hit": {
@@ -2366,7 +2368,7 @@
     "team": "WSH",
     "team_name": "Washington Commanders",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png",
-    "need": 0.18,
+    "need": 0.13,
     "reach": -3.0
    },
    "hit": {
@@ -2419,18 +2421,18 @@
    },
    "proj": {
     "round": 2,
-    "pick": 21,
-    "overall_pick": 53,
-    "team": "NYG",
-    "team_name": "New York Giants",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png",
-    "need": 0.24,
-    "reach": -7.0
+    "pick": 18,
+    "overall_pick": 50,
+    "team": "CLE",
+    "team_name": "Cleveland Browns",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
+    "need": 0.23,
+    "reach": -4.0
    },
    "hit": {
-    "p": 0.133,
-    "base": 0.141,
-    "pick": 53,
+    "p": 0.145,
+    "base": 0.153,
+    "pick": 50,
     "steps": [
      {
       "label": "7.5 yards per attempt",
@@ -2531,10 +2533,10 @@
     "round": 2,
     "pick": 26,
     "overall_pick": 58,
-    "team": "MIN",
-    "team_name": "Minnesota Vikings",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png",
-    "need": 0.33,
+    "team": "SEA",
+    "team_name": "Seattle Seahawks",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png",
+    "need": 0.27,
     "reach": -3.0
    },
    "hit": {
@@ -2761,10 +2763,10 @@
     "round": 3,
     "pick": 6,
     "overall_pick": 70,
-    "team": "ATL",
-    "team_name": "Atlanta Falcons",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png",
-    "need": 0.35,
+    "team": "ARI",
+    "team_name": "Arizona Cardinals",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
+    "need": 0.33,
     "reach": -2.0
    },
    "hit": {
@@ -2811,18 +2813,18 @@
    },
    "proj": {
     "round": 3,
-    "pick": 8,
-    "overall_pick": 72,
-    "team": "IND",
-    "team_name": "Indianapolis Colts",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png",
-    "need": 0.29,
-    "reach": -2.0
+    "pick": 7,
+    "overall_pick": 71,
+    "team": "ATL",
+    "team_name": "Atlanta Falcons",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png",
+    "need": 0.35,
+    "reach": -1.0
    },
    "hit": {
-    "p": 0.164,
-    "base": 0.171,
-    "pick": 72,
+    "p": 0.167,
+    "base": 0.174,
+    "pick": 71,
     "steps": [
      {
       "label": "Leaves school early (produced young)",
@@ -2867,18 +2869,18 @@
    },
    "proj": {
     "round": 3,
-    "pick": 7,
-    "overall_pick": 71,
+    "pick": 8,
+    "overall_pick": 72,
     "team": "NO",
     "team_name": "New Orleans Saints",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png",
     "need": 0.27,
-    "reach": 0.0
+    "reach": -1.0
    },
    "hit": {
-    "p": 0.483,
-    "base": 0.378,
-    "pick": 71,
+    "p": 0.477,
+    "base": 0.372,
+    "pick": 72,
     "steps": [
      {
       "label": "Leaves school early (produced young)",
@@ -2987,7 +2989,7 @@
     "team": "WSH",
     "team_name": "Washington Commanders",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png",
-    "need": 0.11,
+    "need": 0.08,
     "reach": -4.0
    },
    "hit": {
@@ -3034,26 +3036,26 @@
    },
    "proj": {
     "round": 3,
-    "pick": 18,
-    "overall_pick": 82,
+    "pick": 17,
+    "overall_pick": 81,
     "team": "LAR",
     "team_name": "Los Angeles Rams",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png",
     "need": 0.33,
-    "reach": -2.0
+    "reach": -1.0
    },
    "hit": {
-    "p": 0.186,
-    "base": 0.139,
-    "pick": 82,
+    "p": 0.175,
+    "base": 0.142,
+    "pick": 81,
     "steps": [
      {
       "label": "Broke out as a junior (21% of team production)",
       "shift": -0.25
      },
      {
-      "label": "Final season: 48% of team receiving yards and TDs",
-      "shift": 0.6
+      "label": "Final season: 44% of team receiving yards and TDs",
+      "shift": 0.5
      }
     ]
    }
@@ -3088,18 +3090,18 @@
    },
    "proj": {
     "round": 3,
-    "pick": 22,
-    "overall_pick": 86,
-    "team": "PIT",
-    "team_name": "Pittsburgh Steelers",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
-    "need": 0.3,
-    "reach": -5.0
+    "pick": 21,
+    "overall_pick": 85,
+    "team": "NYG",
+    "team_name": "New York Giants",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png",
+    "need": 0.24,
+    "reach": -4.0
    },
    "hit": {
-    "p": 0.06,
-    "base": 0.067,
-    "pick": 86,
+    "p": 0.061,
+    "base": 0.068,
+    "pick": 85,
     "steps": [
      {
       "label": "66% completions",
@@ -3143,18 +3145,18 @@
    },
    "proj": {
     "round": 3,
-    "pick": 26,
-    "overall_pick": 90,
-    "team": "MIN",
-    "team_name": "Minnesota Vikings",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png",
-    "need": 0.2,
-    "reach": -2.0
+    "pick": 27,
+    "overall_pick": 91,
+    "team": "JAX",
+    "team_name": "Jacksonville Jaguars",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png",
+    "need": 0.14,
+    "reach": -3.0
    },
    "hit": {
-    "p": 0.171,
-    "base": 0.116,
-    "pick": 90,
+    "p": 0.167,
+    "base": 0.113,
+    "pick": 91,
     "steps": [
      {
       "label": "Broke out as a sophomore (27% of team production)",

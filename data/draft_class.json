@@ -1,6 +1,6 @@
 {
  "year": 2027,
- "updated": "2026-12-28T21:31Z",
+ "updated": "2026-12-29T18:48Z",
  "source": "ESPN draft board",
  "board_size": 104,
  "nfl_order": [
@@ -176,13 +176,22 @@
    "pick": 19
   },
   {
+   "abbr": "NYG",
+   "name": "New York Giants",
+   "short": "Giants",
+   "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png",
+   "record": "8-6-1",
+   "in": true,
+   "pick": 20
+  },
+  {
    "abbr": "PIT",
    "name": "Pittsburgh Steelers",
    "short": "Steelers",
    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
    "record": "8-6-1",
    "in": true,
-   "pick": 20
+   "pick": 21
   },
   {
    "abbr": "CAR",
@@ -190,15 +199,6 @@
    "short": "Panthers",
    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png",
    "record": "9-6",
-   "in": true,
-   "pick": 21
-  },
-  {
-   "abbr": "NYG",
-   "name": "New York Giants",
-   "short": "Giants",
-   "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png",
-   "record": "8-5-1",
    "in": true,
    "pick": 22
   },
@@ -257,19 +257,19 @@
    "pick": 28
   },
   {
-   "abbr": "DET",
-   "name": "Detroit Lions",
-   "short": "Lions",
-   "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png",
-   "record": "11-3",
-   "in": true,
-   "pick": 29
-  },
-  {
    "abbr": "CHI",
    "name": "Chicago Bears",
    "short": "Bears",
    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png",
+   "record": "12-3",
+   "in": true,
+   "pick": 29
+  },
+  {
+   "abbr": "DET",
+   "name": "Detroit Lions",
+   "short": "Lions",
+   "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png",
    "record": "12-3",
    "in": true,
    "pick": 30
@@ -1271,7 +1271,7 @@
    "QB": 0.497,
    "RB": 0.061,
    "WR": 0.135,
-   "TE": 0.138,
+   "TE": 0.212,
    "_starters": {
     "QB": [
      "Malik Willis"
@@ -1303,7 +1303,6 @@
      "Kevin Coleman Jr. (2026 Rd 5)"
     ],
     "TE": [
-     "Justin Joly (2026 Rd 5)",
      "Seydou Traore (2026 Rd 5)",
      "Will Kacmarek (2026 Rd 3)"
     ]
@@ -1824,18 +1823,18 @@
    },
    "proj": {
     "round": 1,
-    "pick": 20,
-    "overall_pick": 20,
+    "pick": 21,
+    "overall_pick": 21,
     "team": "PIT",
     "team_name": "Pittsburgh Steelers",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
     "need": 0.3,
-    "reach": -2.0
+    "reach": -3.0
    },
    "hit": {
-    "p": 0.557,
-    "base": 0.319,
-    "pick": 20,
+    "p": 0.549,
+    "base": 0.312,
+    "pick": 21,
     "steps": [
      {
       "label": "Leaves school early (produced young)",
@@ -2049,18 +2048,18 @@
    },
    "proj": {
     "round": 1,
-    "pick": 30,
-    "overall_pick": 30,
+    "pick": 29,
+    "overall_pick": 29,
     "team": "CHI",
     "team_name": "Chicago Bears",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png",
     "need": 0.34,
-    "reach": -4.0
+    "reach": -3.0
    },
    "hit": {
-    "p": 0.629,
-    "base": 0.631,
-    "pick": 30,
+    "p": 0.635,
+    "base": 0.637,
+    "pick": 29,
     "steps": [
      {
       "label": "Leaves school early (produced young)",
@@ -2419,18 +2418,18 @@
    },
    "proj": {
     "round": 2,
-    "pick": 21,
-    "overall_pick": 53,
-    "team": "CAR",
-    "team_name": "Carolina Panthers",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png",
-    "need": 0.27,
-    "reach": -7.0
+    "pick": 20,
+    "overall_pick": 52,
+    "team": "NYG",
+    "team_name": "New York Giants",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png",
+    "need": 0.24,
+    "reach": -6.0
    },
    "hit": {
-    "p": 0.133,
-    "base": 0.141,
-    "pick": 53,
+    "p": 0.136,
+    "base": 0.145,
+    "pick": 52,
     "steps": [
      {
       "label": "7.5 yards per attempt",
@@ -2471,25 +2470,25 @@
      "rushingTouchdowns": 0
     },
     "receiving": {
-     "receptions": 75.0,
-     "receivingYards": 718.0,
+     "receptions": 76.0,
+     "receivingYards": 735.0,
      "receivingTouchdowns": 7.0
     }
    },
    "proj": {
     "round": 2,
-    "pick": 20,
-    "overall_pick": 52,
+    "pick": 21,
+    "overall_pick": 53,
     "team": "PIT",
     "team_name": "Pittsburgh Steelers",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
     "need": 0.56,
-    "reach": -2.0
+    "reach": -3.0
    },
    "hit": {
-    "p": 0.381,
-    "base": 0.322,
-    "pick": 52,
+    "p": 0.377,
+    "base": 0.318,
+    "pick": 53,
     "steps": [
      {
       "label": "Leaves school early (produced young)",
@@ -2587,18 +2586,18 @@
    },
    "proj": {
     "round": 2,
-    "pick": 29,
-    "overall_pick": 61,
+    "pick": 30,
+    "overall_pick": 62,
     "team": "DET",
     "team_name": "Detroit Lions",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png",
     "need": 0.34,
-    "reach": -1.0
+    "reach": -2.0
    },
    "hit": {
-    "p": 0.208,
-    "base": 0.11,
-    "pick": 61,
+    "p": 0.202,
+    "base": 0.107,
+    "pick": 62,
     "steps": [
      {
       "label": "Leaves school early (produced young)",
@@ -3090,10 +3089,10 @@
     "round": 3,
     "pick": 22,
     "overall_pick": 86,
-    "team": "NYG",
-    "team_name": "New York Giants",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png",
-    "need": 0.24,
+    "team": "CAR",
+    "team_name": "Carolina Panthers",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png",
+    "need": 0.27,
     "reach": -5.0
    },
    "hit": {
@@ -3202,18 +3201,18 @@
    },
    "proj": {
     "round": 3,
-    "pick": 30,
-    "overall_pick": 94,
+    "pick": 29,
+    "overall_pick": 93,
     "team": "CHI",
     "team_name": "Chicago Bears",
     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png",
     "need": 0.28,
-    "reach": -3.0
+    "reach": -2.0
    },
    "hit": {
-    "p": 0.148,
-    "base": 0.105,
-    "pick": 94,
+    "p": 0.152,
+    "base": 0.108,
+    "pick": 93,
     "steps": [
      {
       "label": "Leaves school early (produced young)",

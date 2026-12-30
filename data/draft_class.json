@@ -1,6 +1,6 @@
 {
  "year": 2027,
- "updated": "2026-12-29T18:48Z",
+ "updated": "2026-12-30T18:26Z",
  "source": "ESPN draft board",
  "board_size": 104,
  "nfl_order": [
@@ -520,7 +520,7 @@
    "QB": 0.21,
    "RB": 0.412,
    "WR": 0.121,
-   "TE": 0.298,
+   "TE": 0.194,
    "_starters": {
     "QB": [
      "Cam Ward"
@@ -551,6 +551,7 @@
      "Elic Ayomanor (2025 Rd 4)"
     ],
     "TE": [
+     "Justin Joly (2026 Rd 5)",
      "Jaren Kanak (2026 Rd 7)",
      "Gunnar Helm (2025 Rd 4)"
     ]
@@ -2212,8 +2213,8 @@
      "interceptions": 0
     },
     "rushing": {
-     "rushingAttempts": 1.0,
-     "rushingYards": 2.0,
+     "rushingAttempts": 3.0,
+     "rushingYards": 1.0,
      "rushingTouchdowns": 1.0
     },
     "receiving": {
@@ -2233,7 +2234,7 @@
     "reach": -1.0
    },
    "hit": {
-    "p": 0.204,
+    "p": 0.199,
     "base": 0.408,
     "pick": 34,
     "steps": [
@@ -2242,8 +2243,8 @@
       "shift": -0.9
      },
      {
-      "label": "Final season: 14% of team receiving yards and TDs",
-      "shift": -0.09
+      "label": "Final season: 13% of team receiving yards and TDs",
+      "shift": -0.12
      }
     ]
    }
@@ -2974,8 +2975,8 @@
    "stat_season": 2026,
    "stats": {
     "receiving": {
-     "receptions": 59.0,
-     "receivingYards": 1002.0,
+     "receptions": 61.0,
+     "receivingYards": 1019.0,
      "receivingTouchdowns": 10.0
     }
    },
@@ -2990,17 +2991,17 @@
     "reach": -4.0
    },
    "hit": {
-    "p": 0.086,
+    "p": 0.083,
     "base": 0.148,
     "pick": 79,
     "steps": [
      {
-      "label": "Broke out as a senior (26% of team production)",
+      "label": "Broke out as a senior (25% of team production)",
       "shift": -0.6
      },
      {
-      "label": "Final season: 26% of team receiving yards and TDs",
-      "shift": -0.02
+      "label": "Final season: 25% of team receiving yards and TDs",
+      "shift": -0.05
      }
     ]
    }
@@ -3135,8 +3136,8 @@
    "stat_season": 2026,
    "stats": {
     "receiving": {
-     "receptions": 66.0,
-     "receivingYards": 932.0,
+     "receptions": 73.0,
+     "receivingYards": 971.0,
      "receivingTouchdowns": 10.0
     }
    },
@@ -3151,7 +3152,7 @@
     "reach": -3.0
    },
    "hit": {
-    "p": 0.167,
+    "p": 0.165,
     "base": 0.113,
     "pick": 91,
     "steps": [
@@ -3161,7 +3162,7 @@
      },
      {
       "label": "Final season: 32% of team receiving yards and TDs",
-      "shift": 0.15
+      "shift": 0.14
      }
     ]
    }
@@ -3194,8 +3195,8 @@
      "rushingTouchdowns": 0
     },
     "receiving": {
-     "receptions": 52.0,
-     "receivingYards": 573.0,
+     "receptions": 58.0,
+     "receivingYards": 672.0,
      "receivingTouchdowns": 1.0
     }
    },
@@ -3210,7 +3211,7 @@
     "reach": -2.0
    },
    "hit": {
-    "p": 0.152,
+    "p": 0.149,
     "base": 0.108,
     "pick": 93,
     "steps": [
@@ -3223,8 +3224,8 @@
       "shift": 0.3
      },
      {
-      "label": "Final season: 22% of team receiving yards and TDs",
-      "shift": -0.16
+      "label": "Final season: 21% of team receiving yards and TDs",
+      "shift": -0.18
      }
     ]
    }
@@ -3354,18 +3355,18 @@
      "interceptions": 0
     },
     "rushing": {
-     "rushingAttempts": 6.0,
-     "rushingYards": 15.0,
+     "rushingAttempts": 7.0,
+     "rushingYards": 17.0,
      "rushingTouchdowns": 0
     },
     "receiving": {
-     "receptions": 63.0,
-     "receivingYards": 964.0,
-     "receivingTouchdowns": 9.0
+     "receptions": 67.0,
+     "receivingYards": 1002.0,
+     "receivingTouchdowns": 10.0
     }
    },
    "hit": {
-    "p": 0.122,
+    "p": 0.124,
     "base": 0.08,
     "pick": 110,
     "steps": [
@@ -3378,8 +3379,8 @@
       "shift": 0.3
      },
      {
-      "label": "Final season: 24% of team receiving yards and TDs",
-      "shift": -0.08
+      "label": "Final season: 25% of team receiving yards and TDs",
+      "shift": -0.06
      }
     ]
    }

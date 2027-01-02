@@ -1,6 +1,6 @@
 {
  "year": 2027,
- "updated": "2027-01-01T18:51Z",
+ "updated": "2027-01-02T17:24Z",
  "source": "ESPN draft board",
  "board_size": 104,
  "nfl_order": [
@@ -1745,15 +1745,15 @@
    "stat_season": 2026,
    "stats": {
     "passing": {
-     "completions": 231.0,
-     "passingAttempts": 342.0,
-     "passingYards": 2966.0,
-     "passingTouchdowns": 27.0,
-     "interceptions": 4.0
+     "completions": 260.0,
+     "passingAttempts": 379.0,
+     "passingYards": 3277.0,
+     "passingTouchdowns": 30.0,
+     "interceptions": 5.0
     },
     "rushing": {
-     "rushingAttempts": 35.0,
-     "rushingYards": 100.0,
+     "rushingAttempts": 41.0,
+     "rushingYards": 85.0,
      "rushingTouchdowns": 4.0
     },
     "receiving": {
@@ -1782,16 +1782,16 @@
       "shift": 0.25
      },
      {
-      "label": "68% completions",
-      "shift": 0.14
+      "label": "69% completions",
+      "shift": 0.18
      },
      {
-      "label": "8.7 yards per attempt",
-      "shift": 0.17
+      "label": "8.6 yards per attempt",
+      "shift": 0.16
      },
      {
-      "label": "8 rushing yards per game",
-      "shift": -0.17
+      "label": "7 rushing yards per game",
+      "shift": -0.2
      }
     ]
    }
@@ -2645,13 +2645,13 @@
    "stat_season": 2026,
    "stats": {
     "rushing": {
-     "rushingAttempts": 1.0,
-     "rushingYards": 28.0,
+     "rushingAttempts": 2.0,
+     "rushingYards": 31.0,
      "rushingTouchdowns": 0
     },
     "receiving": {
-     "receptions": 62.0,
-     "receivingYards": 836.0,
+     "receptions": 70.0,
+     "receivingYards": 969.0,
      "receivingTouchdowns": 8.0
     }
    },
@@ -3249,8 +3249,8 @@
      "rushingTouchdowns": 1.0
     },
     "receiving": {
-     "receptions": 44.0,
-     "receivingYards": 461.0,
+     "receptions": 49.0,
+     "receivingYards": 487.0,
      "receivingTouchdowns": 4.0
     }
    },
